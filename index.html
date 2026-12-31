@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InfoTech - Azərbaycan dilində informatika, proqramlaşdırma, kompüter şəbəkələri və kibertəhlükəsizlik portalı.">
+  <meta name="theme-color" content="#0b1020">
+  <title>InfoTech | Bilik. Texnologiya. İnkişaf.</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #0b1020;
+      --surface: #111a30;
+      --surface2: #17233c;
+      --blue: #4c91ff;
+      --cyan: #45d7e8;
+      --text: #f1f5ff;
+      --muted: #9aa9c2;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input { font: inherit; }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,16,32,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      color: #081226;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .logo span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      list-style: none;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-button, .primary-btn {
+      background: linear-gradient(110deg,var(--blue),#5477ff);
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 19px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .nav-button:hover, .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px #397cff44;
+    }
+
+    .hero {
+      padding: 105px 0 85px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 35%,#174c8055,transparent 40%),
+        radial-gradient(ellipse at 10% 80%,#163e6850,transparent 35%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px,6vw,72px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin-bottom: 23px;
+    }
+
+    h1 span {
+      background: linear-gradient(100deg,#65a6ff,#4de0e0);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 570px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: #ffffff08;
+      padding: 11px 19px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .secondary-btn:hover { background: #ffffff15; }
+
+    .hero-visual {
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .orbit {
+      width: 290px;
+      height: 290px;
+      border: 1px solid #4c91ff55;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 90px #2479e922;
+    }
+
+    .orbit::before {
+      content: "";
+      position: absolute;
+      inset: 30px;
+      border: 1px dashed #45d7e855;
+      border-radius: 50%;
+    }
+
+    .core {
+      width: 130px;
+      height: 130px;
+      border-radius: 35px;
+      display: grid;
+      place-items: center;
+      font-size: 47px;
+      background: linear-gradient(145deg,#285ab5,#142e59);
+      box-shadow: 0 0 60px #3185ff66;
+    }
+
+    .orbit-item {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #182c4c;
+      border: 1px solid #ffffff20;
+      font-size: 23px;
+    }
+
+    .o1 { top: -5px; }
+    .o2 { right: -5px; }
+    .o3 { bottom: -5px; }
+    .o4 { left: -5px; }
+
+    .section { padding: 75px 0; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      font: 700 clamp(27px,4vw,38px) 'Space Grotesk',sans-serif;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .audience-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: linear-gradient(145deg,#182744,#111a30);
+      transition: .25s;
+    }
+
+    .audience-card:hover {
+      transform: translateY(-5px);
+      border-color: #4c91ff88;
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      background: #347dff20;
+      margin-bottom: 20px;
+    }
+
+    .audience-card h3 {
+      font: 700 22px 'Space Grotesk',sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .audience-card p { color: var(--muted); font-size: 14px; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: #b9d5ff;
+      padding: 6px 10px;
+      background: #4c91ff16;
+      border-radius: 7px;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 17px;
+    }
+
+    .topic-card {
+      padding: 23px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: .2s;
+    }
+
+    .topic-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+    }
+
+    .topic-icon { font-size: 28px; margin-bottom: 15px; }
+
+    .topic-card h3 { font-size: 17px; margin-bottom: 8px; }
+
+    .topic-card p { color: var(--muted); font-size: 13px; }
+
+    .resources { background: #0f1729; }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .resource-card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 15px;
+    }
+
+    .resource-card .emoji { font-size: 30px; }
+
+    .resource-card h3 { margin: 13px 0 8px; }
+
+    .resource-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 17px;
+    }
+
+    .text-link {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 15px;
+      border-radius: 11px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: white;
+      background: transparent;
+    }
+
+    .search-box input::placeholder { color: #8090aa; }
+
+    .search-area { margin-bottom: 25px; }
+
+    .no-results {
+      display: none;
+      color: var(--muted);
+      padding: 25px 0;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 60px 25px;
+      border-radius: 22px;
+      background: linear-gradient(120deg,#174b85,#18305b);
+      border: 1px solid #4c91ff55;
+    }
+
+    .cta h2 {
+      font: 700 32px 'Space Grotesk',sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .cta p { color: #d0e0f7; margin-bottom: 23px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .mobile-menu { display: none; }
+
+    @media(max-width:850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero { padding: 75px 0 55px; }
+      .hero-visual { min-height: 300px; }
+      .topics-grid,.resource-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { gap: 14px; }
+    }
+
+    @media(max-width:600px) {
+      .nav-links { display: none; }
+      .nav-button { padding: 9px 12px; font-size: 12px; }
+      .hero { padding: 65px 0 45px; }
+      h1 { letter-spacing: -2px; }
+      .hero-description { font-size: 15px; }
+      .orbit { transform: scale(.82); }
+      .audience-grid,.topics-grid,.resource-grid { grid-template-columns: 1fr; }
+      .section { padding: 55px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .cta h2 { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">
+      <div class="logo-icon">IT</div>
+      Info<span>Tech</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#home">Ana səhifə</a></li>
+      <li><a href="#education">Tədris</a></li>
+      <li><a href="#topics">İT dünyası</a></li>
+      <li><a href="#resources">Resurslar</a></li>
+    </ul>
+
+    <a href="#resources" class="nav-button">Kəşf et ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">✦ Rəqəmsal bilik platforması</div>
+
+        <h1>
+          Gələcəyi<br>
+          <span>texnologiya</span><br>
+          ilə öyrən.
+        </h1>
+
+        <p class="hero-description">
+          İnformatika, proqramlaşdırma və kibertəhlükəsizlik
+          dünyasına səyahətə başla. Öyrən, təcrübə qazan
+          və biliklərini inkişaf etdir.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#education" class="primary-btn">Öyrənməyə başla →</a>
+          <a href="#topics" class="secondary-btn">Mövzuları kəşf et</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit">
+          <div class="core">⌘</div>
+          <div class="orbit-item o1">💻</div>
+          <div class="orbit-item o2">🌐</div>
+          <div class="orbit-item o3">🔐</div>
+          <div class="orbit-item o4">⚡</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">İki istiqamət · Bir platforma</div>
+          <h2>Öz istiqamətini seç</h2>
+          <p>Hər səviyyə üçün uyğun bilik və resurslar.</p>
+        </div>
+      </div>
+
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="card-icon">🎓</div>
+          <h3>Məktəb informatikası</h3>
+          <p>
+            Şagirdlər və müəllimlər üçün informatika dərsləri,
+            mövzu izahları, testlər və praktiki tapşırıqlar.
+          </p>
+          <div class="tags">
+            <span class="tag">Alqoritmlər</span>
+            <span class="tag">MS Office</span>
+            <span class="tag">İnformasiya</span>
+            <span class="tag">Testlər</span>
+          </div>
+        </div>
+
+        <div class="audience-card">
+          <div class="card-icon">💻</div>
+          <h3>Peşəkar İT dünyası</h3>
+          <p>
+            İT-yə yeni başlayanlar və inkişaf etmək istəyənlər
+            üçün praktiki texniki biliklər və laboratoriyalar.
+          </p>
+          <div class="tags">
+            <span class="tag">Networking</span>
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">Programming</span>
+            <span class="tag">SysAdmin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="topics">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Bilik bazası</div>
+          <h2>İT dünyasını kəşf et</h2>
+          <p>Maraqlandığın mövzunu seç və öyrənməyə başla.</p>
+        </div>
+      </div>
+
+      <div class="search-area">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search"
+            placeholder="Mövzu axtar... (məsələn, Python)">
+        </div>
+      </div>
+
+      <div class="topics-grid" id="topicsGrid">
+        <a class="topic-card" href="#resources">
+          <div class="topic-icon">🧠</div>
+          <h3>İnformatika</h3>
+          <p>İnformasiyanın əsasları, alqoritmlər və kompüter elmləri.</p>
+        </a>
+
+        <a class="topic-card" href="#resources">
+          <div class="topic-icon">⌨️</div>
+          <h3>Proqramlaşdırma</h3>
+          <p>Python, HTML, CSS və JavaScript ilə proqramlaşdırma.</p>
+        </a>
+
+        <a class="topic-card" href="#resources">
+          <div class="topic-icon">🌐</div>
+          <h3>Kompüter şəbəkələri</h3>
+          <p>TCP/IP, DNS, DHCP, VLAN və şəbəkə texnologiyaları.</p>
+        </a>
+
+        <a class="topic-card" href="#resources">
+          <div class="topic-icon">🛡️</div>
+          <h3>Kibertəhlükəsizlik</h3>
+          <p>SOC, SIEM, təhlükəsizlik prinsipləri və Zero Trust.</p>
+        </a>
+
+        <a class="topic-card" href="#resources">
+          <div class="topic-icon">🖥️</div>
+          <h3>Sistem administrasiyası</h3>
+          <p>Windows Server, Active Directory və Linux.</p>
+        </a>
+
+        <a class="topic-card" href="#resources">
+          <div class="topic-icon">📊</div>
+          <h3>Ofis proqramları</h3>
+          <p>Word, Excel, PowerPoint və praktiki iş üsulları.</p>
+        </a>
+      </div>
+
+      <p class="no-results" id="noResults">
+        Axtarışa uyğun mövzu tapılmadı.
+      </p>
+    </div>
+  </section>
+
+  <section class="section resources" id="resources">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Öyrənmə mərkəzi</div>
+          <h2>Faydalı resurslar</h2>
+          <p>Biliklərini yoxla və praktiki bacarıqlarını artır.</p>
+        </div>
+      </div>
+
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="emoji">📝</div>
+          <h3>Onlayn testlər</h3>
+          <p>İnformatika və İT mövzuları üzrə biliklərini yoxla.</p>
+          <a href="#quiz" class="text-link">Test bölməsi →</a>
+        </div>
+
+        <div class="resource-card">
+          <div class="emoji">⚙️</div>
+          <h3>Praktiki tapşırıqlar</h3>
+          <p>Nəzəri biliklərini real praktiki işlərlə möhkəmləndir.</p>
+          <a href="mailto:info@example.com" class="text-link">Tezliklə →</a>
+        </div>
+
+        <div class="resource-card">
+          <div class="emoji">📚</div>
+          <h3>Dərs materialları</h3>
+          <p>Faydalı konspektlər, PDF və təqdimatlar.</p>
+          <a href="mailto:info@example.com" class="text-link">Tezliklə →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="container">
+      <div class="cta">
+        <div class="eyebrow">Biliklərini sına</div>
+        <h2>Öyrənmək üçün ilk addımı at!</h2>
+        <p>InfoTech ilə texnologiya dünyasını birlikdə kəşf edək.</p>
+        <a href="#topics" class="primary-btn">Mövzuları araşdır →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong>InfoTech</strong> · Bilik. Texnologiya. İnkişaf.
+    </div>
+    <div>© <span id="year"></span> InfoTech. Bütün hüquqlar qorunur.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  const searchInput = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".topic-card");
+  const noResults = document.getElementById("noResults");
+
+  searchInput.addEventListener("input", function () {
+    const query = this.value.toLocaleLowerCase("az");
+    let visible = 0;
+
+    cards.forEach(card => {
+      const matches = card.textContent
+        .toLocaleLowerCase("az")
+        .includes(query);
+
+      card.style.display = matches ? "" : "none";
+      if (matches) visible++;
+    });
+
+    noResults.style.display = visible ? "none" : "block";
+  });
+</script>
+
+</body>
+</html>
