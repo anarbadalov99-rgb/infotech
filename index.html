@@ -247,6 +247,26 @@
     .topo-code{margin-top:12px;max-height:230px}
     @media(max-width:650px){.topo-controls{grid-template-columns:1fr}.topo-map{grid-template-columns:1fr}.topo-lines{transform:rotate(90deg)}}
 
+  
+    .builder-card{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(9,24,42,.72)}
+    .builder-toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+    .builder-toolbar button,.builder-connect button{border:1px solid rgba(56,213,232,.28);background:rgba(56,213,232,.08);color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:700}
+    .builder-toolbar button:hover,.builder-connect button:hover{border-color:var(--cyan);background:rgba(56,213,232,.15)}
+    .builder-connect{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin:16px 0}
+    .builder-connect label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:5px}
+    .builder-connect select{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#10243b;color:var(--text)}
+    .builder-devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}
+    .builder-device{position:relative;padding:15px 12px;border:1px solid var(--line);border-radius:13px;background:rgba(16,36,59,.8);text-align:center;min-width:0}
+    .builder-device .device-icon{font-size:1.7rem;display:block}
+    .builder-device strong{display:block;margin-top:5px}
+    .builder-device small{color:var(--muted)}
+    .builder-device button{margin-top:9px;border:1px solid rgba(255,120,130,.25);background:rgba(255,100,120,.07);color:#ffc0c7;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:.78rem}
+    .builder-links{display:grid;gap:8px;margin:12px 0}
+    .builder-link{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px;border:1px dashed rgba(56,213,232,.35);border-radius:10px;color:#bdeef2;background:rgba(56,213,232,.04)}
+    .builder-empty{padding:17px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+    .builder-status{padding:11px 13px;border-radius:10px;background:rgba(56,213,232,.06);border:1px solid var(--line);min-height:44px}
+    @media(max-width:650px){.builder-connect{grid-template-columns:1fr}.builder-connect button{width:100%}}
+
   </style>
 </head>
 <body>
@@ -577,6 +597,29 @@ vlan 20
  name MUHASIBAT</pre>
 <div class="lab-actions"><button class="lab-btn secondary" id="resetTopology" type="button">Topologiyanı sıfırla</button></div>
 </div>
+
+<div class="builder-card" id="networkBuilder">
+  <h4>4. Vizual şəbəkə qurucusu</h4>
+  <p class="lab-help">Cihazları əlavə et, sonra iki cihaz seçərək kabel bağlantısı yarat. Qurduğun topologiya aşağıda vizual görünəcək. Bu alət öyrənmə simulyatorudur.</p>
+  <div class="builder-toolbar" aria-label="Cihaz əlavə et">
+    <button type="button" data-add-device="pc">💻 PC əlavə et</button>
+    <button type="button" data-add-device="switch">🔀 Switch əlavə et</button>
+    <button type="button" data-add-device="router">🌐 Router əlavə et</button>
+    <button type="button" data-add-device="server">🖥️ Server əlavə et</button>
+    <button type="button" class="secondary" id="resetBuilder">Sıfırla</button>
+  </div>
+  <div class="builder-connect">
+    <div><label for="builderFrom">Birinci cihaz</label><select id="builderFrom"></select></div>
+    <div><label for="builderTo">İkinci cihaz</label><select id="builderTo"></select></div>
+    <button type="button" id="connectDevices">＋ Kabel ilə qoş</button>
+  </div>
+  <div class="builder-status" id="builderStatus" aria-live="polite">Başlamaq üçün ən azı iki cihaz əlavə et.</div>
+  <h5>Topologiya</h5>
+  <div class="builder-devices" id="builderDevices"><div class="builder-empty">Hələ cihaz əlavə edilməyib.</div></div>
+  <h5>Fiziki bağlantılar</h5>
+  <div class="builder-links" id="builderLinks"><div class="builder-empty">Bağlantı yoxdur. İki cihaz seçib “Kabel ilə qoş” düyməsinə bas.</div></div>
+  <p class="lab-help">Qeyd: Bu mərhələdə kabel bağlantıları vizual olaraq modelləşdirilir; port, IP və real trafik simulyasiyası deyil.</p>
+</div>
 <div class="lab-task-area"><h4>Şəbəkə üzrə praktiki tapşırıqlar</h4><p class="lab-help">Tapşırıq düyməsi uyğun parametrləri yükləyir. Əvvəlcə hesabla, sonra nəticəni özün izah etməyə çalış.</p><div class="lab-task-grid">
 <article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 1</span><h5>/24 şəbəkəsini tap</h5><p><code>192.168.1.10/24</code> üçün şəbəkə və broadcast ünvanlarını müəyyən et.</p><button class="lab-btn secondary" data-net-task="192.168.1.10|24">Nümunəni yüklə</button></article>
 <article class="lab-task-card"><span class="lab-task-level">Orta · 2</span><h5>/26 host sayı</h5><p><code>10.0.0.5/26</code> şəbəkəsində neçə istifadə edilə bilən host ünvanı olduğunu hesabla.</p><button class="lab-btn secondary" data-net-task="10.0.0.5|26">Nümunəni yüklə</button></article>
@@ -887,6 +930,43 @@ document.getElementById('toggleRouter').addEventListener('click',()=>{routerEnab
 document.getElementById('runPing').addEventListener('click',()=>{const from=document.getElementById('pingFrom').value,to=document.getElementById('pingTo').value,v1=document.getElementById('pc1Vlan').value,v2=document.getElementById('pc2Vlan').value;if(from===to){document.getElementById('topoResult').textContent='Öz cihazına ping: 127.0.0.1 (loopback) sınağı ayrıca nəzərdən keçirilə bilər.';return;}const sourceVlan=from==='1'?v1:v2,targetVlan=to==='1'?v1:v2;if(sourceVlan===targetVlan){document.getElementById('topoResult').textContent='Uğurlu! Hər iki kompüter VLAN '+sourceVlan+' daxilindədir. Switch eyni VLAN-da Layer 2 çərçivələri ötürə bilir. Nümunə ping: 4 paket göndərildi, 4 cavab alındı.';}else if(routerEnabled){document.getElementById('topoResult').textContent='Uğurlu! Cihazlar fərqli VLAN-lardadır ('+sourceVlan+' → '+targetVlan+'), lakin aktiv router inter-VLAN routing edir. Trafik gateway-lər vasitəsilə yönləndirilir.';}else{document.getElementById('topoResult').textContent='Uğursuz. Cihazlar VLAN '+sourceVlan+' və VLAN '+targetVlan+' şəbəkələrindədir. Router söndürülüb; Layer 2 switch VLAN-lar arasında marşrutlaşdırma etmir.';}});
 document.getElementById('resetTopology').addEventListener('click',()=>{document.getElementById('pc1Vlan').value='10';document.getElementById('pc2Vlan').value='20';document.getElementById('pingFrom').value='1';document.getElementById('pingTo').value='2';routerEnabled=true;updateTopology();document.getElementById('topoResult').textContent='Topologiya ilkin vəziyyətə qaytarıldı.';});
 updateTopology();
+
+
+const builderTypes={pc:{label:'PC',icon:'💻'},switch:{label:'Switch',icon:'🔀'},router:{label:'Router',icon:'🌐'},server:{label:'Server',icon:'🖥️'}};
+let builderDevices=[],builderConnections=[],builderNextId=1;
+function renderBuilder(){
+ const deviceBox=document.getElementById('builderDevices'),linkBox=document.getElementById('builderLinks');
+ const from=document.getElementById('builderFrom'),to=document.getElementById('builderTo');
+ const options=builderDevices.map(d=>'<option value="'+d.id+'">'+d.name+' ('+builderTypes[d.type].label+')</option>').join('');
+ const oldFrom=from.value,oldTo=to.value;
+ from.innerHTML=options;to.innerHTML=options;
+ if(builderDevices.some(d=>String(d.id)===oldFrom))from.value=oldFrom;
+ if(builderDevices.some(d=>String(d.id)===oldTo))to.value=oldTo;
+ deviceBox.innerHTML=builderDevices.length?builderDevices.map(d=>'<article class="builder-device"><span class="device-icon">'+builderTypes[d.type].icon+'</span><strong>'+d.name+'</strong><small>'+builderTypes[d.type].label+'</small><br><button type="button" data-remove-device="'+d.id+'">Cihazı sil</button></article>').join(''):'<div class="builder-empty">Hələ cihaz əlavə edilməyib.</div>';
+ linkBox.innerHTML=builderConnections.length?builderConnections.map((c,i)=>{const a=builderDevices.find(d=>d.id===c.a),b=builderDevices.find(d=>d.id===c.b);return a&&b?'<div class="builder-link"><strong>'+builderTypes[a.type].icon+' '+a.name+'</strong><span>━━━━━━ ⇄ ━━━━━━</span><strong>'+builderTypes[b.type].icon+' '+b.name+'</strong><button type="button" data-remove-link="'+i+'" aria-label="Bağlantını sil">✕</button></div>':''}).join(''):'<div class="builder-empty">Bağlantı yoxdur.</div>';
+ document.querySelectorAll('[data-remove-device]').forEach(b=>b.addEventListener('click',()=>removeBuilderDevice(Number(b.dataset.removeDevice))));
+ document.querySelectorAll('[data-remove-link]').forEach(b=>b.addEventListener('click',()=>{builderConnections.splice(Number(b.dataset.removeLink),1);renderBuilder();document.getElementById('builderStatus').textContent='Bağlantı silindi.';}));
+}
+function addBuilderDevice(type){
+ if(builderDevices.length>=8){document.getElementById('builderStatus').textContent='Maksimum 8 cihaz əlavə etmək olar.';return;}
+ const id=builderNextId++;const count=builderDevices.filter(d=>d.type===type).length+1;
+ builderDevices.push({id,type,name:builderTypes[type].label+'-'+count});
+ renderBuilder();document.getElementById('builderStatus').textContent=builderTypes[type].label+' cihazı topologiyaya əlavə edildi.';
+}
+function removeBuilderDevice(id){
+ builderDevices=builderDevices.filter(d=>d.id!==id);builderConnections=builderConnections.filter(c=>c.a!==id&&c.b!==id);renderBuilder();document.getElementById('builderStatus').textContent='Cihaz və ona aid bağlantılar silindi.';
+}
+document.querySelectorAll('[data-add-device]').forEach(b=>b.addEventListener('click',()=>addBuilderDevice(b.dataset.addDevice)));
+document.getElementById('connectDevices').addEventListener('click',()=>{
+ const a=Number(document.getElementById('builderFrom').value),b=Number(document.getElementById('builderTo').value),status=document.getElementById('builderStatus');
+ if(!a||!b){status.textContent='Əvvəlcə ən azı iki cihaz əlavə et.';return;}
+ if(a===b){status.textContent='Cihaz özünə qoşula bilməz. Fərqli iki cihaz seç.';return;}
+ if(builderConnections.some(c=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a))){status.textContent='Bu cihazlar arasında bağlantı artıq mövcuddur.';return;}
+ builderConnections.push({a,b});renderBuilder();const da=builderDevices.find(d=>d.id===a),db=builderDevices.find(d=>d.id===b);
+ status.textContent=da.name+' və '+db.name+' arasında kabel bağlantısı yaradıldı.';
+});
+document.getElementById('resetBuilder').addEventListener('click',()=>{builderDevices=[];builderConnections=[];builderNextId=1;renderBuilder();document.getElementById('builderStatus').textContent='Topologiya sıfırlandı. Yeni cihazlar əlavə edə bilərsən.';});
+renderBuilder();
 
 </script>
 </body>
