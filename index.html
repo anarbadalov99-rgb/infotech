@@ -208,6 +208,7 @@
       .about-panel { padding: 22px; gap: 25px; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
+.path-selector{background:linear-gradient(180deg,rgba(17,42,68,.48),transparent)}.path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.path-card{text-align:left;display:flex;flex-direction:column;gap:9px;min-height:205px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(18,43,69,.95),rgba(10,25,42,.9));color:var(--text);cursor:pointer;transition:.2s}.path-card:hover,.path-card.active{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 12px 35px rgba(0,0,0,.2)}.path-icon{font-size:1.8rem}.path-card strong{font-size:1.15rem}.path-card span:not(.path-icon){color:var(--muted);font-size:.9rem}.path-card em{margin-top:auto;color:var(--cyan);font-style:normal;font-size:.88rem}.path-status{color:var(--muted);margin-top:17px;font-size:.92rem}.path-reset,.group-btn{border:1px solid var(--line);border-radius:10px;background:rgba(16,36,59,.8);color:var(--text);padding:9px 14px;cursor:pointer;margin-top:12px}.path-reset:hover,.group-btn:hover,.group-btn.active{border-color:var(--cyan);color:var(--cyan)}.group-picker{display:flex;gap:9px;margin:18px 0}.group-btn{min-width:65px;margin:0;font-weight:700}.civil-summary{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(16,36,59,.55);margin-bottom:18px;color:var(--muted)}.civil-summary strong{color:var(--text)}[data-track-panel][hidden]{display:none!important}@media(max-width:900px){.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.path-grid{grid-template-columns:1fr}.path-card{min-height:155px}}
   </style>
 </head>
 <body>
@@ -219,7 +220,7 @@
         <a href="#home">Ana səhifə</a>
         <a href="#topics">İstiqamətlər</a>
         <a href="#resources">Dərslər və resurslar</a>
-        <a href="#dim-prep">DİM abituriyent hazırlığı</a>
+        <a href="#learning-paths">Hazırlıq istiqamətləri</a>
         <a href="#lessons">Azərbaycan dilində dərslər</a>
         <a href="#roadmap">Yol xəritəsi</a>
         <a href="#knowledge-check">Mini test</a>
@@ -259,6 +260,11 @@
       </div>
     </section>
 
+<section id="learning-paths" class="path-selector"><div class="container"><div class="section-head"><div class="section-kicker">Şəxsi öyrənmə marşrutun</div><h2>Məqsədini seç, sənə uyğun proqramla başla</h2><p class="section-desc">Hər istiqamətin öz proqramı, mövzuları, məşqləri və sınaqları var. Seçimini istənilən vaxt dəyişə bilərsən.</p></div><div class="path-grid">
+<button class="path-card" data-track-choice="dim-university"><span class="path-icon">🎓</span><strong>Abituriyent</strong><span>DİM · I qrup · İnformatika</span><em>Qəbul proqramı və sınaqlar →</em></button>
+<button class="path-card" data-track-choice="dim-master"><span class="path-icon">📚</span><strong>Magistratura</strong><span>DİM · İnformatika</span><em>Kompüter və ofis proqramları →</em></button>
+<button class="path-card" data-track-choice="civil-service"><span class="path-icon">🏛️</span><strong>Dövlət qulluğu</strong><span>DİM · AB / AC / BA / BB</span><em>Qrupa uyğun İT proqramı →</em></button>
+<button class="path-card" data-track-choice="it-academy"><span class="path-icon">🛡️</span><strong>İT Akademiyası</strong><span>Sıfırdan praktiki bacarıqlara</span><em>Şəbəkə, sistem, kibertəhlükəsizlik →</em></button></div><div class="path-status" id="pathStatus">Bütün istiqamətlər göstərilir. Məqsədini seçərək yalnız uyğun proqramı aça bilərsən.</div><button class="path-reset" id="showAllPaths">Bütün istiqamətləri göstər</button></div></section>
     <section id="topics">
       <div class="container">
         <div class="section-head">
@@ -322,7 +328,7 @@
       </div>
     </section>
 
-    <section id="dim-prep">
+    <section id="dim-prep" data-track-panel="dim-university">
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">DİM · I ixtisas qrupu · İnformatika</div>
@@ -355,7 +361,27 @@
       </div>
     </section>
 
-    <section id="lessons">
+<section id="master-prep" data-track-panel="dim-master"><div class="container"><div class="section-head"><div class="section-kicker">DİM · Magistratura · İnformatika</div><h2>Magistraturaya hazırlıq</h2><p class="section-desc">Abituriyent proqramından fərqli ayrıca hazırlıq xətti: kompüterin quruluşu, proqram təminatı, əməliyyat sistemləri, Windows və ofis tətbiqləri.</p></div><div class="dim-banner"><div><strong>İmtahan formatı</strong><span>DİM-in rəsmi səhifəsində informatika üzrə 25 tapşırıq, o cümlədən 5 açıq tipli tapşırıq göstərilir.</span></div><a class="btn btn-secondary" href="https://dim.gov.az/az/fealiyyet/qebul-ve-imtahanlar/magistratura" target="_blank" rel="noopener">DİM məlumatı ↗</a></div><div class="dim-topic-grid">
+<details class="dim-topic" open><summary>01 · İnformatikanın əsasları və informasiya</summary><p>İnformatikanın predmeti, informasiya xassələri, növləri, prosesləri, kodlaşdırma və ölçü vahidləri.</p></details>
+<details class="dim-topic"><summary>02 · Kompüter və texniki təminat</summary><p>Kompüter arxitekturası, CPU, yaddaş növləri, ana plata, giriş-çıxış və periferiya qurğuları.</p></details>
+<details class="dim-topic"><summary>03 · Alqoritmləşdirmənin əsasları</summary><p>Alqoritm, xassələri, təsvir üsulları, xətti, budaqlanan və dövri strukturlar. Cari qəbul proqramına görə dəqiqləşdirilməlidir.</p></details>
+<details class="dim-topic"><summary>04 · Proqram təminatı və əməliyyat sistemləri</summary><p>Sistem və tətbiqi proqramlar, utilitlər, arxivləşdirmə, zərərli proqramlar, antiviruslar və fayl sistemləri.</p></details>
+<details class="dim-topic"><summary>05 · Windows əməliyyat sistemi</summary><p>İş masası, pəncərələr, fayl və qovluqlar, File Explorer, axtarış, qısayollar və parametrlər.</p></details>
+<details class="dim-topic"><summary>06 · Microsoft Word</summary><p>Mətnin redaktəsi, formatlaşdırma, üslublar, səhifə parametrləri, cədvəllər, obyektlər və mündəricat.</p><p class="dim-task"><strong>Praktika:</strong> başlıqlar və avtomatik mündəricatla sənəd hazırla.</p></details>
+<details class="dim-topic"><summary>07 · Microsoft Excel</summary><p>Xanalar, diapazonlar, ünvanlar, düsturlar, funksiyalar, statistik və məntiqi hesablamalar, diaqramlar.</p><p class="dim-task"><strong>Praktika:</strong> SUM, AVERAGE, COUNTIF və IF funksiyalarını tətbiq et.</p></details>
+<details class="dim-topic"><summary>08 · PowerPoint və verilənlər bazaları</summary><p>Təqdimatlar, slayd tərtibatı, verilənlər bazası, cədvəllər, sorğular və Access əsasları.</p></details>
+<details class="dim-topic"><summary>09 · Kompüter qrafikası, şəbəkələr və internet</summary><p>Rastr və vektor qrafikası, şəbəkələrin əsasları, internet xidmətləri və təhlükəsiz istifadə.</p></details></div><div class="dim-disclaimer"><strong>Vacib:</strong> Bu, ilkin tədris xəritəsidir, cari rəsmi magistratura proqramının tam surəti deyil. DİM proqramları “Magistr” jurnalında dərc edir; hər qəbul ili üçün mövzular rəsmi sənədlə tutuşdurulmalıdır. InfoTech tapşırıqları müəllif tapşırıqları olacaq.</div></div></section>
+<section id="civil-prep" data-track-panel="civil-service"><div class="container"><div class="section-head"><div class="section-kicker">DİM · Dövlət qulluğu · İnformasiya texnologiyaları</div><h2>Dövlət qulluğuna hazırlıq</h2><p class="section-desc">Proqram vəzifə qrupuna görə fərqlənir. AB, AC, BA və ya BB qrupunu seçərək uyğun mövzuları öyrən.</p></div><div class="group-picker"><button class="group-btn active" data-civil-group="AB">AB</button><button class="group-btn" data-civil-group="AC">AC</button><button class="group-btn" data-civil-group="BA">BA</button><button class="group-btn" data-civil-group="BB">BB</button></div><div class="civil-summary" id="civilSummary" aria-live="polite"><strong>AB qrupu</strong> — ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.</div><div class="dim-topic-grid">
+<details class="dim-topic" open><summary>01 · İnformatika və informasiya</summary><p>İnformatikanın predmeti, informasiya xassələri, verilən-məlumat-bilik, informasiya prosesləri, kodlaşdırma, ASCII/Unicode və ölçü vahidləri.</p></details>
+<details class="dim-topic"><summary>02 · Kompüter və texniki təminat</summary><p>Kompüter arxitekturası, əsas qurğular, yaddaş, periferiya və texniki xarakteristikalar.</p></details>
+<details class="dim-topic" data-algorithm-topic><summary>03 · Alqoritmləşdirmə</summary><p>Alqoritm xassələri, təsvir üsulları, xətti, budaqlanan və dövri strukturlar. Rəsmi proqramda AB və AC qrupları üçün göstərilir.</p></details>
+<details class="dim-topic"><summary>04 · Proqram təminatı və əməliyyat sistemləri</summary><p>Sistem, tətbiqi və instrumental proqramlar, viruslar, antiviruslar, arxivləşdirmə, fayllar və əməliyyat sistemləri.</p></details>
+<details class="dim-topic"><summary>05 · Windows 11</summary><p>Start, Taskbar, File Explorer, fayl və qovluqlar, axtarış, pəncərələr, Clipboard və Settings.</p></details>
+<details class="dim-topic"><summary>06 · Microsoft Word 2019</summary><p>Mətn redaktəsi, formatlaşdırma, səhifə tərtibatı, üslublar, cədvəllər və sənədlər.</p></details>
+<details class="dim-topic"><summary>07 · Microsoft Excel 2019</summary><p>Düsturlar, xanaların ünvanlanması, statistik və məntiqi funksiyalar, verilənlərin formatlaşdırılması və diaqramlar.</p></details>
+<details class="dim-topic"><summary>08 · PowerPoint və Access</summary><p>Təqdimatlar, slayd tərtibatı, verilənlər bazasının strukturu, cədvəllər və Access əməliyyatları.</p></details>
+<details class="dim-topic"><summary>09 · Şəbəkələr, internet və informasiya təhlükəsizliyi</summary><p>Şəbəkələr, internet xidmətləri, brauzerlər, elektron poçt və informasiya təhlükəsizliyi.</p></details></div><div class="dim-disclaimer"><strong>Rəsmi mənbə:</strong> DİM-in 30.09.2026 tarixli “İnformasiya texnologiyaları üzrə proqram” sənədi. Mövzuların qrup üzrə tam bölgüsü rəsmi PDF cədvəlindən yoxlanmalıdır.</div><p><a class="card-link" href="https://www.exidmet.dim.gov.az/dqq/docs/program/informatika_30092026.pdf" target="_blank" rel="noopener">DİM-in rəsmi dövlət qulluğu proqramını aç ↗</a></p></div></section>
+    <section id="lessons" data-track-panel="it-academy">
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">InfoTech Academy · Tədris platforması</div>
@@ -673,6 +699,18 @@
     function startQuiz() { quizIndex = 0; quizScore = 0; quizQuestions = shuffleQuestions(quizData); renderQuestion(); }
     qRestart.addEventListener("click", startQuiz);
     startQuiz();
+
+
+const trackPanels=[...document.querySelectorAll('[data-track-panel]')];
+const trackChoices=[...document.querySelectorAll('[data-track-choice]')];
+const pathStatus=document.getElementById('pathStatus');
+const trackNames={'dim-university':'Abituriyent hazırlığı','dim-master':'Magistratura hazırlığı','civil-service':'Dövlət qulluğuna hazırlıq','it-academy':'İT Akademiyası'};
+function selectTrack(track){trackPanels.forEach(p=>p.hidden=track!=='all'&&p.dataset.trackPanel!==track);trackChoices.forEach(b=>b.classList.toggle('active',b.dataset.trackChoice===track));pathStatus.textContent=track==='all'?'Bütün istiqamətlər göstərilir. Məqsədini seçərək yalnız uyğun proqramı aça bilərsən.':trackNames[track]+' seçildi — yalnız bu istiqamətin tədris bölməsi göstərilir.';try{localStorage.setItem('infotech-learning-track',track)}catch(e){}}
+trackChoices.forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.trackChoice;selectTrack(t);document.getElementById({'dim-university':'dim-prep','dim-master':'master-prep','civil-service':'civil-prep','it-academy':'lessons'}[t]).scrollIntoView({behavior:'smooth',block:'start'})}));
+document.getElementById('showAllPaths').addEventListener('click',()=>selectTrack('all'));
+let savedTrack='all';try{savedTrack=localStorage.getItem('infotech-learning-track')||'all'}catch(e){}if(savedTrack!=='all'&&trackNames[savedTrack])selectTrack(savedTrack);
+const civilSummaries={AB:'ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.',AC:'ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.',BA:'əsas informatika, kompüter təminatı, Windows və ofis proqramları. Alqoritmləşdirmə bu qrup üçün proqram cədvəlində işarələnməyib.',BB:'əsas informatika, kompüter təminatı, Windows və ofis proqramları. Alqoritmləşdirmə bu qrup üçün proqram cədvəlində işarələnməyib.'};
+document.querySelectorAll('[data-civil-group]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-civil-group]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('civilSummary').innerHTML='<strong>'+b.dataset.civilGroup+' qrupu</strong> — '+civilSummaries[b.dataset.civilGroup];document.querySelector('[data-algorithm-topic]').hidden=!['AB','AC'].includes(b.dataset.civilGroup)}));
 
     const search = document.getElementById('topicSearch');
     const cards = [...document.querySelectorAll('.topic-card')];
