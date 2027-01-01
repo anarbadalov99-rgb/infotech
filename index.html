@@ -415,7 +415,7 @@
       // Proqramlaşdırma — 5 sual
       { category: "Proqramlaşdırma", level: "Asan", q: "Python-da ekrana məlumat çıxarmaq üçün hansı funksiyadan istifadə olunur?", a: ["input()", "print()", "type()"], c: 1, e: "print() funksiyası verilmiş mətni və ya qiyməti konsola çıxarır." },
       { category: "Proqramlaşdırma", level: "Asan", q: "Python-da istifadəçidən mətn daxil etməsini almaq üçün hansı funksiya uyğundur?", a: ["input()", "output()", "writeLine()"], c: 0, e: "input() istifadəçidən daxil edilən sətri qəbul edir və qaytarır." },
-      { category: "Proqramlaşdırma", level: "Orta", q: "Python kodunda x = 7; y = 3; print(x % y) nəticəsi nə olacaq?", a: ["2", "1", "2.33"], c: 0, e: "% operatoru bölmə qalığını qaytarır. 7-nin 3-ə bölünməsindən qalıq 1 deyil? Gəlin hesablayaq: 7 = 3×2 + 1, düzgün cavab 1-dir." },
+      { category: "Proqramlaşdırma", level: "Orta", q: "Python kodunda x = 7; y = 3; print(x % y) nəticəsi nə olacaq?", a: ["2", "1", "2.33"], c: 1, e: "% operatoru bölmə qalığını qaytarır. 7 = 3×2 + 1 olduğuna görə nəticə 1-dir." },
       { category: "Proqramlaşdırma", level: "Orta", q: "Python-da şərt yoxlamaq üçün hansı açar sözdən istifadə edilir?", a: ["when", "if", "check"], c: 1, e: "if şərtin doğru olub-olmadığını yoxlayır və uyğun kod blokunun icrasını idarə edir." },
       { category: "Proqramlaşdırma", level: "Çətin", q: "Python-da range(2, 6) hansı ədədləri yaradır?", a: ["2, 3, 4, 5", "2, 3, 4, 5, 6", "1, 2, 3, 4, 5, 6"], c: 0, e: "range() funksiyasında son sərhəd daxil edilmir. range(2, 6) 2-dən 5-ə qədər ədədləri yaradır." },
 
@@ -436,7 +436,7 @@
       // Sistem inzibatçılığı — 5 sual
       { category: "Sistem inzibatçılığı", level: "Asan", q: "Windows-da sistem və tətbiq hadisələrinə haradan baxmaq olar?", a: ["Event Viewer", "Paint", "Calculator"], c: 0, e: "Event Viewer sistem, təhlükəsizlik və tətbiq jurnallarını araşdırmaq üçün istifadə olunur." },
       { category: "Sistem inzibatçılığı", level: "Asan", q: "Active Directory əsasən nə üçün istifadə olunur?", a: ["Domen mühitində istifadəçi və kompüterləri mərkəzləşdirilmiş idarə etmək", "Şəkilləri redaktə etmək", "Video montaj etmək"], c: 0, e: "Active Directory domen mühitində istifadəçiləri, kompüterləri, qrupları və siyasətləri mərkəzləşdirilmiş idarə etməyə imkan verir." },
-      { category: "Sistem inzibatçılığı", level: "Orta", q: "Windows xidmətlərini (services) idarə etmək üçün hansı alət istifadə oluna bilər?", a: ["services.msc", "diskpart בלבד", "notepad.exe"], c: 0, e: "services.msc Windows Services konsolunu açır; burada xidmətləri başlatmaq, dayandırmaq və başlanğıc növünü dəyişmək mümkündür." },
+      { category: "Sistem inzibatçılığı", level: "Orta", q: "Windows xidmətlərini (services) idarə etmək üçün hansı alət istifadə oluna bilər?", a: ["services.msc", "Disk Management", "notepad.exe"], c: 0, e: "services.msc Windows Services konsolunu açır; burada xidmətləri başlatmaq, dayandırmaq və başlanğıc növünü dəyişmək mümkündür." },
       { category: "Sistem inzibatçılığı", level: "Orta", q: "DNS serverin domen mühitində vacib olmasının əsas səbəbi nədir?", a: ["Domen xidmətlərinin və host adlarının tapılmasına kömək etməsi", "Klaviatura dilini dəyişməsi", "RAM həcmini artırması"], c: 0, e: "Active Directory mühitində DNS domen nəzarətçisi və digər xidmətlərin tapılması üçün vacib ad həll etmə mexanizmidir." },
       { category: "Sistem inzibatçılığı", level: "Çətin", q: "Group Policy (GPO) nə üçün istifadə olunur?", a: ["Domen istifadəçiləri və kompüterləri üçün mərkəzi konfiqurasiya siyasətləri tətbiq etmək", "Şəbəkə kabelini test etmək", "BIOS-u avtomatik yeniləmək"], c: 0, e: "GPO parol siyasəti, təhlükəsizlik parametrləri, skriptlər və digər konfiqurasiyaları domen üzrə idarə etməyə imkan verir." },
 
@@ -494,9 +494,9 @@
         quizIndex++;
         renderQuestion();
       } else {
-        qTitle.textContent = "Nəticən: " + quizScore + " / " + quizData.length;
+        const percent = Math.round((quizScore / quizQuestions.length) * 100);\n        qTitle.textContent = "Nəticən: " + quizScore + " / " + quizQuestions.length + " (" + percent + "%)";
         qOptions.innerHTML = "";
-        qFeedback.textContent = quizScore === 5 ? "Əla! Təməl anlayışları yaxşı mənimsəmisən. İndi praktiki tapşırıqlara keç." : quizScore >= 3 ? "Yaxşı başlanğıcdır. İzahları təkrar et və mövzuları praktikada möhkəmləndir." : "Narahat olma — öyrənmə elə buradan başlayır. Yol xəritəsinə qayıdıb təməlləri təkrar et.";
+        qFeedback.textContent = percent >= 85 ? "Əla nəticə! Biliklərin çox yaxşıdır." : percent >= 60 ? "Yaxşı nəticədir. İzahları nəzərdən keçir və zəif mövzuları təkrar et." : "Mövzuları yenidən oxu və testi təkrar et — irəliləyiş məşqlə gəlir.";
         qNext.hidden = true;
         qRestart.hidden = false;
       }
