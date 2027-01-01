@@ -114,11 +114,31 @@
     footer { padding: 28px 0; border-top: 1px solid var(--line); color: #8196af; font-size: .88rem; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
     .footer-inner strong { color: var(--cyan); }
+    .roadmap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
+    .road-step { min-width: 0; padding: 21px 17px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(18,39,64,.92), rgba(10,25,43,.88)); }
+    .step-number { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; margin-bottom: 16px; color: #061321; font-weight: 900; background: linear-gradient(135deg,var(--cyan),#76a9ff); }
+    .road-step h3 { margin: 0 0 8px; font-size: 1rem; }
+    .road-step p { margin: 0 0 15px; color: var(--muted); font-size: .88rem; }
+    .step-tag { display: inline-block; padding: 4px 9px; border-radius: 99px; color: #9cecf3; background: rgba(56,213,232,.08); font-size: .74rem; font-weight: 800; }
+    .quiz-panel { max-width: 780px; padding: 27px; border: 1px solid rgba(56,213,232,.24); border-radius: 22px; background: linear-gradient(145deg, rgba(18,39,64,.96), rgba(10,25,43,.94)); }
+    .quiz-top { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:.84rem; font-weight:750; }
+    .quiz-track { height:7px; margin:13px 0 24px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.08); }
+    .quiz-track span { display:block; width:20%; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--cyan),var(--blue)); transition:width .25s; }
+    .quiz-panel h3 { margin:0 0 17px; font-size:1.2rem; }
+    .quiz-options { display:grid; gap:10px; }
+    .quiz-option { width:100%; padding:13px 15px; text-align:left; color:var(--text); border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.025); cursor:pointer; transition:border-color .2s,background .2s; }
+    .quiz-option:hover:not(:disabled) { border-color:rgba(56,213,232,.55); background:rgba(56,213,232,.06); }
+    .quiz-option:disabled { cursor:default; opacity:1; }
+    .quiz-option.correct { border-color:#49d7a0; background:rgba(73,215,160,.1); }
+    .quiz-option.incorrect { border-color:#ff858b; background:rgba(255,111,121,.09); }
+    .quiz-feedback { min-height:27px; color:var(--muted); font-size:.91rem; }
+    .quiz-actions { display:flex; flex-wrap:wrap; gap:10px; }
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .hero { padding-top: 65px; }
       .hero-visual { min-height: 320px; }
       .topics, .resources { grid-template-columns: repeat(2, 1fr); }
+      .roadmap { grid-template-columns: repeat(2, 1fr); }
       .about-panel { grid-template-columns: 1fr; }
       .profile-frame { max-width: 240px; }
     }
@@ -135,7 +155,7 @@
       .code-window { max-width: 330px; }
       .chip-one { right: 0; } .chip-two { left: 0; }
       section { padding: 57px 0; }
-      .topics, .resources { grid-template-columns: 1fr; }
+      .topics, .resources, .roadmap { grid-template-columns: 1fr; }
       .topic-card, .resource-card { padding: 21px; }
       .about-panel { padding: 22px; gap: 25px; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
@@ -151,6 +171,8 @@
         <a href="#home">Ana səhifə</a>
         <a href="#topics">İstiqamətlər</a>
         <a href="#resources">Resurslar</a>
+        <a href="#roadmap">Yol xəritəsi</a>
+        <a href="#knowledge-check">Mini test</a>
         <a href="#about">Haqqımda</a>
       </nav>
     </div>
@@ -239,9 +261,52 @@
           <p class="section-desc">Bu bölmədə dərs qeydləri, təqdimatlar, tapşırıqlar və faydalı keçidlər paylaşılacaq.</p>
         </div>
         <div class="resources">
-          <article class="resource-card"><span class="resource-label">Dərs materialları</span><h3>İnformatika qeydləri</h3><p>Məktəb mövzuları üzrə izahlar, xülasələr və əlavə oxu materialları.</p></article>
-          <article class="resource-card"><span class="resource-label">Praktika</span><h3>Laboratoriya tapşırıqları</h3><p>Şəbəkə, sistem inzibatçılığı və kibertəhlükəsizlik üzrə praktiki çalışmalar.</p></article>
-          <article class="resource-card"><span class="resource-label">Özünü yoxla</span><h3>Test və çalışmalar</h3><p>Biliklərini möhkəmləndirmək üçün suallar və interaktiv testlər.</p></article>
+          <article class="resource-card"><span class="resource-label">01 · İnformatika</span><h3>Alqoritmik düşüncə</h3><p>Alqoritm, blok-sxem, dəyişən, şərt və dövr anlayışlarını nümunələrlə öyrən. Hər mövzudan sonra kiçik tapşırıq həll et.</p><a class="card-link" href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">Öyrənmə bələdçisi ↗</a></article>
+          <article class="resource-card"><span class="resource-label">02 · Proqramlaşdırma</span><h3>Python-a ilk addım</h3><p>print(), dəyişənlər, verilənlər tipləri, if/else, for və while. Kod yaz, nəticəni yoxla və səhvlərdən öyrən.</p><a class="card-link" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python rəsmi dərsliyi ↗</a></article>
+          <article class="resource-card"><span class="resource-label">03 · Veb</span><h3>HTML, CSS və JavaScript</h3><p>Semantik HTML ilə struktur qur, CSS ilə görünüş ver, JavaScript ilə interaktivlik əlavə et. Kiçik şəxsi layihə hazırla.</p><a class="card-link" href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" rel="noopener">MDN Web Docs ↗</a></article>
+          <article class="resource-card"><span class="resource-label">04 · Şəbəkələr</span><h3>TCP/IP və şəbəkə laboratoriyası</h3><p>IP ünvanı, subnet maskası, gateway, DNS, DHCP, TCP və UDP-ni öyrən. Ping, ipconfig və tracert əmrlərini təhlükəsiz laboratoriyada sına.</p><a class="card-link" href="https://skillsforall.com/" target="_blank" rel="noopener">Cisco Skills for All ↗</a></article>
+          <article class="resource-card"><span class="resource-label">05 · Kibertəhlükəsizlik</span><h3>Müdafiə yönümlü təhlükəsizlik</h3><p>Güclü parol, MFA, yeniləmələr, ehtiyat nüsxə, fişinqin tanınması, logların təhlili və insidentə ilkin reaksiya.</p><a class="card-link" href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">CISA təhlükəsizlik bələdçisi ↗</a></article>
+          <article class="resource-card"><span class="resource-label">06 · Sistem inzibatçılığı</span><h3>Windows, Linux və serverlər</h3><p>İstifadəçi və qruplar, fayl icazələri, xidmətlər, proseslər, Event Viewer, Active Directory və Linux terminalının əsasları.</p><a class="card-link" href="https://learn.microsoft.com/training/" target="_blank" rel="noopener">Microsoft Learn ↗</a></article>
+        </div>
+        <p class="section-desc" style="margin-top:22px">Qeyd: Xarici keçidlər rəsmi və ya tanınmış öyrənmə resurslarına aparır. Praktiki tapşırıqları yalnız öz cihazında, icazəli laboratoriyada və ya təlim platformasında yerinə yetir.</p>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Addım-addım inkişaf</div>
+          <h2>İT öyrənmə yol xəritəsi</h2>
+          <p class="section-desc">Möhkəm bilik təsadüfən yaranmır. Əvvəl təməl anlayışları mənimsə, sonra onları laboratoriya və kiçik layihələrlə möhkəmləndir.</p>
+        </div>
+        <div class="roadmap">
+          <article class="road-step"><span class="step-number">01</span><div><h3>Rəqəmsal təməl</h3><p>Kompüter quruluşu, əməliyyat sistemləri, fayl sistemi, informasiya və alqoritmik düşüncə.</p><span class="step-tag">Baza</span></div></article>
+          <article class="road-step"><span class="step-number">02</span><div><h3>Şəbəkə savadlılığı</h3><p>IPv4, subnetting, DNS, DHCP, TCP/UDP, portlar, router və switch prinsipləri.</p><span class="step-tag">Şəbəkə</span></div></article>
+          <article class="road-step"><span class="step-number">03</span><div><h3>Sistemlərin idarə edilməsi</h3><p>Windows və Linux, istifadəçi hüquqları, xidmətlər, loglar, serverlər və Active Directory.</p><span class="step-tag">SysAdmin</span></div></article>
+          <article class="road-step"><span class="step-number">04</span><div><h3>Təhlükəsizlik və müdafiə</h3><p>CIA triadası, risk, zəiflik, autentifikasiya, firewall, endpoint qorunması və SIEM anlayışları.</p><span class="step-tag">Cybersecurity</span></div></article>
+          <article class="road-step"><span class="step-number">05</span><div><h3>Praktika və portfolio</h3><p>Öz laboratoriyanı qur, gördüyün işi sənədləşdir, nəticələri izah et və kiçik layihələrini paylaş.</p><span class="step-tag">Tətbiq</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="knowledge-check">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Biliklərini yoxla</div>
+          <h2>Mini İT testi</h2>
+          <p class="section-desc">Beş sualı cavablandır. Test öyrənmə üçündür; nəticə səviyyəni tam ölçmür, hansı mövzuları təkrar etməli olduğunu göstərir.</p>
+        </div>
+        <div class="quiz-panel" id="quizPanel">
+          <div class="quiz-top"><span>Başlanğıc səviyyə</span><span id="quizProgress">1 / 5</span></div>
+          <div class="quiz-track"><span id="quizBar"></span></div>
+          <h3 id="quizQuestion">IP ünvanı əsasən nə üçün istifadə olunur?</h3>
+          <div class="quiz-options" id="quizOptions">
+            <button class="quiz-option" type="button" data-answer="0">Kompüterin ekran parlaqlığını tənzimləmək</button>
+            <button class="quiz-option" type="button" data-answer="1">Şəbəkədə cihazı məntiqi olaraq identifikasiya etmək</button>
+            <button class="quiz-option" type="button" data-answer="2">Faylları sıxışdırmaq</button>
+          </div>
+          <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Bir cavab seç.</p>
+          <div class="quiz-actions"><button class="btn btn-primary" id="quizNext" type="button" disabled>Növbəti sual →</button><button class="btn btn-secondary" id="quizRestart" type="button" hidden>Yenidən başla</button></div>
         </div>
       </div>
     </section>
@@ -301,6 +366,70 @@
       });
     });
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const quizData = [
+      { q: "IP ünvanı əsasən nə üçün istifadə olunur?", a: ["Kompüterin ekran parlaqlığını tənzimləmək", "Şəbəkədə cihazı məntiqi olaraq identifikasiya etmək", "Faylları sıxışdırmaq"], c: 1, e: "IP ünvanı şəbəkədə cihazın məntiqi ünvanıdır və məlumatın düzgün istiqamətə çatmasına kömək edir." },
+      { q: "DNS xidmətinin əsas vəzifəsi nədir?", a: ["Domen adlarını IP ünvanlarına çevirmək", "Kompüteri viruslardan təmizləmək", "Wi-Fi siqnalını gücləndirmək"], c: 0, e: "DNS, məsələn, domen adının uyğun IP ünvanını tapmağa kömək edir." },
+      { q: "Güclü hesab təhlükəsizliyi üçün hansı seçim daha doğrudur?", a: ["Bütün saytlarda eyni parol", "Parolu dostla bölüşmək", "Unikal parol və MFA istifadə etmək"], c: 2, e: "Hər hesab üçün unikal parol və çoxfaktorlu autentifikasiya riski azaldır." },
+      { q: "Windows-da sistem və tətbiq hadisələrinə haradan baxmaq olar?", a: ["Event Viewer", "Paint", "Calculator"], c: 0, e: "Event Viewer sistem, təhlükəsizlik və tətbiq jurnallarını araşdırmaq üçün istifadə olunur." },
+      { q: "TCP protokolunun əsas xüsusiyyəti hansıdır?", a: ["Əlaqəsiz və zəmanətsiz ötürmə", "Etibarlı, ardıcıllığı qorunan məlumat ötürülməsi", "Yalnız simsiz şəbəkələrdə işləməsi"], c: 1, e: "TCP əlaqə yönümlüdür; məlumatın ardıcıllığını və çatdırılmasını nəzarətdə saxlayır." }
+    ];
+    let quizIndex = 0, quizScore = 0, quizAnswered = false;
+    const qTitle = document.getElementById('quizQuestion');
+    const qOptions = document.getElementById('quizOptions');
+    const qFeedback = document.getElementById('quizFeedback');
+    const qNext = document.getElementById('quizNext');
+    const qRestart = document.getElementById('quizRestart');
+    const qProgress = document.getElementById('quizProgress');
+    const qBar = document.getElementById('quizBar');
+    function renderQuestion() {
+      const item = quizData[quizIndex];
+      quizAnswered = false;
+      qProgress.textContent = (quizIndex + 1) + " / " + quizData.length;
+      qBar.style.width = (((quizIndex + 1) / quizData.length) * 100) + "%";
+      qTitle.textContent = item.q;
+      qFeedback.textContent = "Bir cavab seç.";
+      qNext.disabled = true;
+      qNext.hidden = false;
+      qNext.textContent = quizIndex === quizData.length - 1 ? "Nəticəni göstər" : "Növbəti sual →";
+      qRestart.hidden = true;
+      qOptions.innerHTML = "";
+      item.a.forEach((answer, index) => {
+        const button = document.createElement('button');
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = answer;
+        button.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const correct = index === item.c;
+          if (correct) quizScore++;
+          [...qOptions.children].forEach((option, i) => {
+            option.disabled = true;
+            if (i === item.c) option.classList.add('correct');
+            else if (i === index) option.classList.add('incorrect');
+          });
+          qFeedback.textContent = (correct ? "Düzgün cavab! " : "Bu dəfə alınmadı. ") + item.e;
+          qNext.disabled = false;
+        });
+        qOptions.appendChild(button);
+      });
+    }
+    qNext.addEventListener('click', () => {
+      if (!quizAnswered) return;
+      if (quizIndex < quizData.length - 1) {
+        quizIndex++;
+        renderQuestion();
+      } else {
+        qTitle.textContent = "Nəticən: " + quizScore + " / " + quizData.length;
+        qOptions.innerHTML = "";
+        qFeedback.textContent = quizScore === 5 ? "Əla! Təməl anlayışları yaxşı mənimsəmisən. İndi praktiki tapşırıqlara keç." : quizScore >= 3 ? "Yaxşı başlanğıcdır. İzahları təkrar et və mövzuları praktikada möhkəmləndir." : "Narahat olma — öyrənmə elə buradan başlayır. Yol xəritəsinə qayıdıb təməlləri təkrar et.";
+        qNext.hidden = true;
+        qRestart.hidden = false;
+      }
+    });
+    qRestart.addEventListener('click', () => { quizIndex = 0; quizScore = 0; renderQuestion(); });
+    renderQuestion();
 
     const search = document.getElementById('topicSearch');
     const cards = [...document.querySelectorAll('.topic-card')];
