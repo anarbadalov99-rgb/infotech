@@ -134,6 +134,33 @@
     .quiz-option.incorrect { border-color:#ff858b; background:rgba(255,111,121,.09); }
     .quiz-feedback { min-height:27px; color:var(--muted); font-size:.91rem; }
     .quiz-actions { display:flex; flex-wrap:wrap; gap:10px; }
+
+    /* InfoTech Academy — structured learning paths */
+    .academy-intro { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 25px; }
+    .academy-point { padding:17px 18px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
+    .academy-point strong { display:block; margin-bottom:4px; color:#dff8ff; }
+    .academy-point span { color:var(--muted); font-size:.87rem; }
+    .course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .course-card { padding:24px; border:1px solid var(--line); border-radius:21px; background:linear-gradient(145deg,rgba(18,39,64,.94),rgba(10,25,43,.9)); }
+    .course-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+    .course-icon { width:46px; height:46px; display:grid; place-items:center; flex:0 0 auto; border-radius:14px; background:rgba(56,213,232,.1); border:1px solid rgba(56,213,232,.18); font-size:1.35rem; }
+    .course-level { padding:5px 9px; border:1px solid rgba(56,213,232,.2); border-radius:99px; color:#9cecf3; background:rgba(56,213,232,.06); font-size:.72rem; font-weight:800; white-space:nowrap; }
+    .course-card h3 { margin:0 0 7px; font-size:1.18rem; }
+    .course-card > p { margin:0; color:var(--muted); font-size:.92rem; }
+    .course-facts { display:flex; flex-wrap:wrap; gap:8px; margin:15px 0 17px; }
+    .course-facts span { padding:5px 9px; border-radius:8px; color:#c7d9ec; background:rgba(255,255,255,.045); font-size:.76rem; }
+    .course-card details { border-top:1px solid var(--line); padding:12px 0 0; margin-top:10px; }
+    .course-card summary { cursor:pointer; color:#8debf2; font-weight:750; font-size:.91rem; }
+    .course-card summary:hover { color:#fff; }
+    .course-content { padding:12px 2px 2px; color:var(--muted); font-size:.88rem; }
+    .course-content h4 { margin:13px 0 5px; color:var(--text); font-size:.91rem; }
+    .course-content ul, .course-content ol { margin:6px 0 10px; padding-left:20px; }
+    .course-content li { margin:4px 0; }
+    .course-content code { color:#9cecf3; background:rgba(56,213,232,.08); padding:2px 5px; border-radius:5px; }
+    .course-outcome { margin-top:12px; padding:11px 13px; border-left:3px solid var(--cyan); border-radius:0 9px 9px 0; background:rgba(56,213,232,.055); }
+    .academy-note { margin-top:20px; padding:18px 20px; border:1px solid rgba(56,213,232,.2); border-radius:16px; color:var(--muted); background:rgba(56,213,232,.045); }
+    .academy-note strong { color:var(--text); }
+    @media (max-width:850px) { .academy-intro { grid-template-columns:1fr; } .course-grid { grid-template-columns:1fr; } }
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .hero { padding-top: 65px; }
@@ -277,20 +304,96 @@
     <section id="lessons">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">InfoTech-in öz dərsləri</div>
-          <h2>Azərbaycan dilində öyrənməyə başla</h2>
-          <p class="section-desc">Bu bölmə InfoTech-in əsas tədris hissəsidir. Mövzular sadə izah, nümunə, praktiki tapşırıq və bilik yoxlaması prinsipi ilə hazırlanır.</p>
+          <div class="section-kicker">InfoTech Academy · Tədris platforması</div>
+          <h2>Bilikdən bacarığa: sistemli öyrənmə</h2>
+          <p class="section-desc">Məktəb səviyyəsində rəqəmsal savadlılıqdan peşəkar İT istiqamətlərinə qədər. Kursu seç, mövzuları ardıcıllıqla öyrən, tapşırıqları yerinə yetir və nəticəni özün yoxla.</p>
         </div>
-        <div class="resources">
-          <article class="resource-card"><span class="resource-label">01 · Məktəblilər üçün</span><h3>İnformatika — başlanğıc</h3><p><strong>Kompüter nədir?</strong> Kompüter məlumatı qəbul edən, emal edən, saxlayan və nəticəni təqdim edən elektron qurğudur. Əsas hissələri prosessor, operativ yaddaş, daimi yaddaş və giriş-çıxış qurğularıdır.</p><p style="margin-top:12px"><strong>Nümunə:</strong> Klaviatura ilə mətn daxil edirik, prosessor onu emal edir, monitor nəticəni göstərir.</p><p style="margin-top:12px"><strong>Tapşırıq:</strong> Kompüterin 3 giriş və 3 çıxış qurğusunu qeyd et.</p></article>
-          <article class="resource-card"><span class="resource-label">02 · Proqramlaşdırma</span><h3>Python — ilk proqram</h3><p><strong>Proqramlaşdırma</strong> kompüterə müəyyən işi necə yerinə yetirməli olduğunu addım-addım bildirməkdir. Python sadə sintaksisli proqramlaşdırma dilidir.</p><p style="margin-top:12px"><strong>Nümunə:</strong> <code>print("Salam, InfoTech!")</code> əmri ekrana mətn çıxarır.</p><p style="margin-top:12px"><strong>Tapşırıq:</strong> Adını və öyrənmək istədiyin İT sahəsini ekrana çıxaran iki print() əmri yaz.</p></article>
-          <article class="resource-card"><span class="resource-label">03 · Kompüter şəbəkələri</span><h3>IP ünvanı nədir?</h3><p><strong>IP ünvanı</strong> şəbəkədə cihazı tanımaq və məlumatı düzgün ünvana çatdırmaq üçün istifadə olunan məntiqi ünvandır. IPv4 ünvanı dörd ədəddən ibarət olur.</p><p style="margin-top:12px"><strong>Nümunə:</strong> <code>192.168.1.10</code> lokal şəbəkədə istifadə oluna bilən IPv4 ünvanıdır.</p><p style="margin-top:12px"><strong>Tapşırıq:</strong> Ev şəbəkəsində router-in rolunu öz sözlərinlə izah et.</p></article>
-          <article class="resource-card"><span class="resource-label">04 · Kibertəhlükəsizlik</span><h3>Hesabını necə qorumalı?</h3><p>İnformasiya təhlükəsizliyinin əsas məqsədlərindən biri məlumatın məxfiliyini, bütövlüyünü və əlçatanlığını qorumaqdır. Bu üçlük CIA triadası adlanır.</p><p style="margin-top:12px"><strong>Nümunə:</strong> Unikal parol və çoxfaktorlu autentifikasiya hesabın ələ keçirilməsi riskini azaldır.</p><p style="margin-top:12px"><strong>Tapşırıq:</strong> Fişinq mesajını tanımağa kömək edən 3 əlamət yaz.</p></article>
+        <div class="academy-intro">
+          <div class="academy-point"><strong>01 · Anla</strong><span>Anlaşılan nəzəri izahlar, terminlər və real nümunələr.</span></div>
+          <div class="academy-point"><strong>02 · Tətbiq et</strong><span>Addım-addım praktiki çalışmalar və mini layihələr.</span></div>
+          <div class="academy-point"><strong>03 · Yoxla</strong><span>Mövzu sonu sualları və özünüqiymətləndirmə.</span></div>
         </div>
-        <div class="cta" style="margin-top:22px;padding:28px">
-          <h3 style="margin:0 0 8px">Dərslər mərhələli şəkildə genişlənəcək</h3>
-          <p style="margin-bottom:0">Hər istiqamətə yeni mövzular, şəkilli izahlar, kod nümunələri, laboratoriyalar və ayrıca testlər əlavə ediləcək.</p>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-top"><div class="course-icon">💻</div><span class="course-level">Başlanğıc</span></div>
+            <h3>İnformatika və rəqəmsal savadlılıq</h3>
+            <p>Kompüterin necə işlədiyini, məlumatın necə təqdim və emal olunduğunu, rəqəmsal mühitdə təhlükəsiz davranmağı öyrən.</p>
+            <div class="course-facts"><span>3 modul</span><span>Məktəblilər və yeni başlayanlar</span><span>Nəzəriyyə + çalışma</span></div>
+            <details><summary>Kurs proqramı və tapşırıqlar</summary><div class="course-content">
+              <h4>Modul 1. Kompüterin quruluşu</h4><ul><li>CPU, RAM, SSD/HDD və ana platanın funksiyaları.</li><li>Giriş, çıxış və həm giriş, həm çıxış qurğuları.</li><li>Əməliyyat sistemi ilə tətbiqi proqramın fərqi.</li></ul>
+              <h4>Modul 2. İnformasiya və fayllar</h4><ul><li>Bit, bayt, KB, MB, GB anlayışları.</li><li>Fayl, qovluq, genişlənmə və fayl yolları.</li><li>İkilik say sistemi və sadə çevirmələr.</li></ul>
+              <h4>Modul 3. Alqoritmik düşüncə</h4><ul><li>Alqoritmin xassələri və təqdimetmə üsulları.</li><li>Xətti, budaqlanan və dövri strukturlar.</li><li>Gündəlik bir işi addımlara bölmək.</li></ul>
+              <div class="course-outcome"><strong>Praktiki tapşırıq:</strong> Kompüterin əsas komponentlərini cədvəldə göstər, hər birinin funksiyasını yaz və faylları mövzuya uyğun qovluq strukturunda təşkil et.</div>
+              <h4>Özünü yoxla</h4><ol><li>RAM və SSD arasında əsas fərq nədir?</li><li>Printer giriş, yoxsa çıxış qurğusudur?</li><li>Alqoritmdə şərt hansı məqsədlə istifadə olunur?</li></ol>
+            </div></details>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><div class="course-icon">🐍</div><span class="course-level">Başlanğıc → Orta</span></div>
+            <h3>Python proqramlaşdırma</h3>
+            <p>İlk kod sətirlərindən dəyişənlərə, şərtlərə və dövrlərə qədər proqramlaşdırmanın əsas məntiqini mənimsə.</p>
+            <div class="course-facts"><span>3 modul</span><span>Kod nümunələri</span><span>Mini layihə</span></div>
+            <details><summary>Kurs proqramı və tapşırıqlar</summary><div class="course-content">
+              <h4>Modul 1. İlk addımlar</h4><ul><li>Python və proqramlaşdırma mühiti.</li><li><code>print()</code>, <code>input()</code> və şərhlər.</li><li>Dəyişənlər və əsas məlumat tipləri: <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code>.</li></ul>
+              <h4>Modul 2. Məntiq və təkrarlanma</h4><ul><li>Müqayisə və məntiqi operatorlar.</li><li><code>if / elif / else</code> şərt blokları.</li><li><code>for</code> və <code>while</code> dövrləri, <code>range()</code>.</li></ul>
+              <h4>Modul 3. Kolleksiyalar və funksiyalar</h4><ul><li>List və dictionary ilə ilkin iş.</li><li>Funksiya yaratmaq, parametr və qaytarılan dəyər.</li><li>Sadə xətaları oxumaq və düzəltmək.</li></ul>
+              <div class="course-outcome"><strong>Praktiki tapşırıq:</strong> İstifadəçidən adını və yaşını alan, sonra salamlayan və yaşını növbəti il üçün hesablayan proqram yaz. Daha sonra ədədlərin cəmini hesablayan funksiya əlavə et.</div>
+              <h4>Özünü yoxla</h4><ol><li><code>input()</code> hansı tipdə məlumat qaytarır?</li><li><code>17 % 5</code> ifadəsinin nəticəsi nədir?</li><li>Dövr və şərt operatorunun fərqi nədir?</li></ol>
+            </div></details>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><div class="course-icon">🌐</div><span class="course-level">Başlanğıc → Orta</span></div>
+            <h3>Kompüter şəbəkələri</h3>
+            <p>Cihazların bir-biri ilə necə əlaqə qurduğunu, IP ünvanlama və əsas şəbəkə xidmətlərinin iş prinsipini öyrən.</p>
+            <div class="course-facts"><span>3 modul</span><span>Şəbəkə sxemləri</span><span>Packet Tracer hazırlığı</span></div>
+            <details><summary>Kurs proqramı və tapşırıqlar</summary><div class="course-content">
+              <h4>Modul 1. Şəbəkənin əsasları</h4><ul><li>LAN, WAN, WLAN və topologiyalar.</li><li>Switch, router, access point və modem.</li><li>OSI və TCP/IP modellərinin məqsədi.</li></ul>
+              <h4>Modul 2. IPv4 və subnetting</h4><ul><li>IPv4 ünvanının şəbəkə və host hissələri.</li><li>Subnet maskası və CIDR prefiksi.</li><li>Private/public IP, default gateway anlayışları.</li></ul>
+              <h4>Modul 3. Protokollar və xidmətlər</h4><ul><li>DNS, DHCP və NAT-ın rolu.</li><li>TCP və UDP fərqləri.</li><li>HTTP/HTTPS, SSH, DNS və DHCP portlarına giriş.</li></ul>
+              <div class="course-outcome"><strong>Praktiki tapşırıq:</strong> 3 kompüter və bir switch-dən ibarət kiçik LAN sxemi çək. Cihazlara eyni subnet daxilində IP ünvanları ver və gateway-in nə zaman lazım olduğunu izah et.</div>
+              <h4>Özünü yoxla</h4><ol><li><code>192.168.1.10/24</code> ünvanının subnet maskası nədir?</li><li>DNS nəyi həll edir?</li><li>Switch və router hansı səviyyədə fərqli funksiyalar daşıyır?</li></ol>
+            </div></details>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><div class="course-icon">🛡️</div><span class="course-level">Başlanğıc → Orta</span></div>
+            <h3>Kibertəhlükəsizlik</h3>
+            <p>İnformasiya aktivlərini, riskləri və müdafiə prinsiplərini öyrən; təhlükəsiz və etik laboratoriya vərdişləri formalaşdır.</p>
+            <div class="course-facts"><span>3 modul</span><span>Müdafiə yönümlü</span><span>Case study</span></div>
+            <details><summary>Kurs proqramı və tapşırıqlar</summary><div class="course-content">
+              <h4>Modul 1. Təhlükəsizlik təməlləri</h4><ul><li>CIA triadası: məxfilik, bütövlük və əlçatanlıq.</li><li>Təhdid, zəiflik, risk və təsir anlayışları.</li><li>Autentifikasiya, avtorizasiya və MFA.</li></ul>
+              <h4>Modul 2. Gündəlik müdafiə</h4><ul><li>Fişinq və sosial mühəndisliyin əlamətləri.</li><li>Parol meneceri, MFA və yeniləmələr.</li><li>Firewall, antivirus/EDR və ehtiyat nüsxə.</li></ul>
+              <h4>Modul 3. Təhlükəsizlik əməliyyatlarına giriş</h4><ul><li>Log və hadisə (event) anlayışları.</li><li>SIEM-in rolu və SOC analitikinin ilkin işi.</li><li>Hadisəni qeydə almaq, araşdırmaq və eskalasiya etmək.</li></ul>
+              <div class="course-outcome"><strong>Praktiki tapşırıq:</strong> Nümunə fişinq e-poçtunu təhlil et: göndərən ünvanı, link domeni, təcili tələb və əlavə fayl kimi göstəriciləri müəyyənləşdir. Real sistemlərə icazəsiz müdaxilə etmə.</div>
+              <h4>Özünü yoxla</h4><ol><li>CIA triadasında bütövlük nə deməkdir?</li><li>MFA paroldan əlavə hansı amilləri istifadə edə bilər?</li><li>SIEM müxtəlif mənbələrdən hansı məlumatları toplayır?</li></ol>
+            </div></details>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><div class="course-icon">⚙️</div><span class="course-level">Başlanğıc → Orta</span></div>
+            <h3>Sistem inzibatçılığı</h3>
+            <p>Windows və Linux sistemlərinin idarə edilməsinə, istifadəçi hüquqlarına, xidmətlərə və server anlayışlarına yiyələn.</p>
+            <div class="course-facts"><span>3 modul</span><span>Windows + Linux</span><span>Virtual laboratoriya</span></div>
+            <details><summary>Kurs proqramı və tapşırıqlar</summary><div class="course-content">
+              <h4>Modul 1. Əməliyyat sistemi və istifadəçilər</h4><ul><li>Proses, xidmət, fayl sistemi və icazələr.</li><li>Windows Task Manager, Services və Event Viewer.</li><li>Linux terminalına və əsas əmrlərə giriş.</li></ul>
+              <h4>Modul 2. Şəbəkə və server xidmətləri</h4><ul><li>Server və client-server modeli.</li><li>DNS, DHCP və fayl paylaşımı.</li><li>Uzaqdan idarəetmə və sistem yeniləmələri.</li></ul>
+              <h4>Modul 3. Active Directory-yə giriş</h4><ul><li>Domen, Domain Controller, OU və istifadəçi hesabı.</li><li>Qruplar, icazələr və Group Policy anlayışı.</li><li>Logların və əsas nasazlıqların araşdırılması.</li></ul>
+              <div class="course-outcome"><strong>Praktiki tapşırıq:</strong> Təhlükəsiz virtual maşında standart istifadəçi yarat, ona məhdud hüquqlar ver və Event Viewer-də hesabla bağlı hadisələri tap. Dəyişiklikləri əvvəlcə laboratoriyada sına.</div>
+              <h4>Özünü yoxla</h4><ol><li>Domain Controller-in əsas rolu nədir?</li><li>Standart istifadəçi ilə administrator hesabı niyə ayrılmalıdır?</li><li>Event Viewer hansı problemlərin araşdırılmasına kömək edir?</li></ol>
+            </div></details>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><div class="course-icon">📊</div><span class="course-level">Başlanğıc → Orta</span></div>
+            <h3>Ofis proqramları və məhsuldarlıq</h3>
+            <p>Word, Excel və PowerPoint alətlərindən sənədləşmə, məlumatların təhlili və təqdimat hazırlamaq üçün səmərəli istifadə et.</p>
+            <div class="course-facts"><span>3 modul</span><span>Gündəlik tətbiq</span><span>Fayl tapşırıqları</span></div>
+            <details><summary>Kurs proqramı və tapşırıqlar</summary><div class="course-content">
+              <h4>Modul 1. Microsoft Word</h4><ul><li>Üslublar, başlıqlar, səhifə quruluşu və cədvəllər.</li><li>Avtomatik məzmun cədvəli və səhifə nömrələri.</li><li>PDF ixracı və sənədin yoxlanması.</li></ul>
+              <h4>Modul 2. Microsoft Excel</h4><ul><li>Xana, diapazon, nisbi və mütləq istinad.</li><li><code>SUM</code>, <code>AVERAGE</code>, <code>COUNTIF</code> funksiyaları.</li><li>Sort, Filter, diaqramlar və məlumatların təmizlənməsi.</li></ul>
+              <h4>Modul 3. Microsoft PowerPoint</h4><ul><li>Slayd strukturu və vizual iyerarxiya.</li><li>Şəkil, diaqram və cədvəllərdən istifadə.</li><li>Təqdimatın auditoriyaya uyğun hazırlanması.</li></ul>
+              <div class="course-outcome"><strong>Praktiki tapşırıq:</strong> Excel-də 10 sətirlik nümunə qiymət cədvəli qur, orta balı hesabla və diaqram yarat. Nəticələri Word hesabatında izah et, sonra 3 slaydlıq təqdimat hazırla.</div>
+              <h4>Özünü yoxla</h4><ol><li>Excel-də <code>$A$1</code> nə üçün istifadə olunur?</li><li>Word Styles sənədin strukturuna necə kömək edir?</li><li>Təqdimatda bir slayda həddən artıq mətn yerləşdirmək niyə düzgün deyil?</li></ol>
+            </div></details>
+          </article>
         </div>
+        <div class="academy-note"><strong>Öyrənmə prinsipi:</strong> Kurslar pilləli şəkildə genişləndiriləcək. Bu ilkin kurikulum hər istiqamətin əsas mövzularını, praktiki tətbiqini və özünü yoxlama suallarını göstərir. Növbəti yeniləmələrdə hər modul ayrıca tam dərsə, laboratoriyaya və mövzu testinə çevriləcək.</div>
       </div>
     </section>
 
