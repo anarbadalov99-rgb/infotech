@@ -519,6 +519,42 @@
 <h3>9. DİM tapşırıqlarında diqqət edilməli məqamlar</h3>
 <ul><li>“Minimum bit sayı” soruşulursa, 2ⁱ ≥ N şərtini yoxla; N-in logaritmini sadəcə yuvarlaqlaşdırma.</li><li>Simvol sayarkən boşluq və durğu işarələrini də daxil et.</li><li>Rəng sayı ilə rəng dərinliyi eyni deyil: 256 rəng üçün 8 bit/piksel lazımdır.</li><li>İki təsvirin piksel sayı eynidirsə, həcmləri bit dərinliklərinin nisbəti ilə müqayisə oluna bilər.</li><li>Vektor təsvir üçün rastr düsturunu tətbiq etmə.</li><li>Səs hesablamasında stereo/mono kanal sayını və müddəti nəzərdən qaçırma.</li><li>Bit, bayt və KB çevirmələrini aralıq mərhələlərdə də düzgün apar.</li></ul>
 <div class="lesson-callout"><strong>Əhatə dairəsi barədə qeyd</strong><p>Bu dərs DİM-in rəsmi proqramındakı ədədi, mətn, rastr, vektor və səs informasiyasının kodlaşdırılması, kodlaşdırılmış informasiyanın həcmi və informasiya miqdarının ölçülməsi mövzularını əhatə edir. UTF-8 barədə qeyd müasir texniki dəqiqlik üçündür; testdə həmişə tapşırığın verdiyi kodlaşdırma şərti əsas götürülməlidir. DİM-in 2027-ci il proqramında bu mövzular ayrıca göstərilib.</p></div>
+<div class="lesson-practice">
+<strong>Əlavə tapşırıq bankı — 20 məsələ</strong>
+<p>Bu tapşırıqlar əsas 30 suallıq testdən ayrıdır. Hər birini əvvəlcə özün həll et, sonra “Həlli göstər” hissəsini aç. Burada qapalı testdən əlavə, qısa cavab və çoxmərhələli hesablama bacarığı da yoxlanılır.</p>
+<details><summary>A. Kodlaşdırma və informasiya vahidləri — 5 tapşırıq</summary>
+<ol>
+<li>300 müxtəlif simvol sabit uzunluqlu kodla kodlaşdırılır. Minimum kod uzunluğunu və 300 simvolluq mətnin həcmini tap. <details><summary>Həlli</summary><p>2⁸ = 256 azdır, 2⁹ = 512 kifayətdir. Bir simvol 9 bitdir. 300 × 9 = 2700 bit = 337,5 bayt. <strong>Cavab: 9 bit; 2700 bit (337,5 bayt).</strong></p></details></li>
+<li>48 müxtəlif obyekt üçün minimum neçə bit lazımdır? <details><summary>Həlli</summary><p>2⁵ = 32 < 48, 2⁶ = 64 ≥ 48. <strong>Cavab: 6 bit.</strong></p></details></li>
+<li>5 bitlə neçə fərqli kod yaratmaq olar? <details><summary>Həlli</summary><p>2⁵ = <strong>32 kod.</strong></p></details></li>
+<li>4096 baytı KB-la ifadə et. <details><summary>Həlli</summary><p>4096 ÷ 1024 = <strong>4 KB.</strong></p></details></li>
+<li>0,75 MB neçə KB-dır? <details><summary>Həlli</summary><p>0,75 × 1024 = <strong>768 KB.</strong></p></details></li>
+</ol></details>
+<details><summary>B. Mətn kodlaşdırılması — 4 tapşırıq</summary>
+<ol start="6">
+<li>96 simvollu əlifbada bir simvol üçün minimum sabit kod uzunluğunu tap. 96 simvolluq mətnin həcmini bitlə hesabla. <details><summary>Həlli</summary><p>2⁶ = 64 azdır, 2⁷ = 128 kifayətdir. 96 × 7 = <strong>672 bit.</strong></p></details></li>
+<li>64 simvoldan ibarət mətnin hər simvolu 16 bitlə kodlaşdırılır. Həcmi baytla tap. <details><summary>Həlli</summary><p>64 × 16 = 1024 bit; 1024 ÷ 8 = <strong>128 bayt.</strong></p></details></li>
+<li>2016 bitlik mətnin hər simvolu 7 bitlə kodlaşdırılıb. Mətn neçə simvoldan ibarətdir? <details><summary>Həlli</summary><p>2016 ÷ 7 = <strong>288 simvol.</strong></p></details></li>
+<li>“Salam, dünya!” ifadəsində hər simvol, boşluq və durğu işarəsi daxil olmaqla, 8 bitlə kodlaşdırılır. Həcmi baytla tap. <details><summary>Həlli</summary><p>İfadədə 13 simvol var: “Salam,” 6, boşluq 1, “dünya!” 6. 13 × 8 = 104 bit = <strong>13 bayt.</strong></p></details></li>
+</ol></details>
+<details><summary>C. Rastr qrafikası — 5 tapşırıq</summary>
+<ol start="10">
+<li>800 × 600 piksel, 4 rəngli təsvirin sıxılmamış həcmini KB-la tap. <details><summary>Həlli</summary><p>4 rəng = 2 bit/piksel. 800 × 600 × 2 = 960000 bit; ÷8 = 120000 bayt; ÷1024 = <strong>117,1875 KB.</strong></p></details></li>
+<li>512 × 512 piksel, 16 rəngli təsvirin həcmini KB-la tap. <details><summary>Həlli</summary><p>16 rəng = 4 bit/piksel. 512 × 512 × 4 = 1048576 bit; ÷8 ÷1024 = <strong>128 KB.</strong></p></details></li>
+<li>Eyni sayda pikselə malik iki təsvirin rəng dərinlikləri 8 bit və 24 bitdir. Birlikdə həcmləri 64 MB-dır. 8 bitlik təsvirin həcmini tap. <details><summary>Həlli</summary><p>Həcmlərin nisbəti 8:24 = 1:3. Cəmi 4 paydır; 64 ÷ 4 = <strong>16 MB.</strong></p></details></li>
+<li>1920 × 1080 piksel, 24 bit rəng dərinliyi olan təsvirin həcmini baytla hesabla. <details><summary>Həlli</summary><p>1920 × 1080 × 24 ÷ 8 = <strong>6 220 800 bayt.</strong></p></details></li>
+<li>200 × 150 piksel, 256 rəngli təsvirin həcmini baytla tap. <details><summary>Həlli</summary><p>256 rəng = 8 bit/piksel. 200 × 150 × 8 ÷ 8 = <strong>30 000 bayt.</strong></p></details></li>
+</ol></details>
+<details><summary>D. Səs informasiyası — 6 tapşırıq</summary>
+<ol start="15">
+<li>22050 Hz, 8 bit, mono, 4 saniyəlik sıxılmamış səsin həcmini baytla hesabla. <details><summary>Həlli</summary><p>22050 × 8 × 1 × 4 ÷ 8 = <strong>88 200 bayt.</strong></p></details></li>
+<li>44100 Hz, 16 bit, stereo, 3 saniyəlik səsin həcmini baytla tap. <details><summary>Həlli</summary><p>44100 × 16 × 2 × 3 ÷ 8 = <strong>529 200 bayt.</strong></p></details></li>
+<li>8000 Hz, 8 bit, mono səsin həcmi 16000 baytdır. Yazının müddətini tap. <details><summary>Həlli</summary><p>t = 16000 × 8 ÷ (8000 × 8 × 1) = <strong>2 saniyə.</strong></p></details></li>
+<li>2 saniyəlik stereo səs 8 bit dərinliklə kodlaşdırılıb və həcmi 64000 baytdır. Diskretləşdirmə tezliyini tap. <details><summary>Həlli</summary><p>f = 64000 × 8 ÷ (8 × 2 × 2) = <strong>16000 Hz.</strong></p></details></li>
+<li>44100 Hz, stereo, 1 saniyəlik səsin həcmi 176400 baytdır. Bit dərinliyini tap. <details><summary>Həlli</summary><p>b = 176400 × 8 ÷ (44100 × 2 × 1) = <strong>16 bit.</strong></p></details></li>
+<li>44100 Hz, 16 bit, stereo səsin həcmi 352800 baytdır. Müddəti tap. <details><summary>Həlli</summary><p>t = 352800 × 8 ÷ (44100 × 16 × 2) = <strong>2 saniyə.</strong></p></details></li>
+</ol></details>
+</div>
 <section class="topic-quiz" id="dimTopic2Quiz" aria-label="Mövzu üzrə 30 suallıq test"><div class="topic-quiz-head"><div><span class="dim-tag">DİM proqramına uyğun mövzu testi</span><h3>30 sualla biliyini yoxla</h3><p>10 asan, 10 orta, 10 çətin sual. Hesablama suallarında izah göstərilir.</p></div><div class="topic-quiz-count"><strong>30</strong><span>sual</span></div></div><div class="topic-quiz-levels"><span>1–10 · Asan</span><span>11–20 · Orta</span><span>21–30 · Çətin</span></div><div class="topic-quiz-progress"><div id="dimQ2ProgressBar"></div></div><div class="topic-quiz-meta"><span id="dimQ2Level">Asan səviyyə</span><span id="dimQ2Progress">1 / 30</span></div><div id="dimQ2Question" class="topic-quiz-question"></div><div id="dimQ2Options" class="topic-quiz-options"></div><div id="dimQ2Feedback" class="topic-quiz-feedback" aria-live="polite">Cavab variantlarından birini seç.</div><div class="topic-quiz-actions"><button class="btn btn-primary" id="dimQ2Next" type="button" disabled>Növbəti sual →</button><button class="btn btn-secondary" id="dimQ2Restart" type="button" hidden>Testi yenidən başlat</button></div><div id="dimQ2Result" class="topic-quiz-result" hidden></div></section>
 <div class="lesson-sources"><strong>İstinad edilən mənbələr</strong><ul><li><a href="https://dim.gov.az/CkImage/Proqramlar_2026_Az_1758717071.pdf" target="_blank" rel="noopener">DİM – 2027-ci il qəbul imtahanının informatika proqramı</a>.</li><li><a href="https://www.e-derslik.edu.az/player/index3.php?book_id=367" target="_blank" rel="noopener">İnformatika – 8-ci sinif, e-Dərslik</a>.</li><li><a href="https://trims.edu.az/noduploads/book/quot-informatika-quot-fanni-uzra-7-ci-sinif-ucun-metodik-vasait.pdf" target="_blank" rel="noopener">İnformatika – 7-ci sinif metodik vəsaiti</a>.</li></ul><p>Test tapşırıqları InfoTech tərəfindən müstəqil hazırlanıb; DİM-in rəsmi suallarının köçürülmüş variantı deyil.</p></div>
 </div></details>
