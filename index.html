@@ -523,7 +523,7 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="lab-pane" id="networkLab" hidden>
 <h3>Şəbəkə laboratoriyası</h3><p class="lab-help">IP ünvanlarını və subnetləri hesabla, sonra DHCP və DNS sorğularının necə işlədiyini simulyasiya et. Bütün hesablamalar brauzerdə aparılır; real şəbəkəyə sorğu göndərilmir.</p>
 <div class="net-grid">
-<section class="net-card"><h4>1. IPv4 / Subnet kalkulyatoru</h4>
+<div class="net-card"><h4>1. IPv4 / Subnet kalkulyatoru</h4>
 <div class="net-fields"><input id="netIp" value="192.168.1.10" aria-label="IPv4 ünvanı" placeholder="192.168.1.10"><select id="netCidr" aria-label="CIDR prefiksi"><option>/24</option><option>/16</option><option>/25</option><option>/26</option><option>/27</option><option>/28</option><option>/29</option><option>/30</option><option>/31</option><option>/32</option><option>/23</option><option>/22</option><option>/20</option><option>/8</option><option>/0</option></select></div>
 <div class="net-presets"><button class="lab-btn secondary" data-net-preset="192.168.1.10|24">/24 nümunəsi</button><button class="lab-btn secondary" data-net-preset="10.0.0.5|26">/26 nümunəsi</button><button class="lab-btn secondary" data-net-preset="172.16.4.20|28">/28 nümunəsi</button><button class="lab-btn" id="calculateSubnet">Hesabla</button></div>
 <div class="net-status" id="netStatus" aria-live="polite">Nümunə ünvan üçün nəticələr göstərilir.</div><div class="net-results" id="netResults">
