@@ -135,6 +135,26 @@
     .quiz-feedback { min-height:27px; color:var(--muted); font-size:.91rem; }
     .quiz-actions { display:flex; flex-wrap:wrap; gap:10px; }
 
+
+    /* DİM entrance preparation track */
+    .dim-banner { padding:24px; margin-bottom:22px; border:1px solid rgba(56,213,232,.24); border-radius:20px; background:linear-gradient(125deg,rgba(12,91,117,.22),rgba(18,39,64,.88)); }
+    .dim-banner-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:17px; }
+    .dim-stat { padding:13px; border-radius:12px; background:rgba(255,255,255,.045); }
+    .dim-stat strong { display:block; color:#9cecf3; font-size:1.35rem; }
+    .dim-stat span { color:var(--muted); font-size:.78rem; }
+    .dim-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .dim-topic { padding:19px; border:1px solid var(--line); border-radius:17px; background:rgba(13,31,51,.78); }
+    .dim-topic summary { cursor:pointer; color:var(--text); font-weight:800; line-height:1.4; }
+    .dim-topic summary::marker { color:#66dce9; }
+    .dim-topic p,.dim-topic li { color:var(--muted); font-size:.88rem; }
+    .dim-topic ul { padding-left:19px; margin:11px 0 3px; }
+    .dim-topic li { margin:5px 0; }
+    .dim-tag { display:inline-block; margin:0 0 9px; color:#91eaf1; font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .dim-disclaimer { margin-top:17px; padding:14px 16px; border-left:3px solid #e6b65c; border-radius:0 10px 10px 0; background:rgba(230,182,92,.07); color:var(--muted); font-size:.87rem; }
+    .exam-types { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .exam-types span { padding:7px 10px; border:1px solid rgba(120,210,225,.18); border-radius:9px; color:#d4f4f5; background:rgba(56,213,232,.06); font-size:.78rem; }
+    @media(max-width:850px){.dim-grid{grid-template-columns:1fr}.dim-banner-grid{grid-template-columns:1fr}}
+
     /* InfoTech Academy — structured learning paths */
     .academy-intro { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 25px; }
     .academy-point { padding:17px 18px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
@@ -199,6 +219,7 @@
         <a href="#home">Ana səhifə</a>
         <a href="#topics">İstiqamətlər</a>
         <a href="#resources">Dərslər və resurslar</a>
+        <a href="#dim-prep">DİM abituriyent hazırlığı</a>
         <a href="#lessons">Azərbaycan dilində dərslər</a>
         <a href="#roadmap">Yol xəritəsi</a>
         <a href="#knowledge-check">Mini test</a>
@@ -298,6 +319,39 @@
           <article class="resource-card"><span class="resource-label">Əlavə mənbə · Şəbəkə</span><h3>Cisco Skills for All</h3><p>Şəbəkə və kibertəhlükəsizlik üzrə rəsmi təlimlər. Əsas dərslərdən sonra əlavə praktika üçün istifadə et.</p><a class="card-link" href="https://skillsforall.com/" target="_blank" rel="noopener">Əlavə təlimlər ↗</a></article>
         </div>
         <p class="section-desc" style="margin-top:22px">Qeyd: Xarici keçidlər rəsmi və ya tanınmış öyrənmə resurslarına aparır. Praktiki tapşırıqları yalnız öz cihazında, icazəli laboratoriyada və ya təlim platformasında yerinə yetir.</p>
+      </div>
+    </section>
+
+    <section id="dim-prep">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">DİM · I ixtisas qrupu · İnformatika</div>
+          <h2>Abituriyent hazırlığı</h2>
+          <p class="section-desc">DİM-in ali təhsil müəssisələrinə qəbul imtahanının informatika proqramı əsasında qurulmuş mövzu xəritəsi. Məqsəd əzbərləmək deyil, anlayışı öyrənmək, hesablamaq, tətbiq etmək və cavabı əsaslandırmaqdır.</p>
+        </div>
+        <div class="dim-banner">
+          <div class="course-top"><div><span class="dim-tag">2027 qəbul proqramı</span><h3 style="margin:0 0 7px">DİM proqramına uyğun hazırlıq</h3><p style="margin:0;color:var(--muted)">V–XI sinif informatika dərslikləri əsasında. Hər mövzu nəzəriyyə, həll nümunəsi, tapşırıq və mövzu testi ilə genişləndiriləcək.</p></div><span class="course-level">I qrup</span></div>
+          <div class="dim-banner-grid">
+            <div class="dim-stat"><strong>10</strong><span>əsas mövzu bloku</span></div>
+            <div class="dim-stat"><strong>3 tip</strong><span>qapalı, kodlaşdırılan açıq və yazılı cavablı tapşırıqlar</span></div>
+            <div class="dim-stat"><strong>V–XI</strong><span>sinif dərslikləri əsasında</span></div>
+          </div>
+          <div class="exam-types"><span>Çoxseçimli suallar</span><span>Hesablama tapşırıqları</span><span>Uyğunluğu müəyyən et</span><span>Sərbəst yazılı cavab</span></div>
+          <p style="margin:13px 0 0;font-size:.82rem;color:var(--muted)">Rəsmi mənbə: <a href="https://dim.gov.az/CkImage/Proqramlar_2026_Az_1758717071.pdf" target="_blank" rel="noopener">DİM – 2027-ci il qəbul imtahanı proqramları (Azərbaycan bölməsi)</a></p>
+        </div>
+        <div class="dim-grid">
+          <details class="dim-topic" open><summary>01. İnformasiya və informasiya prosesləri. İnformasiya təhlükəsizliyi</summary><ul><li>İnformasiya, informatika, informasiyanın xassələri, növləri və təqdimetmə formaları.</li><li>İnformasiyanın ötürülməsi, emalı, saxlanması və qorunması.</li><li>Kriptoqrafiya və kibercinayətkarlıq haqqında əsas anlayışlar.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Gündəlik situasiyalarda informasiya proseslərini müəyyənləşdir və məxfilik, bütövlük, əlçatanlıq anlayışlarını fərqləndir.</p></details>
+          <details class="dim-topic"><summary>02. İnformasiyanın kodlaşdırılması və miqdarının ölçülməsi</summary><ul><li>Ədədi informasiyanın kodlaşdırılması və kodlaşdırılmış informasiyanın həcmi.</li><li>Mətn informasiyası, simvolların kodlaşdırılması.</li><li>Rastr və vektor qrafikası, qrafik informasiyanın həcmi.</li><li>Səs informasiyasının kodlaşdırılması və ölçü vahidləri.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Verilmiş təsvirin ölçülərinə və rəng dərinliyinə əsasən yaddaş həcmini hesabla; bit, bayt və daha böyük vahidləri çevir.</p></details>
+          <details class="dim-topic"><summary>03. Say sistemləri</summary><ul><li>Mövqeli və mövqesiz say sistemləri.</li><li>İkilik, səkkizlik və onaltılıq say sistemləri.</li><li>Say sistemləri arasında çevirmələr.</li><li>Müxtəlif say sistemlərində hesab əməlləri.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Ədədi bir say sistemindən digərinə çevir, nəticəni yoxla və ikilik sistemdə toplama əməliyyatı apar.</p></details>
+          <details class="dim-topic"><summary>04. Modelləşdirmə</summary><ul><li>Model və modellərin təsnifatı.</li><li>İnformasiya modelləri: cədvəl, ağac və qraf.</li><li>Kompüter modelləşdirməsi.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Verilmiş şərtə uyğun ağac və ya qraf modeli qur, modelin elementlərini və əlaqələrini izah et.</p></details>
+          <details class="dim-topic"><summary>05. Kompüterin aparat təminatı</summary><ul><li>Kompüterlərin təsnifatı və fərdi kompüter növləri.</li><li>Prosessor, sistem lövhəsi, portlar və bağlayıcılar.</li><li>Giriş və çıxış qurğuları.</li><li>RAM, ROM, HDD, SSD, keş, optik və fləş yaddaş.</li><li>Kompüterin əsas xarakteristikaları.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Qurğuları funksiyasına görə qruplaşdır, yaddaş növlərini müqayisə et və uyğun komponenti seç.</p></details>
+          <details class="dim-topic"><summary>06. Proqram təminatı və əməliyyat sistemi</summary><ul><li>Sistem proqramları, əməliyyat sistemləri, utilitlər və drayverlər.</li><li>İş masası, pəncərələr, fayl və qovluqlar.</li><li>Fayl sistemləri və fayllar üzərində əməliyyatlar.</li><li>Tətbiqi proqramlar, qrafik redaktorlar və verilənlər bazası sistemləri.</li><li>Ziyanverici proqramlar və antiviruslar.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Proqramları təyinatına görə təsnif et, fayl yolu və fayl əməliyyatlarını təhlil et.</p></details>
+          <details class="dim-topic"><summary>07. Mətn prosessorları və cədvəl prosessorları</summary><ul><li>Mətn sənədinin yaradılması, redaktəsi və formatlanması.</li><li>Abzaslar, cədvəllər, diaqramlar, şəkillər, axtarış və əvəzetmə.</li><li>Elektron cədvəlin xanaları, sətirləri, sütunları və iş vərəqləri.</li><li>Mütləq və nisbi ünvanlar, düsturlar və funksiyalar.</li><li>Diaqramlar və onların elementləri.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Excel düsturunun köçürülməsində ünvanların necə dəyişdiyini müəyyən et və funksiyanın nəticəsini hesabla.</p></details>
+          <details class="dim-topic"><summary>08. Verilənlər bazası</summary><ul><li>Verilənlər bazası və verilənlər modeli.</li><li>VBİS, cədvəllər və cədvəllərarası əlaqələr.</li><li>Sorğular, formalar və hesabatlar.</li><li>Verilənlərin axtarışı və çeşidlənməsi.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Cədvəldə verilmiş şərtə uyğun yazıları seç, çeşidləmə qaydasını müəyyən et və əlaqəli cədvəllərin məqsədini izah et.</p></details>
+          <details class="dim-topic"><summary>09. Alqoritm və proqramlaşdırma</summary><ul><li>Alqoritm, xassələri və təqdim edilmə üsulları.</li><li>Xətti, budaqlanan və dövri alqoritmlər.</li><li>Python: dəyişənlər, giriş-çıxış, şərt və dövr operatorları.</li><li>Ədədlər, sətirlər, siyahılar və funksiyalar.</li><li>Proqramın nəticəsinin izlənməsi və kodun təhlili.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Python kodunun nəticəsini addım-addım müəyyən et, dövrün iterasiyalarını izlə və verilən məsələ üçün alqoritm qur.</p></details>
+          <details class="dim-topic"><summary>10. Kompüter şəbəkələri, internet və veb-proqramlaşdırma</summary><ul><li>Şəbəkələrin təsnifatı, avadanlıqlar, topologiyalar və arxitektura.</li><li>WLAN, GPRS, WPAN, Wi-Fi, Wi-Max, Bluetooth və Li-Fi.</li><li>İnternetə qoşulma, ünvanlama, xidmətlər və protokollar.</li><li>WWW, axtarış sistemləri və elektron poçt.</li><li>HTML, veb-səhifə, cədvəllər, rəng sxemi, şəkillər və hiperistinadlar.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Sadə HTML səhifəsinin strukturunu təhlil et, cədvəl və keçid elementlərini müəyyənləşdir, şəbəkə qurğularının funksiyalarını müqayisə et.</p></details>
+        </div>
+        <div class="dim-disclaimer"><strong>Proqram uyğunluğu:</strong> Bu bölmə DİM-in dərc etdiyi qəbul proqramının mövzu başlıqlarına əsaslanan tədris xəritəsidir. Rəsmi proqramın əvəzi deyil. İmtahana hazırlaşanlar DİM-in ən son elan və proqramlarını da yoxlamalıdırlar. Tapşırıqlar InfoTech tərəfindən müstəqil hazırlanacaq; rəsmi DİM sualları kimi təqdim edilməyəcək.</div>
       </div>
     </section>
 
