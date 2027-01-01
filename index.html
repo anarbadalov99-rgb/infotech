@@ -1322,7 +1322,113 @@
 <div class="lesson-sources"><strong>Əlavə mənbələr:</strong><ul><li><a href="https://www.dim.gov.az/" target="_blank" rel="noopener">Dövlət İmtahan Mərkəzi — rəsmi proqram və elanlar</a></li><li><a href="https://www.khanacademy.org/computing" target="_blank" rel="noopener">Khan Academy — Computing</a> (əlavə izah və vizual nümunələr)</li></ul><p>Qeyd: hazırlıq zamanı qüvvədə olan DİM proqramını və V–XI sinif informatika dərsliklərini əsas götür. Əlavə resurslar proqramın əvəzi deyil.</p></div>
 </div>
 </details>
-<details class="dim-topic"><summary>11. Proqramlaşdırma</summary><ul><li>Proqram, proqramlaşdırma dili, interpretator və kompilyator.</li><li>Python dəyişənləri, sabitlər, giriş və çıxış.</li><li>Şərt və dövr operatorları, iç-içə dövrlər.</li><li>Ədədlər, sətirlər, siyahılar və funksiyalar.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Python kodunu addım-addım izləyərək çıxış nəticəsini hesabla.</p></details>
+
+<details class="dim-topic dim-topic-expanded" id="dim-programming-lesson">
+<summary>11. Proqramlaşdırma</summary>
+<div class="lesson-content">
+<p class="lesson-intro">Proqramlaşdırma alqoritmlərin proqramlaşdırma dillərində ifadə olunması və kompüterdə icrası prosesidir. Bu dərsdə proqram və proqramlaşdırma dili, Python-da dəyişənlər, verilənlərin daxil edilməsi və çıxarılması, operatorlar, şərtlər, dövrlər, sətirlər, siyahılar və funksiyalar öyrənilir.</p>
+<div class="lesson-callout"><strong>DİM yanaşması:</strong> kodu yalnız oxumaq kifayət deyil. Hər sətri ardıcıllıqla icra et, dəyişənlərin cari qiymətlərini qeyd et və ekrana çıxan nəticəni müəyyənləşdir. Nümunələr Python-un əsas sintaksisinə əsaslanır.</div>
+<h3>1. Proqram və proqramlaşdırma dili</h3>
+<p><strong>Proqram</strong> kompüterin müəyyən işi yerinə yetirməsi üçün proqramlaşdırma dilində yazılmış əmrlər toplusudur. <strong>Proqramlaşdırma</strong> isə məsələnin həll alqoritminin proqram şəklində hazırlanması prosesidir.</p>
+<table class="lesson-table"><thead><tr><th>Anlayış</th><th>İzah</th></tr></thead><tbody><tr><td>Proqramlaşdırma dili</td><td>Alqoritmləri və əmrləri kompüter üçün ifadə etməyə imkan verən formal dildir.</td></tr><tr><td>Yüksək səviyyəli dil</td><td>İnsan üçün daha anlaşıqlı sintaksisə malik dildir; Python buna nümunədir.</td></tr><tr><td>Maşın dili</td><td>Prosessorun birbaşa başa düşdüyü ikilik əmrlər toplusudur.</td></tr><tr><td>İnterpretator</td><td>Proqramı icra zamanı təhlil edib əmrləri yerinə yetirən proqram təminatıdır.</td></tr><tr><td>Kompilyator</td><td>Mənbə kodunu əvvəlcədən başqa formaya, adətən maşın koduna və ya ara koda çevirən vasitədir.</td></tr></tbody></table>
+<p>Python geniş istifadə olunan yüksək səviyyəli dildir. Python proqramı adətən Python interpretatoru vasitəsilə icra edilir.</p>
+<h3>2. Python proqramının quruluşu və yazılış qaydaları</h3>
+<ul><li>Əmr, adətən, ayrıca sətirdə yazılır.</li><li>Böyük və kiçik hərflər fərqləndirilir: <code>ad</code> və <code>Ad</code> ayrı adlardır.</li><li>Blok daxilindəki əmrlər eyni səviyyədə girinti ilə yazılır.</li><li>Şərh sətri <code>#</code> işarəsi ilə başlayır və izah üçündür.</li><li>Mötərizələrin açılıb-bağlanmasına və dırnaq işarələrinə diqqət yetir.</li></ul>
+<div class="lesson-example"><strong>Nümunə:</strong><pre><code># İki ədədin cəmi
+a = 6
+b = 4
+s = a + b
+print(s)</code></pre>Çıxış: <strong>10</strong>.</div>
+<h3>3. Dəyişənlər və sabitlər</h3>
+<p><strong>Dəyişən</strong> proqramın icrası zamanı qiymət saxlamaq üçün istifadə olunan adlı yaddaş sahəsidir. Dəyişənin qiyməti dəyişə bilər. Python-da dəyişənə qiymət mənimsətmək üçün <code>=</code> işarəsindən istifadə olunur.</p>
+<div class="lesson-example"><pre><code>x = 10
+x = x + 5
+print(x)</code></pre>İkinci sətirdə əvvəlki x qiymətinə 5 əlavə edilir. Nəticə 15-dir.</div>
+<p><strong>Sabit</strong> proqramın gedişində dəyişdirilməməsi nəzərdə tutulan qiymətdir. Python-da sabit üçün ayrıca məcburi açar söz yoxdur; adətən sabit adları böyük hərflərlə yazılır: <code>PI = 3.14159</code>.</p>
+<p>Dəyişən adı rəqəmlə başlaya bilməz, boşluq və xüsusi simvollar ehtiva etməməlidir. Açar sözlər (məsələn, <code>if</code>, <code>for</code>, <code>while</code>) dəyişən adı kimi işlədilmir.</p>
+<h3>4. Verilənlərin əsas tipləri</h3>
+<table class="lesson-table"><thead><tr><th>Tip</th><th>Təyinat</th><th>Nümunə</th></tr></thead><tbody><tr><td><code>int</code></td><td>Tam ədəd</td><td><code>12</code>, <code>-4</code></td></tr><tr><td><code>float</code></td><td>Həqiqi ədəd</td><td><code>3.14</code>, <code>-0.5</code></td></tr><tr><td><code>str</code></td><td>Sətir, mətn</td><td><code>"Salam"</code></td></tr><tr><td><code>bool</code></td><td>Məntiqi qiymət</td><td><code>True</code>, <code>False</code></td></tr><tr><td><code>list</code></td><td>Siyahı — elementlər ardıcıllığı</td><td><code>[2, 4, 6]</code></td></tr></tbody></table>
+<p><code>type(x)</code> dəyişənin tipini müəyyən etməyə, <code>int()</code>, <code>float()</code> və <code>str()</code> isə uyğun çevirmələri aparmağa kömək edir.</p>
+<h3>5. Daxiletmə və çıxış</h3>
+<p><code>input()</code> istifadəçidən məlumat alır və standart halda onu <code>str</code> tipində qaytarır. Ədədi hesablama üçün nəticəni <code>int()</code> və ya <code>float()</code> ilə çevirmək lazımdır. <code>print()</code> məlumatı ekrana çıxarır.</p>
+<div class="lesson-example"><pre><code>ad = input("Adınızı daxil edin: ")
+print("Salam,", ad)
+
+a = int(input("Birinci ədəd: "))
+b = int(input("İkinci ədəd: "))
+print(a + b)</code></pre>İstifadəçi ədədlər yerinə 7 və 5 daxil edərsə, son sətir 12 çap edər.</div>
+<div class="lesson-callout"><strong>Vacib tələ:</strong> <code>input()</code> ilə alınmış iki mətn birləşdirilə bilər: <code>"2" + "3"</code> nəticəsi <code>"23"</code>-dür. Ədədi cəm üçün <code>int(input())</code> kimi çevirmə apar.</div>
+<h3>6. Riyazi operatorlar və əməliyyatların ardıcıllığı</h3>
+<table class="lesson-table"><thead><tr><th>Operator</th><th>Məna</th><th>Nümunə</th><th>Nəticə</th></tr></thead><tbody><tr><td><code>+</code></td><td>Toplama</td><td><code>7+3</code></td><td>10</td></tr><tr><td><code>-</code></td><td>Çıxma</td><td><code>7-3</code></td><td>4</td></tr><tr><td><code>*</code></td><td>Vurma</td><td><code>7*3</code></td><td>21</td></tr><tr><td><code>/</code></td><td>Adi bölmə</td><td><code>7/2</code></td><td>3.5</td></tr><tr><td><code>//</code></td><td>Tam bölmə</td><td><code>7//2</code></td><td>3</td></tr><tr><td><code>%</code></td><td>Bölmədən qalıq</td><td><code>7%2</code></td><td>1</td></tr><tr><td><code>**</code></td><td>Qüvvətə yüksəltmə</td><td><code>2**3</code></td><td>8</td></tr></tbody></table>
+<p>Ümumi ardıcıllıq: mötərizə, qüvvət, vurma/bölmə/tam bölmə/qalıq, toplama/çıxma. Eyni səviyyəli əməliyyatlar əsasən soldan sağa icra edilir.</p>
+<div class="lesson-example"><code>print(2 + 3 * 4)</code> nəticəsi 14-dür; <code>print((2 + 3) * 4)</code> nəticəsi isə 20-dir.</div>
+<h3>7. Müqayisə və məntiqi operatorlar</h3>
+<table class="lesson-table"><thead><tr><th>Operator</th><th>Məna</th><th>Nümunə</th></tr></thead><tbody><tr><td><code>==</code></td><td>Bərabərdir</td><td><code>5 == 5</code> → True</td></tr><tr><td><code>!=</code></td><td>Bərabər deyil</td><td><code>5 != 3</code> → True</td></tr><tr><td><code>&gt;</code>, <code>&lt;</code></td><td>Böyükdür, kiçikdir</td><td><code>4 &lt; 9</code> → True</td></tr><tr><td><code>&gt;=</code>, <code>&lt;=</code></td><td>Böyük/bərabər, kiçik/bərabər</td><td><code>7 &gt;= 7</code> → True</td></tr><tr><td><code>and</code></td><td>Hər iki şərt doğrudursa True</td><td><code>True and False</code> → False</td></tr><tr><td><code>or</code></td><td>Ən azı biri doğrudursa True</td><td><code>True or False</code> → True</td></tr><tr><td><code>not</code></td><td>Məntiqi qiyməti tərsinə çevirir</td><td><code>not True</code> → False</td></tr></tbody></table>
+<p><code>=</code> mənimsətmə, <code>==</code> isə müqayisə operatorudur. Bu iki işarəni qarışdırma.</p>
+<h3>8. Şərt operatorları</h3>
+<p><code>if</code> şərti yoxlayır. Şərt doğru olduqda if blokunun əmrləri icra edilir. <code>else</code> alternativ yolu, <code>elif</code> isə əlavə şərti yoxlamaq üçün istifadə olunur.</p>
+<div class="lesson-example"><pre><code>n = int(input())
+if n > 0:
+    print("Müsbət")
+elif n < 0:
+    print("Mənfi")
+else:
+    print("Sıfır")</code></pre>n=−3 olduqda “Mənfi”, n=0 olduqda “Sıfır” çap olunur.</div>
+<p>Şərt blokunda girinti vacibdir. Eyni blokun əmrləri eyni girinti səviyyəsində yazılmalıdır.</p>
+<h3>9. Dövr operatorları</h3>
+<p>Dövr əmrlər qrupunun təkrar icrasını təmin edir. Python-da əsas dövr operatorları <code>for</code> və <code>while</code>-dır.</p>
+<ul><li><code>for</code> — ardıcıllığın elementləri və ya müəyyən təkrar sayı üzrə icra.</li><li><code>while</code> — şərt doğru olduğu müddətdə icra.</li></ul>
+<div class="lesson-example"><strong>for nümunəsi</strong><pre><code>for i in range(1, 5):
+    print(i)</code></pre>Çıxış: 1, 2, 3, 4. Son sərhəd — 5 daxil edilmir.</div>
+<div class="lesson-example"><strong>while nümunəsi</strong><pre><code>i = 1
+while i <= 3:
+    print(i)
+    i = i + 1</code></pre>Çıxış: 1, 2, 3. Sayğac artırılmasa şərt daim doğru qala və sonsuz dövr yarana bilər.</div>
+<h3>10. İç-içə dövrlər</h3>
+<p>Bir dövrün daxilində başqa dövr yerləşirsə, buna <strong>iç-içə dövr</strong> deyilir. Daxili dövr xarici dövrün hər təkrarı zamanı başdan sona icra olunur.</p>
+<div class="lesson-example"><pre><code>for i in range(2):
+    for j in range(3):
+        print(i, j)</code></pre>Xarici dövr 2, daxili dövr hər dəfə 3 dəfə işləyir. Ümumi çap sayı 2×3=6-dır.</div>
+<h3>11. Sətirlər</h3>
+<p><strong>Sətir</strong> simvollar ardıcıllığıdır və tək və ya cüt dırnaqla yazılır. Sətir indeksləri 0-dan başlayır. <code>len()</code> sətirin uzunluğunu, <code>+</code> iki sətrin birləşdirilməsini təmin edir.</p>
+<div class="lesson-example"><pre><code>s = "kitab"
+print(len(s))
+print(s[0])
+print(s[1:4])</code></pre>Nəticələr: 5, k, ita. Dilimləmədə son indeks daxil edilmir.</div>
+<h3>12. Siyahılar</h3>
+<p><strong>Siyahı (list)</strong> bir dəyişəndə bir neçə elementi ardıcıl saxlamağa imkan verir. Siyahı kvadrat mötərizə ilə yazılır, indeksləmə 0-dan başlayır.</p>
+<div class="lesson-example"><pre><code>a = [10, 20, 30]
+print(a[0])
+a.append(40)
+print(len(a))
+print(a[-1])</code></pre>Nəticələr: 10, 4, 40. append() siyahının sonuna element əlavə edir; -1 son elementi bildirir.</div>
+<p>Əsas əməliyyatlar: <code>len(a)</code> — element sayı; <code>a[i]</code> — indeks üzrə element; <code>append(x)</code> — element əlavə etmək; <code>+</code> — siyahıları birləşdirmək.</p>
+<h3>13. Funksiyalar</h3>
+<p><strong>Funksiya</strong> müəyyən işi yerinə yetirən, adı ilə çağırılan əmrlər blokudur. Funksiyalar kodun təkrar istifadəsini asanlaşdırır. <code>def</code> ilə yaradılır, parametr qəbul edə və <code>return</code> ilə nəticə qaytara bilər.</p>
+<div class="lesson-example"><pre><code>def kvadrat(x):
+    return x * x
+
+n = kvadrat(4)
+print(n)</code></pre>Funksiyaya 4 ötürülür, 4×4 hesablanır və 16 qaytarılır.</div>
+<p><code>print()</code> nəticəni ekrana göstərir, <code>return</code> isə funksiyanın nəticəsini çağıran hissəyə qaytarır. Bunlar eyni deyil.</p>
+<h3>14. Kodun icrasını izləmə üsulu</h3>
+<p>Proqramın nəticəsini tapmaq üçün əmrləri yuxarıdan aşağı oxu, hər əmrdən sonra dəyişənlərin qiymətini qeyd et, şərt və dövr zamanı yalnız uyğun budağı və təkrarları icra et.</p>
+<div class="lesson-example"><strong>Nümunə:</strong><pre><code>x = 2
+for i in range(1, 4):
+    x = x + i
+print(x)</code></pre>İzləmə: başlanğıc x=2; i=1 → x=3; i=2 → x=5; i=3 → x=8. Çıxış 8-dir.</div>
+<h3>15. Tipik səhvlər və imtahan qeydləri</h3>
+<ul><li><code>input()</code> nəticəsinin mətn olduğunu unutmaq.</li><li><code>=</code> və <code>==</code> operatorlarını qarışdırmaq.</li><li><code>range(a,b)</code> daxilində b sərhədinin daxil olmadığını nəzərdən qaçırmaq.</li><li>Siyahı və sətir indekslərinin 0-dan başladığını unutmaq.</li><li>Dövrün daxilində sayğacı dəyişməmək.</li><li>İç-içə dövrdə daxili dövrün xarici dövrün hər təkrarında yenidən işlədiyini nəzərə almamaq.</li><li><code>return</code> ilə <code>print()</code> fərqini qarışdırmaq.</li></ul>
+<h3>16. Praktik tapşırıqlar və həllər</h3>
+<p>Əvvəlcə kodun nəticəsini özün hesabla, sonra həlli aç.</p>
+<div class="lesson-practice-list"><details class="lesson-task"><summary>1. Proqram və alqoritm — Alqoritm ilə proqram arasındakı fərqi izah et.</summary><p><strong>Həll:</strong> Alqoritm məsələnin həll addımlarını təsvir edir; proqram həmin alqoritmin proqramlaşdırma dilində yazılmış və kompüterdə icra edilə bilən formasıdır.</p></details><details class="lesson-task"><summary>2. Dil növləri — Python yüksək səviyyəli dildir, yoxsa maşın dili?</summary><p><strong>Həll:</strong> Python yüksək səviyyəli proqramlaşdırma dilidir. İnsan üçün daha anlaşıqlı sintaksisə malikdir.</p></details><details class="lesson-task"><summary>3. İnterpretator — İnterpretatorun əsas işi nədir?</summary><p><strong>Həll:</strong> Proqram kodunu icra zamanı təhlil edib əmrləri yerinə yetirməkdir. Python adətən interpretator vasitəsilə işlədilir.</p></details><details class="lesson-task"><summary>4. Dəyişən — x=12; x=x+5 əmrlərindən sonra x nədir?</summary><p><strong>Həll:</strong> Əvvəl x=12, sonra x-in əvvəlki qiymətinə 5 əlavə olunur. Nəticə x=17.</p></details><details class="lesson-task"><summary>5. Tipi müəyyən et — a=7, b=2.5, c='Salam', d=True dəyişənlərinin tiplərini yaz.</summary><p><strong>Həll:</strong> a — int, b — float, c — str, d — bool.</p></details><details class="lesson-task"><summary>6. Girişin çevrilməsi — n=input() ilə daxil edilən 25 qiymətini ədəd kimi toplamaq üçün nə etmək lazımdır?</summary><p><strong>Həll:</strong> n=int(input()) yazılmalıdır. input() mətni qaytarır, int() onu tam ədədə çevirir.</p></details><details class="lesson-task"><summary>7. Çıxış nəticəsi — print(3+4*2) nə çap edir?</summary><p><strong>Həll:</strong> Vurma əvvəl icra olunur: 4×2=8, sonra 3+8=11.</p></details><details class="lesson-task"><summary>8. Tam bölmə — 17//5 və 17%5 nəticələrini tap.</summary><p><strong>Həll:</strong> 17//5=3 tam qismət, 17%5=2 qalıq.</p></details><details class="lesson-task"><summary>9. Qüvvət — print(2**4) nəticəsi nədir?</summary><p><strong>Həll:</strong> 2**4 = 2⁴ = 16.</p></details><details class="lesson-task"><summary>10. Müqayisə — 5>=5 ifadəsinin qiyməti nədir?</summary><p><strong>Həll:</strong> Doğrudur (True), çünki 5 5-ə bərabərdir.</p></details><details class="lesson-task"><summary>11. Məntiqi operator — (4>2) and (3<1) ifadəsi nə verir?</summary><p><strong>Həll:</strong> Birinci şərt True, ikinci False-dur. and üçün hər ikisi doğru olmalıdır; nəticə False.</p></details><details class="lesson-task"><summary>12. Budaqlanma — x=−2 olduqda if x>0: print('Müsbət') else: print('Müsbət deyil') nə çap edər?</summary><p><strong>Həll:</strong> −2>0 yanlışdır, buna görə “Müsbət deyil” çap olunur.</p></details><details class="lesson-task"><summary>13. Aralıq şərti — x=6. if 1<x<10 şərtinin nəticəsi nədir?</summary><p><strong>Həll:</strong> 6 həm 1-dən böyük, həm 10-dan kiçikdir; nəticə True.</p></details><details class="lesson-task"><summary>14. range sərhədi — list(range(2,6)) hansı ardıcıllığı yaradır?</summary><p><strong>Həll:</strong> [2, 3, 4, 5]. range-də son sərhəd daxil edilmir.</p></details><details class="lesson-task"><summary>15. for dövrü — for i in range(3): print(i) nə çap edir?</summary><p><strong>Həll:</strong> 0, 1, 2 — hər biri ayrı sətirdə. range(3) sıfırdan başlayıb 3-ə çatmadan dayanır.</p></details><details class="lesson-task"><summary>16. while dövrü — i=1; while i<4: print(i); i+=1 dövründə hansı qiymətlər çap olunur?</summary><p><strong>Həll:</strong> 1, 2, 3 çap olunur. i=4 olduqda i<4 şərti yanlış olur.</p></details><details class="lesson-task"><summary>17. İç-içə dövr — for i in range(2): for j in range(3): print(i,j) neçə sətir çap edər?</summary><p><strong>Həll:</strong> 2×3=6 sətir. Xarici dövr 2, daxili dövr hər dəfə 3 dəfə işləyir.</p></details><details class="lesson-task"><summary>18. Sətir uzunluğu — len('kitab') nəticəsi nədir?</summary><p><strong>Həll:</strong> 5. len() sətirdəki simvolların sayını qaytarır.</p></details><details class="lesson-task"><summary>19. Siyahı indeksi — a=[10,20,30,40]. a[2] və a[-1] nədir?</summary><p><strong>Həll:</strong> a[2]=30 (indekslər 0-dan başlayır), a[-1]=40 (son element).</p></details><details class="lesson-task"><summary>20. Funksiya — def kvadrat(x): return x*x; kvadrat(5) nəticəsini tap.</summary><p><strong>Həll:</strong> Funksiyaya 5 ötürülür, 5×5 hesablanır və return ilə 25 qaytarılır.</p></details></div>
+<h3>17. DİM üslubunda özünü yoxla</h3>
+<p>30 sual: 10 asan, 10 orta və 10 çətin. Hər sualın izahı cavabdan sonra göstərilir.</p>
+<div class="topic-quiz" id="dimTopic11Quiz"><div class="quiz-topline"><span id="dimQ11Level">Asan</span><span id="dimQ11Progress">1 / 30</span></div><div class="quiz-progress"><div class="quiz-progress-bar" id="dimQ11ProgressBar"></div></div><h4 id="dimQ11Question">Sual yüklənir...</h4><div class="quiz-options" id="dimQ11Options"></div><div class="quiz-feedback" id="dimQ11Feedback" aria-live="polite"></div><div class="quiz-actions"><button type="button" id="dimQ11Next" disabled>Növbəti sual</button><button type="button" id="dimQ11Restart" class="secondary">Yenidən başla</button></div><div id="dimQ11Result" class="quiz-result" aria-live="polite"></div></div>
+<h3>18. Mövzunun xülasəsi</h3>
+<ul><li>Proqram alqoritmin proqramlaşdırma dilində yazılmış formasıdır.</li><li>Python-da dəyişənə qiymət <code>=</code> ilə mənimsədilir; <code>input()</code> mətn, <code>print()</code> çıxış verir.</li><li>Əsas tiplər: int, float, str, bool, list.</li><li>Şərtlər if/elif/else, dövrlər for/while ilə qurulur.</li><li>Sətir və siyahı indeksləri 0-dan başlayır; range son sərhədi daxil etmir.</li><li>Funksiya def ilə yaradılır, return nəticəni qaytarır.</li></ul>
+<div class="lesson-sources"><strong>Əlavə mənbələr:</strong><ul><li><a href="https://www.dim.gov.az/" target="_blank" rel="noopener">DİM — rəsmi proqram və imtahan məlumatları</a></li><li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python — rəsmi dərslik</a></li></ul><p>Qeyd: rəsmi DİM proqramı və V–XI sinif informatika dərslikləri əsas götürülməlidir. Buradakı əlavə izahlar mövzunu möhkəmləndirmək üçündür.</p></div>
+</div></details>
           <details class="dim-topic"><summary>12. Kompüter şəbəkələri. İnternet</summary><ul><li>Şəbəkələrin təsnifatı, avadanlıqlar, topologiyalar və arxitektura.</li><li>WLAN, GPRS, WPAN, Wi-Fi, Wi-Max, Bluetooth və Li-Fi.</li><li>İnternetə qoşulma, ünvanlama, xidmətlər və protokollar.</li><li>WWW, axtarış sistemləri və elektron poçt.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Şəbəkə qurğularının funksiyalarını və verilmiş internet xidmətlərinin təyinatını müəyyən et.</p></details>
 <details class="dim-topic"><summary>13. Veb-proqramlaşdırma</summary><ul><li>Veb-sayt, veb-sayt şablonları və veb-proqramlaşdırma anlayışı.</li><li>HTML və CSS, teqlər və atributlar.</li><li>Siyahıların, cədvəllərin və hiperistinadların yaradılması.</li><li>Veb-səhifənin rəng sxemi və qrafik fayllar.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> HTML kodunda teqləri və atributları tanı, cədvəl və hiperistinadın nəticəsini müəyyən et.</p></details>
         </div>
@@ -2280,6 +2386,21 @@ function finish(){
 el("dimQ10Next").addEventListener("click",()=>{if(!answered)return;if(pos===data.length-1)finish();else{pos++;show();}});
 el("dimQ10Restart").addEventListener("click",start);
 start();
+})();
+</script>
+
+<script>
+(function(){
+const data=[["Python hansı növ proqramlaşdırma dilidir?",["Maşın dili","Yüksək səviyyəli dil","Yalnız işarə dili","Əməliyyat sistemi"],1,"Python yüksək səviyyəli proqramlaşdırma dilidir."],["Proqram nədir?",["Yalnız kompüter qurğusu","Proqramlaşdırma dilində yazılmış əmrlər toplusu","İnternet ünvanı","Yaddaş növü"],1,"Proqram kompüterin icra etdiyi əmrlər ardıcıllığıdır."],["Proqram kodunu icra zamanı təhlil edən vasitə hansıdır?",["İnterpretator","Printer","Kompilyatorun yaddaşı","Brauzer"],0,"İnterpretator kodu icra zamanı təhlil edib əmrləri yerinə yetirir."],["Python-da ekrana məlumat çıxarmaq üçün hansı funksiya işlədilir?",["input()","print()","len()","type()"],1,"print() verilənləri ekrana çıxarır."],["Python-da istifadəçidən məlumat almaq üçün hansı funksiya var?",["show()","write()","input()","readline()"],2,"input() istifadəçidən daxil edilən məlumatı mətn kimi alır."],["x=8; x=x+2 olduqda x neçədir?",["8","10","16","6"],1,"x-in əvvəlki 8 qiymətinə 2 əlavə edilir: 10."],["Hansı tip tam ədədləri ifadə edir?",["str","float","int","bool"],2,"int tam ədədlər üçün istifadə olunur."],["Python-da sətir tipi hansıdır?",["str","int","float","bool"],0,"str mətn/sətir tipidir."],["17%5 ifadəsinin nəticəsi nədir?",["3","2","5","0"],1,"% bölmədən qalığı qaytarır."],["2**3 ifadəsinin nəticəsi nədir?",["5","6","8","9"],2,"** qüvvətə yüksəltmə operatorudur: 2³=8."],["input() funksiyası standart halda hansı tipdə qiymət qaytarır?",["int","float","str","bool"],2,"input() daxil edilən məlumatı sətir (str) kimi qaytarır."],["int('24') nəticəsi nədir?",["'24'","24","24.0","Xəta"],1,"int() rəqəmlərdən ibarət sətiri tam ədədə çevirir."],["print(10//3) nə çap edir?",["3.33","3","1","0"],1,"// tam bölmə nəticəsinin tam qismətini verir."],["not True ifadəsinin nəticəsi nədir?",["True","False","1","0"],1,"not məntiqi qiyməti tərsinə çevirir."],["if şərtinin nəticəsi True olduqda nə baş verir?",["if blokunun əmrləri icra olunur","Proqram mütləq dayanır","else həmişə icra olunur","Dəyişənlər silinir"],0,"Şərt doğru olduqda if blokunun daxilindəki əmrlər icra edilir."],["a=[4,7,9]. a[0] nədir?",["4","7","9","0"],0,"Siyahı indeksləri 0-dan başlayır; ilk element a[0]-dır."],["len('Baku') nəticəsi neçədir?",["3","4","5","0"],1,"Baku sözündə 4 simvol var."],["range(1,5) hansı qiymətləri yaradır?",["1,2,3,4,5","0,1,2,3,4","1,2,3,4","2,3,4,5"],2,"range başlanğıc qiymətini daxil edir, son sərhədi daxil etmir."],["for dövrü əsasən nə üçün istifadə olunur?",["Təkrar icra üçün","Şəkil çəkmək üçün","Fayl sıxmaq üçün","Yaddaşı formatlamaq üçün"],0,"for verilmiş ardıcıllıq və ya təkrar sayı üzrə əmrləri icra edir."],["Funksiyada return nə edir?",["Dövrü sonsuz edir","Qiyməti funksiyadan qaytarır","Ekranı təmizləyir","Dəyişəni silir"],1,"return funksiyanın nəticəsini çağıran hissəyə qaytarır."],["x=3; y=2; print(x**y + x*y) nəticəsi nədir?",["12","15","9","13"],1,"3² + 3×2 = 9+6=15."],["a=9; b=4; print(a//b, a%b) nə çap edir?",["2 1","2 0","1 2","2.25 0"],0,"9//4=2, 9%4=1."],["x=5; if x%2==0: print('Cüt') else: print('Tək') nəticəsi nədir?",["Cüt","Tək","5","Heç nə"],1,"5%2=1 olduğuna görə cütlük şərti yanlışdır və Tək çap olunur."],["s=0; for i in range(1,4): s=s+i. Dövr bitdikdə s neçədir?",["3","4","6","10"],2,"range(1,4) 1,2,3 qiymətlərini verir; cəm 6-dır."],["i=2; while i<9: i=i+3. Dövr bitəndə i neçədir?",["5","8","11","9"],2,"i ardıcıllığı 2→5→8→11; 11<9 yanlış olduğundan dayanır."],["a=[2,4,6,8]; a[1]+a[3] nəticəsi nədir?",["8","10","12","14"],3,"a[1]=4 və a[3]=8; cəm 12 deyil? Düzgün hesab 4+8=12."],["def f(x): return x*2+1; f(4) nəticəsi nədir?",["8","9","10","12"],1,"4×2+1=9."],["for i in range(2): for j in range(3): k=i+j. Daxili əməliyyat neçə dəfə icra olunur?",["3","5","6","9"],2,"Xarici dövr 2, daxili hər dəfə 3 dəfə işləyir: 2×3=6."],["x=1; for i in range(1,4): x=x*i. Sonda x neçədir?",["6","12","24","4"],0,"x ardıcıllığı 1→1×1=1→1×2=2→2×3=6."],["a='ab'; b='cd'; print(a+b, len(a+b)) nəticəsi nədir?",["abcd 2","abcd 4","ab cd 4","cdab 4"],1,"Sətirlər birləşərək 'abcd' olur; uzunluğu 4-dür."]];
+const levels=["Asan","Orta","Çətin"];
+const levelOf=i=>i<10?levels[0]:i<20?levels[1]:levels[2];
+let order=[],pos=0,score=0,wrong=[],answered=false;
+const el=id=>document.getElementById(id);
+function start(){order=Array.from({length:data.length},(_,i)=>i);pos=0;score=0;wrong=[];answered=false;el("dimQ11Result").innerHTML="";show();}
+function show(){const q=data[order[pos]];answered=false;el("dimQ11Level").textContent=levelOf(order[pos]);el("dimQ11Progress").textContent=(pos+1)+" / "+data.length;el("dimQ11ProgressBar").style.width=((pos+1)/data.length*100)+"%";el("dimQ11Question").textContent=(pos+1)+". "+q[0];el("dimQ11Feedback").textContent="";el("dimQ11Options").innerHTML="";el("dimQ11Next").disabled=true;el("dimQ11Next").textContent=pos===data.length-1?"Nəticəni göstər":"Növbəti sual";q[1].forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+") "+v;b.addEventListener("click",()=>choose(i));el("dimQ11Options").appendChild(b);});}
+function choose(i){if(answered)return;answered=true;const q=data[order[pos]],buttons=[...el("dimQ11Options").querySelectorAll("button")],ok=i===q[2];buttons.forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add("correct");if(k===i&&!ok)b.classList.add("incorrect");});if(ok)score++;else wrong.push({q:q[0],chosen:q[1][i],answer:q[1][q[2]],explain:q[3]});el("dimQ11Feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];el("dimQ11Next").disabled=false;}
+function finish(){el("dimQ11Question").textContent="Test tamamlandı";el("dimQ11Options").innerHTML="";el("dimQ11Feedback").textContent="";el("dimQ11Next").disabled=true;el("dimQ11Result").innerHTML="";const h=document.createElement("h4");h.textContent="Nəticə: "+score+" / "+data.length;el("dimQ11Result").appendChild(h);const p=document.createElement("p");p.textContent="Düzgün cavab: "+score+"; səhv cavab: "+wrong.length+".";el("dimQ11Result").appendChild(p);if(wrong.length){const t=document.createElement("h4");t.textContent="Səhv cavabların təhlili";el("dimQ11Result").appendChild(t);wrong.forEach((w,i)=>{const d=document.createElement("p");d.textContent=(i+1)+". "+w.q+" | Sənin cavabın: "+w.chosen+" | Düzgün cavab: "+w.answer+". "+w.explain;el("dimQ11Result").appendChild(d);});}else{const p2=document.createElement("p");p2.textContent="Əla! Bütün sualları düzgün cavablandırdın.";el("dimQ11Result").appendChild(p2);}}
+el("dimQ11Next").addEventListener("click",()=>{if(!answered)return;if(pos===data.length-1)finish();else{pos++;show();}});el("dimQ11Restart").addEventListener("click",start);start();
 })();
 </script>
 </body>
