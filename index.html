@@ -1210,7 +1210,118 @@
 <div class="lesson-sources"><strong>Rəsmi proqram və əlavə mənbələr</strong><ul><li><a href="https://www.dim.gov.az/storage/postFile/qebul-az-ruspdf_01-10-2026_15-18-16.pdf" target="_blank" rel="noopener">DİM — 2027-ci il qəbul imtahanı proqramı, “Verilənlər bazası”</a>.</li><li><a href="https://support.microsoft.com/access" target="_blank" rel="noopener">Microsoft Support — Access üzrə təlimatlar</a>.</li><li><a href="https://help.libreoffice.org/latest/en-US/text/sdatabase/main.html" target="_blank" rel="noopener">LibreOffice Base Help</a>.</li></ul><p>Praktiki tapşırıqlar InfoTech tərəfindən müstəqil hazırlanıb; rəsmi DİM suallarının köçürülmüş variantları deyil. Dərs imtahana hazırlıq üçün proqramdakı anlayışları izah edir; əlavə peşəkar verilənlər bazası biliklərini əvəz etmir.</p></div>
 <section class="topic-quiz" id="dimTopic9Quiz" aria-label="Verilənlər bazası üzrə 30 suallıq test"><div class="topic-quiz-head"><div><span class="dim-tag">DİM proqramına uyğun mövzu testi</span><h3>30 sualla biliyini yoxla</h3><p>10 asan, 10 orta, 10 çətin sual. Cədvəllər, açarlar, əlaqələr, sorğular, formalar və hesabatlar.</p></div><div class="topic-quiz-count"><strong>30</strong><span>sual</span></div></div><div class="topic-quiz-levels"><span>1–10 · Asan</span><span>11–20 · Orta</span><span>21–30 · Çətin</span></div><div class="topic-quiz-progress"><div id="dimQ9ProgressBar"></div></div><div class="topic-quiz-meta"><span id="dimQ9Level">Asan səviyyə</span><span id="dimQ9Progress">1 / 30</span></div><div id="dimQ9Question" class="topic-quiz-question"></div><div id="dimQ9Options" class="topic-quiz-options"></div><div id="dimQ9Feedback" class="topic-quiz-feedback" aria-live="polite">Cavab variantlarından birini seç.</div><div class="topic-quiz-actions"><button class="btn btn-primary" id="dimQ9Next" type="button" disabled>Növbəti sual →</button><button class="btn btn-secondary" id="dimQ9Restart" type="button" hidden>Testi yenidən başlat</button></div><div id="dimQ9Result" class="topic-quiz-result" hidden></div></section>
 </div></details>
-          <details class="dim-topic"><summary>10. Alqoritm</summary><ul><li>Alqoritm anlayışı və xassələri.</li><li>Alqoritmin təqdim edilmə üsulları.</li><li>Xətti, budaqlanan və dövri alqoritmlər.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Verilmiş blok-sxemin addımlarını izləyərək nəticəni müəyyən et.</p></details>
+          
+<details class="dim-topic dim-topic-expanded" id="dim-algorithm-lesson">
+<summary>10. Alqoritm</summary>
+<div class="lesson-content">
+<p class="lesson-intro">Alqoritm məsələnin həllinə aparan dəqiq və ardıcıl göstərişlər sistemidir. Bu mövzuda alqoritmin əsas xassələrini, təsvir formalarını, blok-sxemləri və xətti, budaqlanan, dövri alqoritmləri öyrənəcəyik.</p>
+<div class="lesson-callout"><strong>DİM üçün əsas istiqamət:</strong> alqoritm anlayışı və xassələri; alqoritmin təqdim edilmə üsulları; xətti, budaqlanan və dövri alqoritmlər. Aşağıdakı izah və tapşırıqlar bu çərçivəyə uyğun hazırlanıb. Python sintaksisi və proqram kodu növbəti — 11-ci mövzunun predmetidir.</div>
+
+<h3>1. Alqoritm nədir?</h3>
+<p><strong>Alqoritm</strong> verilmiş məsələnin həlli üçün icraçıya aydın, dəqiq və müəyyən ardıcıllıqla verilən sonlu göstərişlər toplusudur. Alqoritm başlanğıc verilənlərindən istifadə edərək tələb olunan nəticəni almağa kömək edir.</p>
+<table class="lesson-table"><thead><tr><th>Anlayış</th><th>İzah</th><th>Nümunə</th></tr></thead><tbody>
+<tr><td>Məsələ</td><td>Həlli tələb olunan problem.</td><td>İki ədədin cəmini tapmaq.</td></tr>
+<tr><td>İlkin verilənlər</td><td>Alqoritmə başlanğıcda verilən məlumatlar.</td><td>a və b ədədləri.</td></tr>
+<tr><td>İcraçı</td><td>Alqoritmin əmrlərini yerinə yetirən insan və ya qurğu.</td><td>Şagird, kompüter, robot.</td></tr>
+<tr><td>Əmr</td><td>İcraçının yerinə yetirə bildiyi göstəriş.</td><td>“a və b-ni topla”.</td></tr>
+<tr><td>İcraçının əmrlər sistemi</td><td>İcraçının başa düşüb yerinə yetirə bildiyi əmrlərin məcmusu.</td><td>Kalkulyatorun toplama, çıxma əmrləri.</td></tr>
+<tr><td>Nəticə</td><td>Alqoritmin icrası sonunda alınan cavab.</td><td>s = a + b.</td></tr>
+</tbody></table>
+<div class="lesson-example"><strong>Nümunə — iki ədədin cəmi</strong><ol><li>a və b qiymətlərini daxil et.</li><li>s = a + b hesabla.</li><li>s qiymətini göstər.</li></ol>Burada a və b ilkin verilənlər, s isə nəticədir.</div>
+<p><strong>Alqoritm və proqram eyni deyil:</strong> alqoritm həll üsulunu və addımların məntiqini təsvir edir; proqram isə həmin alqoritmin proqramlaşdırma dilində yazılmış formasıdır.</p>
+
+<h3>2. Alqoritmin əsas xassələri</h3>
+<table class="lesson-table"><thead><tr><th>Xassə</th><th>Məzmunu</th><th>Yadda saxlamaq üçün</th></tr></thead><tbody>
+<tr><td>Diskretlik</td><td>Alqoritm ayrı-ayrı, ardıcıl addımlardan ibarət olur.</td><td>Həll addım-addım aparılır.</td></tr>
+<tr><td>Müəyyənlik (dəqiqlik)</td><td>Hər bir əmr birmənalı olmalı, icraçı onu eyni cür başa düşməlidir.</td><td>“Bir az artır” deyil, “3 əlavə et”.</td></tr>
+<tr><td>Sonluluq</td><td>Alqoritm sonlu sayda addımdan sonra başa çatmalıdır.</td><td>İcra sonsuz davam etməməlidir.</td></tr>
+<tr><td>Nəticəlilik</td><td>Düzgün ilkin verilənlər üçün tələb olunan nəticə alınmalıdır.</td><td>İcra nəticə verməlidir.</td></tr>
+<tr><td>Kütləvilik</td><td>Alqoritm nəzərdə tutulmuş eyni tipli məsələlər sinfinə tətbiq oluna bilməlidir.</td><td>Tək bir konkret hal üçün deyil.</td></tr>
+</tbody></table>
+<div class="lesson-example"><strong>Xassələri müəyyən et:</strong> “1-dən 10-a qədər ədədləri sırayla yaz” göstərişində addımlar ardıcıldır — diskretlik; sonuncu 10 olduqda dayanır — sonluluq; hər addım aydındır — müəyyənlik. Eyni qayda 1-dən 10-a qədər digər uyğun hallarda da işləyir — kütləvilik.</div>
+<div class="lesson-callout"><strong>Diqqət:</strong> bəzi dərsliklərdə “müəyyənlik” əvəzinə “müəyyənolunma”, “nəticəlilik” əvəzinə “məhsuldarlıq” terminlərinə rast gəlinə bilər. Əsas məna dəyişmir.</div>
+
+<h3>3. Alqoritmin təqdim edilmə üsulları</h3>
+<ul>
+<li><strong>Şifahi (mətn) üsul:</strong> addımlar adi dildə yazılır.</li>
+<li><strong>Qrafik üsul:</strong> alqoritm blok-sxem vasitəsilə göstərilir.</li>
+<li><strong>Cədvəl üsulu:</strong> addımlar və ya mümkün hallar cədvəldə verilir.</li>
+<li><strong>Alqoritmik dil / psevdokod:</strong> əmrlər qısa, strukturlaşdırılmış yazılışla ifadə olunur.</li>
+<li><strong>Riyazi üsul:</strong> həll düsturlar və riyazi ifadələrlə göstərilir.</li>
+</ul>
+<p>Eyni alqoritm müxtəlif üsullarla təqdim oluna bilər. Təqdimetmə üsulu dəyişsə də, həllin məntiqi və alınan nəticə eyni qalmalıdır.</p>
+
+<h3>4. Blok-sxem və onun elementləri</h3>
+<p>Blok-sxem alqoritmin qrafik təsviridir. Hər blok müəyyən əməliyyat növünü göstərir, oxlar isə icra ardıcıllığını bildirir.</p>
+<table class="lesson-table"><thead><tr><th>Element</th><th>Forma</th><th>Təyinatı</th></tr></thead><tbody>
+<tr><td>Başlanğıc / Son</td><td>Oval (terminator)</td><td>Alqoritmin başlanmasını və bitməsini göstərir.</td></tr>
+<tr><td>Əməliyyat</td><td>Düzbucaqlı</td><td>Hesablama və mənimsətmə əməliyyatları.</td></tr>
+<tr><td>Daxiletmə / Çıxış</td><td>Paraleloqram</td><td>Verilənlərin daxil edilməsi və nəticənin çıxarılması.</td></tr>
+<tr><td>Şərt</td><td>Romb</td><td>Şərtin yoxlanılması və budağın seçilməsi.</td></tr>
+<tr><td>Axın xətti</td><td>Ox</td><td>Blokların icra istiqamətini göstərir.</td></tr>
+</tbody></table>
+<div class="lesson-example"><strong>Blok-sxemin məntiqi ardıcıllığı — cəmin hesablanması:</strong><p>Oval: Başla → paraleloqram: a, b daxil et → düzbucaqlı: s = a + b → paraleloqram: s-ni göstər → oval: Son.</p><p>Bu, xətti alqoritmin nümunəsidir: heç bir şərt və təkrar yoxdur.</p></div>
+
+<h3>5. Xətti alqoritm</h3>
+<p><strong>Xətti alqoritm</strong> əmrlərin bir-birinin ardınca, verilmiş sıra ilə və şərt üzrə istiqamət dəyişmədən icra olunduğu alqoritmdir.</p>
+<div class="lesson-example"><strong>Nümunə — düzbucaqlının sahəsi və perimetri</strong><ol><li>a və b tərəflərini daxil et.</li><li>S = a × b hesabla.</li><li>P = 2 × (a + b) hesabla.</li><li>S və P-ni göstər.</li></ol>a = 4, b = 3 olduqda S = 12, P = 14.</div>
+<p>Xətti alqoritmdə əmrlərin yeri vacibdir: əvvəl dəyişənlərə qiymət verilməli, sonra həmin qiymətlərdən istifadə edilməlidir.</p>
+
+<h3>6. Budaqlanan alqoritm</h3>
+<p><strong>Budaqlanan alqoritm</strong> şərtin qiymətindən asılı olaraq mümkün icra yollarından birinin seçildiyi alqoritmdir. Şərtin nəticəsi adətən “doğru / yanlış” və ya “bəli / xeyr” olur.</p>
+<ul><li><strong>Tam budaqlanma:</strong> şərtin hər iki nəticəsi üçün ayrıca əmrlər nəzərdə tutulur.</li><li><strong>Natamam budaqlanma:</strong> yalnız şərt ödənildikdə əmrlər icra olunur; əks halda növbəti addıma keçilir.</li></ul>
+<div class="lesson-example"><strong>Nümunə — ədədin müsbət olub-olmaması</strong><p>n daxil et. Əgər n &gt; 0 olarsa, “Müsbət” yaz; əks halda “Müsbət deyil” yaz.</p><p>n = 7 üçün birinci budaq, n = −2 və ya n = 0 üçün ikinci budaq seçilir.</p></div>
+<div class="lesson-example"><strong>Nümunə — iki ədəddən böyüyünü tapmaq</strong><p>a və b daxil et. Əgər a &gt; b isə max = a, əks halda max = b. max-ı göstər.</p><p>a = 8, b = 5 olduqda nəticə 8; a = 3, b = 9 olduqda nəticə 9-dur.</p></div>
+
+<h3>7. Dövri alqoritm</h3>
+<p><strong>Dövri alqoritm</strong> müəyyən əmrlər qrupunun bir neçə dəfə təkrar icra olunduğu alqoritmdir. Təkrarlanan əmrlər qrupu dövrün gövdəsi adlanır.</p>
+<table class="lesson-table"><thead><tr><th>Dövr növü</th><th>Şərtin yoxlanması</th><th>Əsas xüsusiyyət</th></tr></thead><tbody>
+<tr><td>Ön şərtli dövr</td><td>Gövdədən əvvəl</td><td>Şərt əvvəl yoxlanır; başlanğıcdan etibarən yanlış olarsa gövdə heç icra edilməyə bilər.</td></tr>
+<tr><td>Son şərtli dövr</td><td>Gövdədən sonra</td><td>Gövdə ən azı bir dəfə icra olunur, sonra şərt yoxlanır.</td></tr>
+<tr><td>Parametrli (sayğaclı) dövr</td><td>Sayğac və sərhəd üzrə</td><td>Təkrarların sayı və ya sayğacın dəyişmə qaydası əvvəlcədən müəyyən edilir.</td></tr>
+</tbody></table>
+<div class="lesson-example"><strong>Nümunə — 1-dən 5-ə qədər ədədlərin cəmi</strong><ol><li>s = 0, i = 1 götür.</li><li>i ≤ 5 olduqca s = s + i hesabla.</li><li>i = i + 1 et və şərtə qayıt.</li><li>Şərt ödənmədikdə s-ni göstər.</li></ol>Nəticə: 1 + 2 + 3 + 4 + 5 = 15.</div>
+<div class="lesson-example"><strong>Dövrün izlənməsi cədvəli</strong><table class="lesson-table"><thead><tr><th>i</th><th>s (toplamadan sonra)</th></tr></thead><tbody><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>3</td></tr><tr><td>3</td><td>6</td></tr><tr><td>4</td><td>10</td></tr><tr><td>5</td><td>15</td></tr></tbody></table></div>
+
+<h3>8. Alqoritmlərin müqayisəsi</h3>
+<table class="lesson-table"><thead><tr><th>Növ</th><th>İcra quruluşu</th><th>Gündəlik nümunə</th></tr></thead><tbody>
+<tr><td>Xətti</td><td>Əmrlər ardıcıl icra edilir.</td><td>Reseptdə addımların ardıcıl yerinə yetirilməsi.</td></tr>
+<tr><td>Budaqlanan</td><td>Şərtə əsasən yol seçilir.</td><td>Yağış yağırsa çətir götür, yağmırsa götürmə.</td></tr>
+<tr><td>Dövri</td><td>Əmrlər təkrarlanır.</td><td>10 sualın hər biri üçün eyni yoxlamanın aparılması.</td></tr>
+</tbody></table>
+
+<h3>9. Alqoritmin icrasını izləmək</h3>
+<p>Alqoritmi izləyərkən hər addımdan sonra dəyişənlərin qiymətini qeyd etmək lazımdır. Dəyişənlərin qiymətlərinin addım-addım yazıldığı cədvəl izləmə cədvəli adlanır.</p>
+<div class="lesson-example"><strong>Nümunə:</strong> x = 2; x = x + 3; x = x × 2. Addımlardan sonra x-in qiymətləri 2 → 5 → 10 olur. Son nəticə 10-dur.</div>
+<p><strong>İmtahan üsulu:</strong> dövr olan məsələdə hər təkrarı ayrıca sətirdə yaz; budaqlanmada əvvəl şərti hesabla; yalnız seçilmiş budaqdakı əmrləri icra et.</p>
+
+<h3>10. Tipik səhvlər və yadda saxlanmalı məqamlar</h3>
+<ul><li>Şərtin “doğru” və “yanlış” nəticələrini qarışdırmaq.</li><li>Dövrün şərtini yoxlamadan gövdəni icra etmək.</li><li>Sayğacın hər təkrarda dəyişdirilməsini unutmaq və sonsuz dövr yaratmaq.</li><li>İcra ardıcıllığını pozmaq və qiymət verilməmiş dəyişəndən istifadə etmək.</li><li>Blok-sxemdə rombu əməliyyat bloku, düzbucaqlını isə şərt bloku kimi qəbul etmək.</li></ul>
+<div class="lesson-callout"><strong>Yadda saxla:</strong> oval — başlanğıc/son; düzbucaqlı — əməliyyat; paraleloqram — giriş/çıxış; romb — şərt. Xətti — ardıcıl, budaqlanan — seçim, dövri — təkrar.</div>
+
+<h3>11. Praktik tapşırıqlar və həllər</h3>
+<p>Aşağıdakı tapşırıqları əvvəl özün həll et, sonra “Həlli göstər” düyməsini açaraq addımları yoxla.</p>
+<div class="lesson-practice-list">
+<details class="lesson-task"><summary>1. Alqoritmi müəyyən et — “İki ədəd daxil edilir, cəmi hesablanır və ekrana verilir.” Bu nədir?</summary><p><strong>Həll:</strong> Bu, alqoritmdir: giriş verilənləri alınır, hesablama aparılır və nəticə çıxarılır.</p></details><details class="lesson-task"><summary>2. İcraçını müəyyən et — Paltaryuyan maşına proqram seçib başladan istifadəçi və maşın nümunəsində icraçı kimdir?</summary><p><strong>Həll:</strong> Əmrləri birbaşa yerinə yetirən paltaryuyan maşındır; istifadəçi əmrləri seçir və başladır.</p></details><details class="lesson-task"><summary>3. Diskretlik — “1, 2, 3, 4, 5 ədədlərini ardıcıl yaz” göstərişində hansı xassə görünür?</summary><p><strong>Həll:</strong> Əməliyyatlar ayrı-ayrı addımlarla aparılır. Bu, diskretlik xassəsidir.</p></details><details class="lesson-task"><summary>4. Müəyyənlik — “Ədədi bir az dəyiş” göstərişi niyə düzgün alqoritm əmri deyil?</summary><p><strong>Həll:</strong> “Bir az” dəqiq deyil. Məsələn, “ədədə 2 əlavə et” birmənalı göstərişdir.</p></details><details class="lesson-task"><summary>5. Sonluluq — 1-dən 20-yə qədər ədədləri yazan alqoritm hansı şərtlə sonludur?</summary><p><strong>Həll:</strong> Sayğac 20-yə çatdıqda dövr dayanmalıdır; beləliklə addımların sayı məhduddur.</p></details><details class="lesson-task"><summary>6. Nəticəlilik — a=6, b=9 olduqda s=a+b alqoritminin nəticəsini tap.</summary><p><strong>Həll:</strong> s=6+9=15.</p></details><details class="lesson-task"><summary>7. Təqdimetmə üsulu — Alqoritmin həndəsi fiqurlar və oxlarla göstərilməsi necə adlanır?</summary><p><strong>Həll:</strong> Qrafik təqdimetmə, yəni blok-sxem üsulu.</p></details><details class="lesson-task"><summary>8. Blok-sxem simvolu — Şərtin yoxlanması üçün hansı fiqurdan istifadə olunur?</summary><p><strong>Həll:</strong> Romb — şərt və qərar bloku.</p></details><details class="lesson-task"><summary>9. Xətti alqoritm — a=5, b=4. S=a×b, P=2(a+b). S və P-ni hesabla.</summary><p><strong>Həll:</strong> S=5×4=20; P=2×(5+4)=18.</p></details><details class="lesson-task"><summary>10. Xətti ardıcıllıq — x=4; y=x+3; z=y×2. z-ni tap.</summary><p><strong>Həll:</strong> x=4; y=7; z=14.</p></details><details class="lesson-task"><summary>11. Tam budaqlanma — n=−3 olduqda “n müsbətdir?” şərtinin hansı nəticəsi seçilir?</summary><p><strong>Həll:</strong> n>0 yanlışdır. “Əks halda” budağı seçilir.</p></details><details class="lesson-task"><summary>12. Natamam budaqlanma — Əgər bal 50-dən çoxdursa “Keçdi” yaz, əks halda heç nə etmə. Bu hansı budaqlanmadır?</summary><p><strong>Həll:</strong> Yalnız şərt ödənəndə əməl var; natamam budaqlanmadır.</p></details><details class="lesson-task"><summary>13. Böyük ədədi tap — a=12, b=17. max dəyişəninin qiymətini müəyyən et.</summary><p><strong>Həll:</strong> a>b şərti yanlışdır, buna görə max=b=17.</p></details><details class="lesson-task"><summary>14. Bərabərlik halı — a=8, b=8 olduqda “a>b?” şərti necə qiymətləndirilir?</summary><p><strong>Həll:</strong> Yanlışdır, çünki 8>8 deyil. “Əks halda” budağı seçilərsə max=b=8 alınar.</p></details><details class="lesson-task"><summary>15. Dövrün cəmi — 1-dən 4-ə qədər natural ədədlərin cəmini tap.</summary><p><strong>Həll:</strong> 1+2+3+4=10.</p></details><details class="lesson-task"><summary>16. Sayğacın qiyməti — i=2-dən başlayaraq hər dəfə 2 artırılır: 2, 4, 6, 8. Dördüncü təkrarda i neçədir?</summary><p><strong>Həll:</strong> Dördüncü qiymət 8-dir.</p></details><details class="lesson-task"><summary>17. Ön şərtli dövr — Dövrün şərti ilk yoxlamada yanlışdır. Gövdə neçə dəfə icra oluna bilər?</summary><p><strong>Həll:</strong> Heç bir dəfə. Ön şərtli dövrdə əvvəlcə şərt yoxlanır.</p></details><details class="lesson-task"><summary>18. Son şərtli dövr — Son şərtli dövrdə gövdə minimum neçə dəfə icra olunur?</summary><p><strong>Həll:</strong> Ən azı bir dəfə; şərt gövdədən sonra yoxlanır.</p></details><details class="lesson-task"><summary>19. İzləmə cədvəli — x=3; x=x+2; x=x×3. Son x qiymətini tap.</summary><p><strong>Həll:</strong> 3 → 5 → 15. Son qiymət 15-dir.</p></details><details class="lesson-task"><summary>20. Sonsuz dövr riski — i=1 başlanır, şərt i<5-dir, lakin dövr daxilində i dəyişmir. Nə baş verə bilər?</summary><p><strong>Həll:</strong> i həmişə 1 qalır və şərt doğru olduğuna görə dövr sonsuz davam edə bilər.</p></details>
+</div>
+
+<h3>12. DİM üslubunda özünü yoxla</h3>
+<p>30 sual: 10 asan, 10 orta, 10 çətin. Cavabı seçdikdən sonra izahı görəcəksən. Testin sonunda nəticə və səhv cavabların təhlili təqdim olunur.</p>
+<div class="topic-quiz" id="dimTopic10Quiz">
+<div class="quiz-topline"><span id="dimQ10Level">Asan</span><span id="dimQ10Progress">1 / 30</span></div>
+<div class="quiz-progress"><div class="quiz-progress-bar" id="dimQ10ProgressBar"></div></div>
+<h4 id="dimQ10Question">Sual yüklənir...</h4>
+<div class="quiz-options" id="dimQ10Options"></div>
+<div class="quiz-feedback" id="dimQ10Feedback" aria-live="polite"></div>
+<div class="quiz-actions"><button type="button" id="dimQ10Next" disabled>Növbəti sual</button><button type="button" id="dimQ10Restart" class="secondary">Yenidən başla</button></div>
+<div id="dimQ10Result" class="quiz-result" aria-live="polite"></div>
+</div>
+
+<h3>13. Mövzunun xülasəsi</h3>
+<ul><li>Alqoritm — məsələnin həlli üçün dəqiq və sonlu göstərişlər ardıcıllığıdır.</li><li>Əsas xassələr: diskretlik, müəyyənlik, sonluluq, nəticəlilik, kütləvilik.</li><li>Blok-sxemdə oval başlanğıc/sonu, düzbucaqlı əməliyyatı, paraleloqram giriş/çıxışı, romb şərti bildirir.</li><li>Xətti alqoritm ardıcıl, budaqlanan alqoritm seçimli, dövri alqoritm təkrarlanan quruluşa malikdir.</li><li>İzləmə cədvəli dəyişənlərin qiymətlərini addım-addım izləməyə imkan verir.</li></ul>
+<div class="lesson-sources"><strong>Əlavə mənbələr:</strong><ul><li><a href="https://www.dim.gov.az/" target="_blank" rel="noopener">Dövlət İmtahan Mərkəzi — rəsmi proqram və elanlar</a></li><li><a href="https://www.khanacademy.org/computing" target="_blank" rel="noopener">Khan Academy — Computing</a> (əlavə izah və vizual nümunələr)</li></ul><p>Qeyd: hazırlıq zamanı qüvvədə olan DİM proqramını və V–XI sinif informatika dərsliklərini əsas götür. Əlavə resurslar proqramın əvəzi deyil.</p></div>
+</div>
+</details>
 <details class="dim-topic"><summary>11. Proqramlaşdırma</summary><ul><li>Proqram, proqramlaşdırma dili, interpretator və kompilyator.</li><li>Python dəyişənləri, sabitlər, giriş və çıxış.</li><li>Şərt və dövr operatorları, iç-içə dövrlər.</li><li>Ədədlər, sətirlər, siyahılar və funksiyalar.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Python kodunu addım-addım izləyərək çıxış nəticəsini hesabla.</p></details>
           <details class="dim-topic"><summary>12. Kompüter şəbəkələri. İnternet</summary><ul><li>Şəbəkələrin təsnifatı, avadanlıqlar, topologiyalar və arxitektura.</li><li>WLAN, GPRS, WPAN, Wi-Fi, Wi-Max, Bluetooth və Li-Fi.</li><li>İnternetə qoşulma, ünvanlama, xidmətlər və protokollar.</li><li>WWW, axtarış sistemləri və elektron poçt.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> Şəbəkə qurğularının funksiyalarını və verilmiş internet xidmətlərinin təyinatını müəyyən et.</p></details>
 <details class="dim-topic"><summary>13. Veb-proqramlaşdırma</summary><ul><li>Veb-sayt, veb-sayt şablonları və veb-proqramlaşdırma anlayışı.</li><li>HTML və CSS, teqlər və atributlar.</li><li>Siyahıların, cədvəllərin və hiperistinadların yaradılması.</li><li>Veb-səhifənin rəng sxemi və qrafik fayllar.</li></ul><p><strong>Tapşırıq nümunəsi:</strong> HTML kodunda teqləri və atributları tanı, cədvəl və hiperistinadın nəticəsini müəyyən et.</p></details>
@@ -2100,6 +2211,75 @@ function choose(i){if(answered)return;answered=true;const item=data[index],ok=i=
 function finish(){bar.style.width='100%';level.textContent='Test tamamlandı';progress.textContent='30 / 30';q.textContent='Test başa çatdı!';opts.innerHTML='';fb.textContent='Nəticəni və səhv cavabların izahlarını nəzərdən keçir.';next.hidden=true;restart.hidden=false;result.hidden=false;const pct=Math.round(score/30*100);result.innerHTML='<h4>Nəticən: '+score+' / 30 ('+pct+'%)</h4><p>'+(pct>=90?'Əla! Mövzunu çox yaxşı mənimsəmisən.':pct>=70?'Yaxşı nəticədir. Səhv etdiyin əlaqə və sorğu suallarını təkrar et.':pct>=50?'Əsas anlayışları bilirsən; açar və əlaqələri yenidən işlə.':'Mövzunun izahına qayıt və yenidən cəhd et.')+'</p>';if(wrong.length){const h=document.createElement('h4');h.textContent='Təkrar etməli olduğun suallar';result.appendChild(h);wrong.forEach(x=>{const p=document.createElement('p');p.innerHTML='<strong>'+x.n+'. '+x.q+'</strong><br>Düzgün cavab: '+x.a+'<br>'+x.e;result.appendChild(p);});}}
 next.addEventListener('click',()=>{if(!answered)return;if(index===29)finish();else{index++;render();}});
 restart.addEventListener('click',()=>{index=0;score=0;wrong=[];render();});render();
+})();
+</script>
+
+<script>
+(function(){
+const data = [
+["Alqoritm nədir?",["Kompüterin yaddaş qurğusu","Məsələnin həlli üçün dəqiq addımlar ardıcıllığı","Yalnız proqramlaşdırma dili","İnternet xidməti"],1,"Alqoritm məsələnin həlli üçün müəyyən ardıcıllıqla verilən göstərişlər toplusudur."],
+["Alqoritmi icra edən obyekt necə adlanır?",["İcraçı","Sətir","Dəyişən","Blok"],0,"Alqoritmin əmrlərini yerinə yetirən obyekt icraçıdır."],
+["Alqoritmin ayrı-ayrı addımlardan ibarət olması hansı xassədir?",["Kütləvilik","Sonluluq","Diskretlik","Nəticəlilik"],2,"Diskretlik alqoritmin addım-addım qurulmasını bildirir."],
+["Hər əmrin birmənalı olması hansı xassədir?",["Müəyyənlik","Kütləvilik","Diskretlik","Sonluluq"],0,"Müəyyənlik əmrlərin dəqiq və birmənalı olmasını tələb edir."],
+["Alqoritmin sonlu sayda addımdan sonra bitməsi hansı xassədir?",["Nəticəlilik","Sonluluq","Kütləvilik","Diskretlik"],1,"Sonluluq alqoritmin sonsuz davam etməməsini bildirir."],
+["Alqoritmin qrafik təsviri nə adlanır?",["Mətn","Cədvəl","Blok-sxem","Protokol"],2,"Blok-sxem alqoritmi həndəsi fiqurlar və oxlarla təsvir edir."],
+["Blok-sxemdə şərt hansı fiqurla göstərilir?",["Oval","Romb","Düzbucaqlı","Paraleloqram"],1,"Romb qərar və şərt blokudur."],
+["Blok-sxemdə əməliyyat bloku hansı fiqurdur?",["Düzbucaqlı","Romb","Oval","Paraleloqram"],0,"Hesablama və mənimsətmə əməliyyatları düzbucaqlı ilə göstərilir."],
+["Əmrlərin ardıcıl icra olunduğu alqoritm hansıdır?",["Dövri","Budaqlanan","Xətti","Qeyri-müəyyən"],2,"Xətti alqoritmdə əmrlər ardıcıllıqla yerinə yetirilir."],
+["Əmrlərin təkrarlandığı alqoritm hansıdır?",["Xətti","Dövri","Budaqlanan","Şifahi"],1,"Dövri alqoritmdə müəyyən əmrlər qrupu təkrar icra olunur."],
+["Alqoritmin eyni tipli məsələlər sinfinə tətbiq oluna bilməsi hansı xassədir?",["Müəyyənlik","Kütləvilik","Sonluluq","Diskretlik"],1,"Kütləvilik alqoritmin uyğun məsələlər sinfinə tətbiq edilə bilməsidir."],
+["Blok-sxemdə verilənlərin daxil edilməsi və nəticənin çıxarılması hansı fiqurla göstərilir?",["Romb","Oval","Paraleloqram","Düzbucaqlı"],2,"Giriş və çıxış əməliyyatları paraleloqramla təsvir olunur."],
+["Alqoritmin başlanğıcı və sonu hansı fiqurla göstərilir?",["Oval","Romb","Paraleloqram","Düzbucaqlı"],0,"Başlanğıc və son terminator — oval fiqurla göstərilir."],
+["Şərtin nəticəsindən asılı olaraq icra yolunun seçilməsi hansı alqoritmdir?",["Xətti","Budaqlanan","Dövri","Cədvəl"],1,"Budaqlanan alqoritmdə şərtin nəticəsinə görə müxtəlif yollar seçilir."],
+["Dövrün gövdəsi nədir?",["Dövrü dayandıran şərt","Təkrar icra olunan əmrlər qrupu","Blok-sxemin başlanğıcı","Nəticə dəyişəni"],1,"Dövrün gövdəsi hər təkrarda icra edilən əmrlər qrupudur."],
+["a=7, b=4. s=a+b, p=a-b. s+p neçədir?",["3","7","14","18"],2,"s=11, p=3; s+p=14."],
+["x=5; x=x+2; x=x×3. Son x qiyməti neçədir?",["17","21","15","10"],1,"Əvvəl x=7, sonra x=7×3=21 olur."],
+["n=0 olduqda n>0 şərtinin nəticəsi nədir?",["Doğru","Yanlış","Müəyyən deyil","Dövr"],1,"0 sıfırdan böyük deyil, buna görə şərt yanlışdır."],
+["Ön şərtli dövrdə şərt ilk yoxlamada yanlışdırsa gövdə neçə dəfə icra olunur?",["Mütləq 1 dəfə","0 dəfə","2 dəfə","Sonsuz dəfə"],1,"Ön şərtli dövrdə əvvəl şərt yoxlanır; yanlış olduqda gövdəyə daxil olunmur."],
+["Son şərtli dövrün əsas xüsusiyyəti nədir?",["Gövdə heç vaxt işləmir","Şərt gövdədən sonra yoxlanır","Şərt yoxlanmır","Yalnız bir əmr olur"],1,"Son şərtli dövrdə gövdə əvvəl icra edilir, sonra şərt yoxlanır."],
+["i=1, s=0. Hər addımda s=s+i və i=i+1; dövr i≤3 olduqda işləyir. Son s neçədir?",["3","5","6","7"],2,"Toplama addımları: 1, sonra 1+2=3, sonra 3+3=6."],
+["a=9, b=9. “a>b?” şərti ilə tam budaqlanmada hansı budaq seçilir?",["Doğru budaq","Yanlış / əks halda budağı","Hər ikisi","Heç biri"],1,"9>9 yanlışdır; əks halda budağı seçilir."],
+["1-dən 10-a qədər cüt ədədlərin cəmi neçədir?",["20","25","30","35"],2,"2+4+6+8+10=30."],
+["x=2. Dövr üç dəfə təkrarlanır və hər dəfə x=x×2 icra olunur. Son x neçədir?",["6","8","12","16"],3,"2→4→8→16; üç təkrardan sonra 16 alınır."],
+["i=1-dən başlayır, hər dövrdə i=i+2 olur. Şərt i<8-dir. Dövr gövdəsi neçə dəfə icra edilir?",["3","4","5","7"],1,"i qiymətləri 1, 3, 5, 7 olduqda şərt doğrudur: 4 təkrar."],
+["x=10; əgər x mod 2=0 isə y=x/2, əks halda y=3x+1. y neçədir?",["5","11","20","31"],0,"10 cütdür, buna görə y=10/2=5."],
+["s=0, i=1. i≤4 olduqca s=s+i, i=i+1. Dövr bitəndə i və s cütlüyü hansıdır?",["i=4, s=10","i=5, s=10","i=5, s=15","i=6, s=10"],1,"1–4 toplanır və s=10 olur. Son təkrardan sonra i 5-ə artır, 5≤4 yanlışdır."],
+["Başlanğıcda x=3. “x<10 olduqca x=x+3” ön şərtli dövrü icra etdikdə dövr neçə dəfə işləyir və son x nədir?",["2 dəfə, x=9","3 dəfə, x=12","4 dəfə, x=15","3 dəfə, x=9"],1,"x ardıcıllığı 3→6→9→12 olur. Şərt 12<10 yanlış olduğuna görə 3 təkrar icra edilir."],
+["a=4, b=7. Əgər a<b olarsa a=a+b, əks halda b=a−b. Son a və b hansıdır?",["a=11, b=7","a=4, b=3","a=11, b=3","a=7, b=4"],0,"4<7 doğrudur; a=4+7=11 olur, b dəyişməz qalır: 7."],
+["i=2, p=1. i≤6 olduqca p=p×i və i=i+2. Dövr bitəndə p neçədir?",["24","36","48","72"],2,"i=2: p=2; i=4: p=8; i=6: p=48; sonra i=8 olur və dövr dayanır."]
+];
+const levels = ["Asan","Orta","Çətin"];
+const levelOf = i => i < 10 ? levels[0] : i < 20 ? levels[1] : levels[2];
+let order = [], pos = 0, score = 0, wrong = [], answered = false;
+const el = id => document.getElementById(id);
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function start(){order=Array.from({length:data.length},(_,i)=>i);pos=0;score=0;wrong=[];answered=false;el("dimQ10Result").innerHTML="";show();}
+function show(){
+ const q=data[order[pos]]; answered=false;
+ el("dimQ10Level").textContent=levelOf(order[pos]);el("dimQ10Progress").textContent=(pos+1)+" / "+data.length;
+ el("dimQ10ProgressBar").style.width=((pos+1)/data.length*100)+"%";
+ el("dimQ10Question").textContent=(pos+1)+". "+q[0];
+ el("dimQ10Feedback").textContent="";el("dimQ10Options").innerHTML="";
+ el("dimQ10Next").disabled=true;el("dimQ10Next").textContent=pos===data.length-1?"Nəticəni göstər":"Növbəti sual";
+ q[1].forEach((choice,i)=>{const btn=document.createElement("button");btn.type="button";btn.className="quiz-option";btn.textContent=String.fromCharCode(65+i)+") "+choice;btn.addEventListener("click",()=>choose(i));el("dimQ10Options").appendChild(btn);});
+}
+function choose(i){
+ if(answered)return;answered=true;const q=data[order[pos]],buttons=[...el("dimQ10Options").querySelectorAll("button")],correct=i===q[2];
+ buttons.forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add("correct");if(k===i&&!correct)b.classList.add("incorrect");});
+ if(correct)score++;else wrong.push({question:q[0],chosen:q[1][i],answer:q[1][q[2]],explanation:q[3]});
+ el("dimQ10Feedback").textContent=(correct?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];el("dimQ10Next").disabled=false;
+}
+function finish(){
+ el("dimQ10Question").textContent="Test tamamlandı";el("dimQ10Options").innerHTML="";el("dimQ10Feedback").textContent="";
+ el("dimQ10Next").disabled=true;el("dimQ10Result").innerHTML="";
+ const h=document.createElement("h4");h.textContent="Nəticə: "+score+" / "+data.length;el("dimQ10Result").appendChild(h);
+ const p=document.createElement("p");p.textContent="Düzgün cavab: "+score+"; səhv cavab: "+wrong.length+".";el("dimQ10Result").appendChild(p);
+ if(wrong.length){const title=document.createElement("h4");title.textContent="Səhv cavabların təhlili";el("dimQ10Result").appendChild(title);wrong.forEach((w,i)=>{const d=document.createElement("p");d.textContent=(i+1)+". "+w.question+" | Sənin cavabın: "+w.chosen+" | Düzgün cavab: "+w.answer+". "+w.explanation;el("dimQ10Result").appendChild(d);});}
+ else {const p2=document.createElement("p");p2.textContent="Əla! Bütün sualları düzgün cavablandırdın.";el("dimQ10Result").appendChild(p2);}
+}
+el("dimQ10Next").addEventListener("click",()=>{if(!answered)return;if(pos===data.length-1)finish();else{pos++;show();}});
+el("dimQ10Restart").addEventListener("click",start);
+start();
 })();
 </script>
 </body>
