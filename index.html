@@ -447,7 +447,17 @@
       { category: "Ofis proqramları", level: "Orta", q: "PowerPoint-də yeni slayd əlavə etmək üçün hansı əmrdən istifadə olunur?", a: ["New Slide", "Track Changes", "Mail Merge"], c: 0, e: "New Slide təqdimata yeni slayd əlavə edir. Track Changes və Mail Merge Word funksiyalarıdır." },
       { category: "Ofis proqramları", level: "Çətin", q: "Excel-də $A$1 istinadı nə adlanır?", a: ["Nisbi istinad", "Mütləq istinad", "Xarici istinad"], c: 1, e: "Sütun və sətrin qarşısındakı $ işarələri istinadı mütləq edir; düstur köçürüldükdə A1 dəyişmir." }
     ];
-    let quizIndex = 0, quizScore = 0, quizAnswered = false;\n    let quizQuestions = [];\n    const quizCategory = document.getElementById("quizCategory");\n    function shuffleQuestions(items) {\n      const copy = [...items];\n      for (let i = copy.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        [copy[i], copy[j]] = [copy[j], copy[i]];\n      }\n      return copy;\n    }
+    let quizIndex = 0, quizScore = 0, quizAnswered = false;
+    let quizQuestions = [];
+    const quizCategory = document.getElementById("quizCategory");
+    function shuffleQuestions(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
     const qTitle = document.getElementById('quizQuestion');
     const qOptions = document.getElementById('quizOptions');
     const qFeedback = document.getElementById('quizFeedback');
@@ -458,7 +468,8 @@
     function renderQuestion() {
       const item = quizQuestions[quizIndex];
       quizAnswered = false;
-      qProgress.textContent = (quizIndex + 1) + " / " + quizQuestions.length;\n      quizCategory.textContent = item.category + " · " + item.level;
+      qProgress.textContent = (quizIndex + 1) + " / " + quizQuestions.length;
+      quizCategory.textContent = item.category + " · " + item.level;
       qBar.style.width = (((quizIndex + 1) / quizQuestions.length) * 100) + "%";
       qTitle.textContent = item.q;
       qFeedback.textContent = "Bir cavab seç.";
