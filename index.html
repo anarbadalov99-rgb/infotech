@@ -233,6 +233,20 @@
     .net-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
     @media(max-width:720px){.net-grid{grid-template-columns:1fr}.net-fields{grid-template-columns:1fr 100px}}
 
+
+    .topo-card{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+    .topo-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+    .topo-controls label{display:block;margin-bottom:6px;color:var(--muted);font-size:.85rem}
+    .topo-controls select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#09182a;color:var(--text)}
+    .topo-map{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;margin:18px 0}
+    .topo-device{padding:15px 10px;text-align:center;border:1px solid rgba(56,213,232,.25);border-radius:13px;background:rgba(56,213,232,.05)}
+    .topo-device b{display:block;font-size:1.5rem}.topo-device small{display:block;color:var(--muted);margin-top:4px}
+    .topo-device.active{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(56,213,232,.18)}
+    .topo-lines{color:var(--cyan);text-align:center;font-weight:800}
+    .topo-result{padding:12px;border-radius:10px;background:rgba(56,213,232,.06);border:1px solid var(--line);color:var(--text);min-height:46px}
+    .topo-code{margin-top:12px;max-height:230px}
+    @media(max-width:650px){.topo-controls{grid-template-columns:1fr}.topo-map{grid-template-columns:1fr}.topo-lines{transform:rotate(90deg)}}
+
   </style>
 </head>
 <body>
@@ -534,6 +548,35 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="net-flow"><div class="net-node"><b>💻</b>İstifadəçi PC</div><span class="net-arrow">⇄</span><div class="net-node"><b>🔀</b>Switch</div><span class="net-arrow">⇄</span><div class="net-node"><b>🖥️</b>Server</div></div>
 <pre class="net-log" id="netLog" aria-live="polite">InfoTech şəbəkə simulyatoru hazırdır.
 DHCP və ya DNS düyməsini seç.</pre></section></div>
+
+<div class="topo-card"><h4>3. VLAN və Router topologiyası</h4>
+<p class="lab-help">İki kompüteri switch-ə qoş, port VLAN-larını dəyiş və router vasitəsilə VLAN-lar arasında əlaqəni sına. Bu, Packet Tracer tipli sadələşdirilmiş tədris simulyasiyasıdır.</p>
+<div class="topo-controls">
+<div><label for="pc1Vlan">PC-1 · Switch Fa0/1 portu</label><select id="pc1Vlan"><option value="10">VLAN 10 · IT</option><option value="20">VLAN 20 · Mühasibat</option></select></div>
+<div><label for="pc2Vlan">PC-2 · Switch Fa0/2 portu</label><select id="pc2Vlan"><option value="20">VLAN 20 · Mühasibat</option><option value="10">VLAN 10 · IT</option></select></div>
+<button class="lab-btn" id="toggleRouter" type="button" aria-pressed="true">Router: aktiv</button>
+</div>
+<div class="topo-map">
+<div class="topo-device" id="pc1Node"><b>💻</b>PC-1<small id="pc1Meta">192.168.10.10 · VLAN 10</small></div>
+<div class="topo-device active"><b>🔀</b>Layer 2 Switch<small>Fa0/1 · Fa0/2 · Trunk</small></div>
+<div class="topo-device" id="routerNode"><b>🌐</b>Router R1<small>G0/0 · Subinterface-lər</small></div>
+<div class="topo-device" id="pc2Node"><b>💻</b>PC-2<small id="pc2Meta">192.168.20.10 · VLAN 20</small></div>
+<div class="topo-lines">Access portlar ⇄ VLAN-lar</div><div class="topo-lines">802.1Q trunk ⇄ Router</div>
+</div>
+<div class="topo-controls">
+<div><label for="pingFrom">Ping göndərən</label><select id="pingFrom"><option value="1">PC-1</option><option value="2">PC-2</option></select></div>
+<div><label for="pingTo">Hədəf cihaz</label><select id="pingTo"><option value="2">PC-2</option><option value="1">PC-1</option></select></div>
+<button class="lab-btn" id="runPing" type="button">▶ Ping sınağı</button>
+</div>
+<div class="topo-result" id="topoResult" aria-live="polite">Hazırdır. VLAN-ları dəyişərək əlaqəni yoxla.</div>
+<h5 style="margin:16px 0 6px">Switch konfiqurasiya nümunəsi</h5>
+<pre class="net-log topo-code" id="switchConfig">! VLAN 10 və VLAN 20 yaradılır
+vlan 10
+ name IT
+vlan 20
+ name MUHASIBAT</pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="resetTopology" type="button">Topologiyanı sıfırla</button></div>
+</div>
 <div class="lab-task-area"><h4>Şəbəkə üzrə praktiki tapşırıqlar</h4><p class="lab-help">Tapşırıq düyməsi uyğun parametrləri yükləyir. Əvvəlcə hesabla, sonra nəticəni özün izah etməyə çalış.</p><div class="lab-task-grid">
 <article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 1</span><h5>/24 şəbəkəsini tap</h5><p><code>192.168.1.10/24</code> üçün şəbəkə və broadcast ünvanlarını müəyyən et.</p><button class="lab-btn secondary" data-net-task="192.168.1.10|24">Nümunəni yüklə</button></article>
 <article class="lab-task-card"><span class="lab-task-level">Orta · 2</span><h5>/26 host sayı</h5><p><code>10.0.0.5/26</code> şəbəkəsində neçə istifadə edilə bilən host ünvanı olduğunu hesabla.</p><button class="lab-btn secondary" data-net-task="10.0.0.5|26">Nümunəni yüklə</button></article>
@@ -836,6 +879,15 @@ document.getElementById('resetNetFlow').addEventListener('click',()=>{document.g
 calculateNetwork();
 
 
-  </script>
+  
+let routerEnabled=true;
+function updateTopology(){const v1=document.getElementById('pc1Vlan').value,v2=document.getElementById('pc2Vlan').value;document.getElementById('pc1Meta').textContent=(v1==='10'?'192.168.10.10':'192.168.20.10')+' · VLAN '+v1;document.getElementById('pc2Meta').textContent=(v2==='10'?'192.168.10.20':'192.168.20.20')+' · VLAN '+v2;document.getElementById('routerNode').classList.toggle('active',routerEnabled);document.getElementById('toggleRouter').textContent='Router: '+(routerEnabled?'aktiv':'söndürülüb');document.getElementById('toggleRouter').setAttribute('aria-pressed',String(routerEnabled));document.getElementById('switchConfig').textContent='! VLAN-ların yaradılması\nvlan 10\n name IT\nvlan 20\n name MUHASIBAT\n! Access portların təyini\ninterface fa0/1\n switchport mode access\n switchport access vlan '+v1+'\ninterface fa0/2\n switchport mode access\n switchport access vlan '+v2+'\n! Router bağlantısı trunk olmalıdır\ninterface gi0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20';}
+document.getElementById('pc1Vlan').addEventListener('change',updateTopology);document.getElementById('pc2Vlan').addEventListener('change',updateTopology);
+document.getElementById('toggleRouter').addEventListener('click',()=>{routerEnabled=!routerEnabled;updateTopology();document.getElementById('topoResult').textContent='Router '+(routerEnabled?'aktiv edildi.':'söndürüldü.');});
+document.getElementById('runPing').addEventListener('click',()=>{const from=document.getElementById('pingFrom').value,to=document.getElementById('pingTo').value,v1=document.getElementById('pc1Vlan').value,v2=document.getElementById('pc2Vlan').value;if(from===to){document.getElementById('topoResult').textContent='Öz cihazına ping: 127.0.0.1 (loopback) sınağı ayrıca nəzərdən keçirilə bilər.';return;}const sourceVlan=from==='1'?v1:v2,targetVlan=to==='1'?v1:v2;if(sourceVlan===targetVlan){document.getElementById('topoResult').textContent='Uğurlu! Hər iki kompüter VLAN '+sourceVlan+' daxilindədir. Switch eyni VLAN-da Layer 2 çərçivələri ötürə bilir. Nümunə ping: 4 paket göndərildi, 4 cavab alındı.';}else if(routerEnabled){document.getElementById('topoResult').textContent='Uğurlu! Cihazlar fərqli VLAN-lardadır ('+sourceVlan+' → '+targetVlan+'), lakin aktiv router inter-VLAN routing edir. Trafik gateway-lər vasitəsilə yönləndirilir.';}else{document.getElementById('topoResult').textContent='Uğursuz. Cihazlar VLAN '+sourceVlan+' və VLAN '+targetVlan+' şəbəkələrindədir. Router söndürülüb; Layer 2 switch VLAN-lar arasında marşrutlaşdırma etmir.';}});
+document.getElementById('resetTopology').addEventListener('click',()=>{document.getElementById('pc1Vlan').value='10';document.getElementById('pc2Vlan').value='20';document.getElementById('pingFrom').value='1';document.getElementById('pingTo').value='2';routerEnabled=true;updateTopology();document.getElementById('topoResult').textContent='Topologiya ilkin vəziyyətə qaytarıldı.';});
+updateTopology();
+
+</script>
 </body>
 </html>
