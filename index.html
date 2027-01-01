@@ -212,6 +212,9 @@
 
 .lab-shell{padding:24px;border:1px solid rgba(56,213,232,.22);border-radius:22px;background:linear-gradient(145deg,rgba(18,39,64,.96),rgba(8,22,38,.96))}.lab-tabs,.lab-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}.lab-tab,.lab-btn{padding:9px 14px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:rgba(255,255,255,.04);cursor:pointer}.lab-tab.active{border-color:var(--cyan);color:var(--cyan)}.lab-pane[hidden]{display:none}.lab-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.lab-editor,.lab-output,.terminal-screen{width:100%;min-height:260px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#06101d;color:#d8efff;font:.9rem/1.6 ui-monospace,Consolas,monospace}.lab-editor{resize:vertical}.lab-output,.terminal-screen{white-space:pre-wrap;overflow:auto;color:#b8f3d1}.lab-btn{margin:0 7px 8px 0}.lab-btn:not(.secondary){color:#061321;background:linear-gradient(110deg,var(--cyan),#76a9ff);font-weight:800}.lab-help,.lab-status{color:var(--muted);font-size:.88rem}.lab-status{min-height:24px;color:#9cecf3}.terminal-screen{height:290px;min-height:290px}.terminal-form{display:flex;gap:8px;margin-top:10px}.terminal-form input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:#06101d;color:var(--text);font-family:monospace}.terminal-form button{border:0;border-radius:10px;padding:10px 15px;background:var(--cyan);font-weight:800}.lab-warning{margin-top:12px;padding:12px;border-left:3px solid #e6b65c;background:rgba(230,182,92,.07);color:var(--muted);font-size:.85rem}@media(max-width:760px){.lab-layout{grid-template-columns:1fr}.lab-shell{padding:16px}}
 
+
+.lab-task-area{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.lab-task-area h4{margin:0 0 7px;font-size:1.08rem}.lab-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}.lab-task-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}.lab-task-card h5{margin:8px 0;font-size:.98rem;color:var(--text)}.lab-task-card p{font-size:.86rem;line-height:1.55;color:var(--muted);min-height:68px}.lab-task-level{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);font-weight:800}.lab-task-card .lab-btn{margin-top:7px}@media(max-width:850px){.lab-task-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lab-task-grid{grid-template-columns:1fr}.lab-task-card p{min-height:0}}
+
   </style>
 </head>
 <body>
@@ -489,8 +492,16 @@
 print("Salam,", ad)
 ededler = [4, 7, 2, 9]
 print("Cəmi:", sum(ededler))
-print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button class="lab-btn" id="runPython" type="button">▶ Kodu icra et</button><button class="lab-btn secondary" id="resetPython" type="button">Sıfırla</button></div><div class="lab-status" id="pythonStatus" aria-live="polite">Hazırdır.</div></div><div><strong>Çıxış / nəticə</strong><pre class="lab-output" id="pythonOutput" aria-live="polite">Nəticə burada görünəcək...</pre></div></div><div class="lab-actions"><button class="lab-btn secondary" type="button" data-python-example="variables">Dəyişənlər</button><button class="lab-btn secondary" type="button" data-python-example="condition">Şərt operatoru</button><button class="lab-btn secondary" type="button" data-python-example="loop">Dövr</button><button class="lab-btn secondary" type="button" data-python-example="function">Funksiya</button></div></div>
-<div class="lab-pane" id="linuxLab" hidden><h3>Linux terminal simulyatoru</h3><p class="lab-help">pwd, ls, cd, mkdir, touch və cat kimi əsas əmrləri təhlükəsiz mühitdə məşq et.</p><pre class="terminal-screen" id="terminalOutput" aria-live="polite"></pre><form class="terminal-form" id="terminalForm"><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Linux əmri" placeholder="Əmr yaz: məsələn, pwd"><button type="submit">İcra et</button></form><div class="lab-actions"><button class="lab-btn secondary" id="terminalReset" type="button">Terminalı sıfırla</button><button class="lab-btn secondary" id="terminalHelp" type="button">Əmrlər siyahısı</button></div><div class="lab-warning">Bu, real Linux nüvəsi deyil. Əmrlər brauzerdə qurulmuş məhdud fayl sistemi modelində simulyasiya olunur və kompüterindəki fayllara toxunmur.</div></div></div></div></section>
+print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button class="lab-btn" id="runPython" type="button">▶ Kodu icra et</button><button class="lab-btn secondary" id="resetPython" type="button">Sıfırla</button></div><div class="lab-status" id="pythonStatus" aria-live="polite">Hazırdır.</div></div><div><strong>Çıxış / nəticə</strong><pre class="lab-output" id="pythonOutput" aria-live="polite">Nəticə burada görünəcək...</pre></div></div><div class="lab-actions"><button class="lab-btn secondary" type="button" data-python-example="variables">Dəyişənlər</button><button class="lab-btn secondary" type="button" data-python-example="condition">Şərt operatoru</button><button class="lab-btn secondary" type="button" data-python-example="loop">Dövr</button><button class="lab-btn secondary" type="button" data-python-example="function">Funksiya</button></div></div><div class="lab-task-area"><h4>Python üzrə praktiki tapşırıqlar</h4><p class="lab-help">Tapşırığı seç, başlanğıc kodunu redaktora yüklə və öz həllini yaz.</p><div class="lab-task-grid">
+<article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 1</span><h5>Siyahının cəmi</h5><p><code>[3, 5, 8]</code> siyahısındakı ədədlərin cəmini hesabla. Gözlənilən nəticə: <strong>16</strong>.</p><button class="lab-btn secondary" type="button" data-python-task="sum">Tapşırığı aç</button></article>
+<article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 2</span><h5>Cüt ədədləri tap</h5><p>1-dən 10-a qədər ədədlər arasında yalnız cüt olanları çap et. Nəticə: <strong>2, 4, 6, 8, 10</strong>.</p><button class="lab-btn secondary" type="button" data-python-task="even">Tapşırığı aç</button></article>
+<article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 3</span><h5>Funksiya yarat</h5><p>Ədədi parametr kimi qəbul edən və onun kvadratını qaytaran <code>kvadrat()</code> funksiyası yaz. 7 üçün nəticə: <strong>49</strong>.</p><button class="lab-btn secondary" type="button" data-python-task="function">Tapşırığı aç</button></article>
+</div></div>
+<div class="lab-pane" id="linuxLab" hidden><h3>Linux terminal simulyatoru</h3><p class="lab-help">pwd, ls, cd, mkdir, touch və cat kimi əsas əmrləri təhlükəsiz mühitdə məşq et.</p><pre class="terminal-screen" id="terminalOutput" aria-live="polite"></pre><form class="terminal-form" id="terminalForm"><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Linux əmri" placeholder="Əmr yaz: məsələn, pwd"><button type="submit">İcra et</button></form><div class="lab-actions"><button class="lab-btn secondary" id="terminalReset" type="button">Terminalı sıfırla</button><button class="lab-btn secondary" id="terminalHelp" type="button">Əmrlər siyahısı</button></div><div class="lab-task-area"><h4>Linux üzrə praktiki tapşırıqlar</h4><p class="lab-help">Tapşırıq düyməsi ilk əmri terminala yerləşdirir. Enter bas, sonra ardıcıllığı özün tamamla.</p><div class="lab-task-grid">
+<article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 1</span><h5>İlk layihə qovluğun</h5><p><code>layihə</code> adlı qovluq yarat, ora daxil ol, <code>plan.txt</code> faylı yarat və qovluğun məzmununu göstər.</p><button class="lab-btn secondary" type="button" data-linux-task="mkdir layihə">İlk əmri terminala göndər</button></article>
+<article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 2</span><h5>Sənədlər qovluğu</h5><p><code>Documents</code> qovluğuna keç, <code>praktika</code> qovluğu yarat və onun içinə <code>qeyd.txt</code> faylı əlavə et.</p><button class="lab-btn secondary" type="button" data-linux-task="cd Documents">İlk əmri terminala göndər</button></article>
+<article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 3</span><h5>Faylı oxu</h5><p>İstifadəçinin ev qovluğundakı <code>notes.txt</code> faylının məzmununu <code>cat</code> əmri ilə ekrana çıxar.</p><button class="lab-btn secondary" type="button" data-linux-task="cat notes.txt">Əmri terminala göndər</button></article>
+</div></div><div class="lab-warning">Bu, real Linux nüvəsi deyil. Əmrlər brauzerdə qurulmuş məhdud fayl sistemi modelində simulyasiya olunur və kompüterindəki fayllara toxunmur.</div></div></div></div></section>
 
     <section id="roadmap">
       <div class="container">
@@ -757,6 +768,23 @@ function runCommand(raw){const a=raw.trim().split(/\s+/),cmd=a.shift(),arg=a[0];
 document.getElementById('terminalForm').addEventListener('submit',e=>{e.preventDefault();const raw=terminalInput.value;terminalInput.value='';terminalOutput.textContent+=raw+'\n';runCommand(raw);});
 document.getElementById('terminalReset').addEventListener('click',resetTerminal);document.getElementById('terminalHelp').addEventListener('click',()=>{terminalOutput.textContent+='help\n';runCommand('help');});resetTerminal();
 document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-lab-tab]').forEach(t=>t.classList.toggle('active',t===b));document.getElementById('pythonLab').hidden=b.dataset.labTab!=='python';document.getElementById('linuxLab').hidden=b.dataset.labTab!=='linux';}));
+
+const pythonTaskCode={
+ sum:'# [3, 5, 8] siyahisinin cemini hesabla\nededler = [3, 5, 8]\n# Həllini burada yaz\n',
+ even:'# 1-den 10-a qeder cut ededleri cap et\nfor eded in range(1, 11):\n    # Şərti burada yaz\n    pass\n',
+ function:'# Kvadrat qaytaran kvadrat() funksiyasini yaz\ndef kvadrat(eded):\n    # Funksiyanin məntiqini tamamla\n    pass\n\nprint(kvadrat(7))'
+};
+document.querySelectorAll('[data-python-task]').forEach(b=>b.addEventListener('click',()=>{
+ document.getElementById('pythonCode').value=pythonTaskCode[b.dataset.pythonTask];
+ document.getElementById('pythonStatus').textContent='Tapşırıq yükləndi. Şərti oxu, kodu tamamla və icra et.';
+ document.getElementById('pythonCode').focus();
+}));
+document.querySelectorAll('[data-linux-task]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelector('[data-lab-tab="linux"]').click();
+ document.getElementById('terminalInput').value=b.dataset.linuxTask;
+ document.getElementById('terminalInput').focus();
+}));
+
 
   </script>
 </body>
