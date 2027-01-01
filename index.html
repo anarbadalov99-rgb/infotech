@@ -215,6 +215,24 @@
 
 .lab-task-area{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.lab-task-area h4{margin:0 0 7px;font-size:1.08rem}.lab-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}.lab-task-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}.lab-task-card h5{margin:8px 0;font-size:.98rem;color:var(--text)}.lab-task-card p{font-size:.86rem;line-height:1.55;color:var(--muted);min-height:68px}.lab-task-level{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);font-weight:800}.lab-task-card .lab-btn{margin-top:7px}@media(max-width:850px){.lab-task-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lab-task-grid{grid-template-columns:1fr}.lab-task-card p{min-height:0}}
 
+
+    .net-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+    .net-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+    .net-card h4{margin:0 0 12px;color:var(--text)}
+    .net-fields{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
+    .net-fields input,.net-fields select,.net-select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#09182a;color:var(--text)}
+    .net-results{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+    .net-result{padding:11px;border:1px solid var(--line);border-radius:10px;background:rgba(56,213,232,.045)}
+    .net-result small{display:block;color:var(--muted);font-size:.76rem}
+    .net-result strong{display:block;overflow-wrap:anywhere;color:#9cecf3}
+    .net-status{min-height:25px;margin-top:10px;color:var(--muted);font-size:.9rem}
+    .net-flow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:18px 0}
+    .net-node{flex:1;min-width:95px;padding:13px 8px;text-align:center;border:1px solid rgba(56,213,232,.25);border-radius:12px;background:rgba(56,213,232,.06)}
+    .net-node b{display:block;font-size:1.25rem}.net-arrow{color:var(--cyan);font-weight:900}
+    .net-log{min-height:115px;max-height:190px;overflow:auto;padding:13px;border:1px solid var(--line);border-radius:12px;background:#06101d;color:#b8d1e9;font:.86rem/1.7 ui-monospace,monospace;white-space:pre-wrap}
+    .net-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    @media(max-width:720px){.net-grid{grid-template-columns:1fr}.net-fields{grid-template-columns:1fr 100px}}
+
   </style>
 </head>
 <body>
@@ -487,7 +505,7 @@
 
 <section id="practice-labs" data-track-panel="it-academy"><div class="container">
 <div class="section-head"><div class="section-kicker">InfoTech Lab · Praktika</div><h2>Öyrəndiyini elə indi sına</h2><p class="section-desc">Nəzəriyyədən sonra kod yaz, nəticəni yoxla və əmrləri təhlükəsiz simulyasiya mühitində məşq et.</p></div>
-<div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python">🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button></div>
+<div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python">🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button><button class="lab-tab" type="button" data-lab-tab="network">🌐 Şəbəkə laboratoriyası</button></div>
 <div class="lab-pane" id="pythonLab"><h3>Python kodunu yaz və icra et</h3><p class="lab-help">Kod brauzerdə Pyodide ilə icra olunur. İlk başladılmada Python mühərriki internetdən yüklənir.</p><div class="lab-layout"><div><label for="pythonCode">Python kodu</label><textarea id="pythonCode" class="lab-editor" spellcheck="false">ad = "Dost"
 print("Salam,", ad)
 ededler = [4, 7, 2, 9]
@@ -501,7 +519,26 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 1</span><h5>İlk layihə qovluğun</h5><p><code>layihə</code> adlı qovluq yarat, ora daxil ol, <code>plan.txt</code> faylı yarat və qovluğun məzmununu göstər.</p><button class="lab-btn secondary" type="button" data-linux-task="mkdir layihə">İlk əmri terminala göndər</button></article>
 <article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 2</span><h5>Sənədlər qovluğu</h5><p><code>Documents</code> qovluğuna keç, <code>praktika</code> qovluğu yarat və onun içinə <code>qeyd.txt</code> faylı əlavə et.</p><button class="lab-btn secondary" type="button" data-linux-task="cd Documents">İlk əmri terminala göndər</button></article>
 <article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 3</span><h5>Faylı oxu</h5><p>İstifadəçinin ev qovluğundakı <code>notes.txt</code> faylının məzmununu <code>cat</code> əmri ilə ekrana çıxar.</p><button class="lab-btn secondary" type="button" data-linux-task="cat notes.txt">Əmri terminala göndər</button></article>
-</div></div><div class="lab-warning">Bu, real Linux nüvəsi deyil. Əmrlər brauzerdə qurulmuş məhdud fayl sistemi modelində simulyasiya olunur və kompüterindəki fayllara toxunmur.</div></div></div></div></section>
+</div></div><div class="lab-warning">Bu, real Linux nüvəsi deyil. Əmrlər brauzerdə qurulmuş məhdud fayl sistemi modelində simulyasiya olunur və kompüterindəki fayllara toxunmur.</div></div>
+<div class="lab-pane" id="networkLab" hidden>
+<h3>Şəbəkə laboratoriyası</h3><p class="lab-help">IP ünvanlarını və subnetləri hesabla, sonra DHCP və DNS sorğularının necə işlədiyini simulyasiya et. Bütün hesablamalar brauzerdə aparılır; real şəbəkəyə sorğu göndərilmir.</p>
+<div class="net-grid">
+<section class="net-card"><h4>1. IPv4 / Subnet kalkulyatoru</h4>
+<div class="net-fields"><input id="netIp" value="192.168.1.10" aria-label="IPv4 ünvanı" placeholder="192.168.1.10"><select id="netCidr" aria-label="CIDR prefiksi"><option>/24</option><option>/16</option><option>/25</option><option>/26</option><option>/27</option><option>/28</option><option>/29</option><option>/30</option><option>/31</option><option>/32</option><option>/23</option><option>/22</option><option>/20</option><option>/8</option><option>/0</option></select></div>
+<div class="net-presets"><button class="lab-btn secondary" data-net-preset="192.168.1.10|24">/24 nümunəsi</button><button class="lab-btn secondary" data-net-preset="10.0.0.5|26">/26 nümunəsi</button><button class="lab-btn secondary" data-net-preset="172.16.4.20|28">/28 nümunəsi</button><button class="lab-btn" id="calculateSubnet">Hesabla</button></div>
+<div class="net-status" id="netStatus" aria-live="polite">Nümunə ünvan üçün nəticələr göstərilir.</div><div class="net-results" id="netResults">
+<div class="net-result"><small>Subnet maskası</small><strong>255.255.255.0</strong></div><div class="net-result"><small>Şəbəkə ünvanı</small><strong>192.168.1.0</strong></div><div class="net-result"><small>Broadcast</small><strong>192.168.1.255</strong></div><div class="net-result"><small>İstifadə edilə bilən diapazon</small><strong>192.168.1.1 – 192.168.1.254</strong></div><div class="net-result"><small>Ünvan sayı</small><strong>256</strong></div><div class="net-result"><small>İstifadə edilə bilən host</small><strong>254</strong></div></div></section>
+<section class="net-card"><h4>2. DHCP və DNS simulyatoru</h4><p class="lab-help">DHCP cihazın şəbəkə parametrlərini avtomatik almasını, DNS isə domen adının IP ünvanına çevrilməsini nümayiş etdirir.</p>
+<label for="netHost">DNS üçün domen adı</label><input class="net-select" id="netHost" value="infotech.local" placeholder="məsələn, example.com">
+<div class="net-presets"><button class="lab-btn" id="runDhcp">▶ DHCP prosesini başlat</button><button class="lab-btn secondary" id="runDns">DNS sorğusu et</button><button class="lab-btn secondary" id="resetNetFlow">Sıfırla</button></div>
+<div class="net-flow"><div class="net-node"><b>💻</b>İstifadəçi PC</div><span class="net-arrow">⇄</span><div class="net-node"><b>🔀</b>Switch</div><span class="net-arrow">⇄</span><div class="net-node"><b>🖥️</b>Server</div></div>
+<pre class="net-log" id="netLog" aria-live="polite">InfoTech şəbəkə simulyatoru hazırdır.
+DHCP və ya DNS düyməsini seç.</pre></section></div>
+<div class="lab-task-area"><h4>Şəbəkə üzrə praktiki tapşırıqlar</h4><p class="lab-help">Tapşırıq düyməsi uyğun parametrləri yükləyir. Əvvəlcə hesabla, sonra nəticəni özün izah etməyə çalış.</p><div class="lab-task-grid">
+<article class="lab-task-card"><span class="lab-task-level">Başlanğıc · 1</span><h5>/24 şəbəkəsini tap</h5><p><code>192.168.1.10/24</code> üçün şəbəkə və broadcast ünvanlarını müəyyən et.</p><button class="lab-btn secondary" data-net-task="192.168.1.10|24">Nümunəni yüklə</button></article>
+<article class="lab-task-card"><span class="lab-task-level">Orta · 2</span><h5>/26 host sayı</h5><p><code>10.0.0.5/26</code> şəbəkəsində neçə istifadə edilə bilən host ünvanı olduğunu hesabla.</p><button class="lab-btn secondary" data-net-task="10.0.0.5|26">Nümunəni yüklə</button></article>
+<article class="lab-task-card"><span class="lab-task-level">Orta · 3</span><h5>DHCP və DNS fərqi</h5><p>DHCP prosesini başladaraq IP parametrlərinin alınmasını, sonra DNS sorğusu ilə domenin IP-yə çevrilməsini müşahidə et.</p><button class="lab-btn secondary" data-net-task="flow">Simulyasiyanı aç</button></article></div></div>
+<div class="lab-warning">Bu laboratoriya tədris simulyatorudur: real router, switch, DHCP server və DNS serverə qoşulmur, paket göndərmir və kompüterinin şəbəkə parametrlərini dəyişmir.</div></div></div></div></section>
 
     <section id="roadmap">
       <div class="container">
@@ -767,7 +804,7 @@ function appendResult(v){terminalOutput.textContent+=v+'\n'+prompt();terminalOut
 function runCommand(raw){const a=raw.trim().split(/\s+/),cmd=a.shift(),arg=a[0];let out='';if(!cmd)return;if(cmd==='help')out='Əmrlər: pwd, ls, cd, mkdir, touch, cat, echo, whoami, hostname, clear, help';else if(cmd==='clear'){terminalOutput.textContent=prompt();return;}else if(cmd==='pwd')out=cwd;else if(cmd==='whoami')out='student';else if(cmd==='hostname')out='infotech-lab';else if(cmd==='ls'){const n=nodeAt(arg?normalize(arg):cwd);out=n&&typeof n==='object'?(Object.keys(n).join('  ')||'(boş qovluq)'):'ls: belə qovluq yoxdur';}else if(cmd==='cd'){const d=normalize(arg||'/home/student');if(nodeAt(d))cwd=d;else out='cd: belə qovluq yoxdur';}else if(cmd==='mkdir'||cmd==='touch'){if(!arg)out='Ad göstərilməyib';else{const p=parentName(arg),n=nodeAt(p.parent);if(!n)out='Valideyn qovluq yoxdur';else if(Object.prototype.hasOwnProperty.call(n,p.name))out='Obyekt artıq mövcuddur';else n[p.name]=cmd==='mkdir'?{}:'';}}else if(cmd==='cat'){const p=parentName(arg||''),n=nodeAt(p.parent);out=n&&typeof n[p.name]==='string'?n[p.name]:'Fayl tapılmadı';}else if(cmd==='echo')out=a.join(' ').replace(/^["']|["']$/g,'');else out=cmd+': dəstəklənməyən əmr. help yaz.';if(out)appendResult(out);else terminalOutput.textContent+=prompt();}
 document.getElementById('terminalForm').addEventListener('submit',e=>{e.preventDefault();const raw=terminalInput.value;terminalInput.value='';terminalOutput.textContent+=raw+'\n';runCommand(raw);});
 document.getElementById('terminalReset').addEventListener('click',resetTerminal);document.getElementById('terminalHelp').addEventListener('click',()=>{terminalOutput.textContent+='help\n';runCommand('help');});resetTerminal();
-document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-lab-tab]').forEach(t=>t.classList.toggle('active',t===b));document.getElementById('pythonLab').hidden=b.dataset.labTab!=='python';document.getElementById('linuxLab').hidden=b.dataset.labTab!=='linux';}));
+document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-lab-tab]').forEach(t=>t.classList.toggle('active',t===b));['python','linux','network'].forEach(name=>document.getElementById(name+'Lab').hidden=b.dataset.labTab!==name);}));
 
 const pythonTaskCode={
  sum:'# [3, 5, 8] siyahisinin cemini hesabla\nededler = [3, 5, 8]\n# Həllini burada yaz\n',
@@ -784,6 +821,19 @@ document.querySelectorAll('[data-linux-task]').forEach(b=>b.addEventListener('cl
  document.getElementById('terminalInput').value=b.dataset.linuxTask;
  document.getElementById('terminalInput').focus();
 }));
+
+
+function ipv4ToInt(value){const p=value.trim().split('.');if(p.length!==4||p.some(x=>!/^\\d{1,3}$/.test(x)||Number(x)>255))return null;return p.reduce((n,x)=>((n*256)+Number(x))>>>0,0)>>>0;}
+function intToIpv4(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function calculateNetwork(){const ipText=document.getElementById('netIp').value,cidr=Number(document.getElementById('netCidr').value.replace('/','')),ip=ipv4ToInt(ipText),status=document.getElementById('netStatus'),box=document.getElementById('netResults');if(ip===null||!Number.isInteger(cidr)||cidr<0||cidr>32){status.textContent='Yanlış IPv4 ünvanı və ya CIDR prefiksi. Məsələn: 192.168.1.10 və /24.';box.innerHTML='';return;}const size=Math.pow(2,32-cidr),mask=cidr===0?0:(0xffffffff<<(32-cidr))>>>0,network=(ip&mask)>>>0,broadcast=(network+size-1)>>>0,first=cidr<=30?network+1:network,last=cidr<=30?broadcast-1:broadcast,usable=cidr<=30?Math.max(0,size-2):(cidr===31?2:1),range=cidr<=30?intToIpv4(first)+' – '+intToIpv4(last):(cidr===31?'RFC 3021: hər iki ünvan istifadə oluna bilər':'/32: tək host marşrutu; ayrıca host diapazonu yoxdur');const rows=[['Subnet maskası',intToIpv4(mask)],['Şəbəkə ünvanı',intToIpv4(network)],['Broadcast',intToIpv4(broadcast)],['İstifadə edilə bilən diapazon',range],['Ünvan sayı',size.toLocaleString('en-US')],['İstifadə edilə bilən host',usable.toLocaleString('en-US')]];box.innerHTML=rows.map(r=>'<div class="net-result"><small>'+r[0]+'</small><strong>'+r[1]+'</strong></div>').join('');status.textContent='Hesablama tamamlandı: '+ipText+'/'+cidr+'.';}
+document.getElementById('calculateSubnet').addEventListener('click',calculateNetwork);
+document.querySelectorAll('[data-net-preset],[data-net-task]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.netPreset||b.dataset.netTask;if(v==='flow'){document.querySelector('[data-lab-tab="network"]').click();document.getElementById('netLog').textContent='DHCP və DNS ardıcıllığını müşahidə et. Əvvəl DHCP, sonra DNS düyməsini bas.';return;}const [ip,prefix]=v.split('|');document.getElementById('netIp').value=ip;document.getElementById('netCidr').value='/'+prefix;calculateNetwork();document.querySelector('[data-lab-tab="network"]').click();}));
+document.getElementById('netCidr').addEventListener('change',calculateNetwork);document.getElementById('netIp').addEventListener('keydown',e=>{if(e.key==='Enter')calculateNetwork();});
+const netLog=document.getElementById('netLog');function logNet(lines){netLog.textContent=lines.join('\\n');}
+document.getElementById('runDhcp').addEventListener('click',()=>logNet(['[1] DISCOVER  →  PC şəbəkədə DHCP server axtarır.','[2] OFFER     ←  DHCP server 192.168.1.100 ünvanını təklif edir.','[3] REQUEST   →  PC təklif olunan ünvanı qəbul etmək istəyir.','[4] ACK       ←  Server icarəni təsdiqləyir.','Nəticə: IP 192.168.1.100 | Mask 255.255.255.0 | Gateway 192.168.1.1 | DNS 192.168.1.2','Qeyd: Bu, DORA prosesinin nümayişidir; real DHCP sorğusu göndərilmir.']));
+document.getElementById('runDns').addEventListener('click',()=>{const host=document.getElementById('netHost').value.trim();if(!host||! /^[a-z0-9.-]+$/i.test(host)){logNet(['Xəta: düzgün domen adı daxil et.']);return;}const demo={'infotech.local':'192.168.1.10','example.com':'93.184.216.34','server.local':'192.168.1.2'};logNet(['[1] Client DNS resolverə sorğu göndərir: '+host,'[2] Resolver keş və ya DNS serverdə uyğun qeydi axtarır.','[3] Cavab: '+(demo[host.toLowerCase()]||'203.0.113.10 (tədris üçün nümunə ünvan)'), 'Nəticə: domen adı IP ünvanına uyğunlaşdırıldı.','Qeyd: Ünvanlar nümayiş üçündür; internetdə DNS sorğusu aparılmır.']);});
+document.getElementById('resetNetFlow').addEventListener('click',()=>{document.getElementById('netHost').value='infotech.local';logNet(['InfoTech şəbəkə simulyatoru hazırdır.','DHCP və ya DNS düyməsini seç.']);});
+calculateNetwork();
 
 
   </script>
