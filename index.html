@@ -494,15 +494,17 @@
         quizIndex++;
         renderQuestion();
       } else {
-        const percent = Math.round((quizScore / quizQuestions.length) * 100);\n        qTitle.textContent = "Nəticən: " + quizScore + " / " + quizQuestions.length + " (" + percent + "%)";
+        const percent = Math.round((quizScore / quizQuestions.length) * 100);
+        qTitle.textContent = "Nəticən: " + quizScore + " / " + quizQuestions.length + " (" + percent + "%)";
         qOptions.innerHTML = "";
         qFeedback.textContent = percent >= 85 ? "Əla nəticə! Biliklərin çox yaxşıdır." : percent >= 60 ? "Yaxşı nəticədir. İzahları nəzərdən keçir və zəif mövzuları təkrar et." : "Mövzuları yenidən oxu və testi təkrar et — irəliləyiş məşqlə gəlir.";
         qNext.hidden = true;
         qRestart.hidden = false;
       }
     });
-    qRestart.addEventListener('click', () => { quizIndex = 0; quizScore = 0; renderQuestion(); });
-    renderQuestion();
+    function startQuiz() { quizIndex = 0; quizScore = 0; quizQuestions = shuffleQuestions(quizData); renderQuestion(); }
+    qRestart.addEventListener("click", startQuiz);
+    startQuiz();
 
     const search = document.getElementById('topicSearch');
     const cards = [...document.querySelectorAll('.topic-card')];
