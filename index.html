@@ -209,6 +209,9 @@
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
 .path-selector{background:linear-gradient(180deg,rgba(17,42,68,.48),transparent)}.path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.path-card{text-align:left;display:flex;flex-direction:column;gap:9px;min-height:205px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(18,43,69,.95),rgba(10,25,42,.9));color:var(--text);cursor:pointer;transition:.2s}.path-card:hover,.path-card.active{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 12px 35px rgba(0,0,0,.2)}.path-icon{font-size:1.8rem}.path-card strong{font-size:1.15rem}.path-card span:not(.path-icon){color:var(--muted);font-size:.9rem}.path-card em{margin-top:auto;color:var(--cyan);font-style:normal;font-size:.88rem}.path-status{color:var(--muted);margin-top:17px;font-size:.92rem}.path-reset,.group-btn{border:1px solid var(--line);border-radius:10px;background:rgba(16,36,59,.8);color:var(--text);padding:9px 14px;cursor:pointer;margin-top:12px}.path-reset:hover,.group-btn:hover,.group-btn.active{border-color:var(--cyan);color:var(--cyan)}.group-picker{display:flex;gap:9px;margin:18px 0}.group-btn{min-width:65px;margin:0;font-weight:700}.civil-summary{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(16,36,59,.55);margin-bottom:18px;color:var(--muted)}.civil-summary strong{color:var(--text)}[data-track-panel][hidden]{display:none!important}@media(max-width:900px){.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.path-grid{grid-template-columns:1fr}.path-card{min-height:155px}}
+
+.lab-shell{padding:24px;border:1px solid rgba(56,213,232,.22);border-radius:22px;background:linear-gradient(145deg,rgba(18,39,64,.96),rgba(8,22,38,.96))}.lab-tabs,.lab-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}.lab-tab,.lab-btn{padding:9px 14px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:rgba(255,255,255,.04);cursor:pointer}.lab-tab.active{border-color:var(--cyan);color:var(--cyan)}.lab-pane[hidden]{display:none}.lab-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.lab-editor,.lab-output,.terminal-screen{width:100%;min-height:260px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#06101d;color:#d8efff;font:.9rem/1.6 ui-monospace,Consolas,monospace}.lab-editor{resize:vertical}.lab-output,.terminal-screen{white-space:pre-wrap;overflow:auto;color:#b8f3d1}.lab-btn{margin:0 7px 8px 0}.lab-btn:not(.secondary){color:#061321;background:linear-gradient(110deg,var(--cyan),#76a9ff);font-weight:800}.lab-help,.lab-status{color:var(--muted);font-size:.88rem}.lab-status{min-height:24px;color:#9cecf3}.terminal-screen{height:290px;min-height:290px}.terminal-form{display:flex;gap:8px;margin-top:10px}.terminal-form input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:#06101d;color:var(--text);font-family:monospace}.terminal-form button{border:0;border-radius:10px;padding:10px 15px;background:var(--cyan);font-weight:800}.lab-warning{margin-top:12px;padding:12px;border-left:3px solid #e6b65c;background:rgba(230,182,92,.07);color:var(--muted);font-size:.85rem}@media(max-width:760px){.lab-layout{grid-template-columns:1fr}.lab-shell{padding:16px}}
+
   </style>
 </head>
 <body>
@@ -222,6 +225,7 @@
         <a href="#resources">Dərslər və resurslar</a>
         <a href="#learning-paths">Hazırlıq istiqamətləri</a>
         <a href="#lessons">Azərbaycan dilində dərslər</a>
+        <a href="#practice-labs">Laboratoriya</a>
         <a href="#roadmap">Yol xəritəsi</a>
         <a href="#knowledge-check">Mini test</a>
         <a href="#about">Haqqımda</a>
@@ -477,6 +481,17 @@
       </div>
     </section>
 
+
+<section id="practice-labs" data-track-panel="it-academy"><div class="container">
+<div class="section-head"><div class="section-kicker">InfoTech Lab · Praktika</div><h2>Öyrəndiyini elə indi sına</h2><p class="section-desc">Nəzəriyyədən sonra kod yaz, nəticəni yoxla və əmrləri təhlükəsiz simulyasiya mühitində məşq et.</p></div>
+<div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python">🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button></div>
+<div class="lab-pane" id="pythonLab"><h3>Python kodunu yaz və icra et</h3><p class="lab-help">Kod brauzerdə Pyodide ilə icra olunur. İlk başladılmada Python mühərriki internetdən yüklənir.</p><div class="lab-layout"><div><label for="pythonCode">Python kodu</label><textarea id="pythonCode" class="lab-editor" spellcheck="false">ad = input("Adını daxil et: ")
+print("Salam,", ad)
+ededler = [4, 7, 2, 9]
+print("Cəmi:", sum(ededler))
+print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button class="lab-btn" id="runPython" type="button">▶ Kodu icra et</button><button class="lab-btn secondary" id="resetPython" type="button">Sıfırla</button></div><div class="lab-status" id="pythonStatus" aria-live="polite">Hazırdır.</div></div><div><strong>Çıxış / nəticə</strong><pre class="lab-output" id="pythonOutput" aria-live="polite">Nəticə burada görünəcək...</pre></div></div><div class="lab-actions"><button class="lab-btn secondary" type="button" data-python-example="variables">Dəyişənlər</button><button class="lab-btn secondary" type="button" data-python-example="condition">Şərt operatoru</button><button class="lab-btn secondary" type="button" data-python-example="loop">Dövr</button><button class="lab-btn secondary" type="button" data-python-example="function">Funksiya</button></div></div>
+<div class="lab-pane" id="linuxLab" hidden><h3>Linux terminal simulyatoru</h3><p class="lab-help">pwd, ls, cd, mkdir, touch və cat kimi əsas əmrləri təhlükəsiz mühitdə məşq et.</p><pre class="terminal-screen" id="terminalOutput" aria-live="polite"></pre><form class="terminal-form" id="terminalForm"><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Linux əmri" placeholder="Əmr yaz: məsələn, pwd"><button type="submit">İcra et</button></form><div class="lab-actions"><button class="lab-btn secondary" id="terminalReset" type="button">Terminalı sıfırla</button><button class="lab-btn secondary" id="terminalHelp" type="button">Əmrlər siyahısı</button></div><div class="lab-warning">Bu, real Linux nüvəsi deyil. Əmrlər brauzerdə qurulmuş məhdud fayl sistemi modelində simulyasiya olunur və kompüterindəki fayllara toxunmur.</div></div></div></div></section>
+
     <section id="roadmap">
       <div class="container">
         <div class="section-head">
@@ -726,6 +741,23 @@ document.querySelectorAll('[data-civil-group]').forEach(b=>b.addEventListener('c
       });
       noResults.style.display = visible ? 'none' : 'block';
     });
+
+const pyDefault=document.getElementById('pythonCode').value;let pyodideInstance=null;
+const pyExamples={variables:'ad = "InfoTech"\nprint(ad)',condition:'bal = 82\nif bal >= 51:\n    print("Keçdin")\nelse:\n    print("Təkrar et")',loop:'for eded in range(1, 6):\n    print(eded, eded ** 2)',function:'def salamla(ad):\n    return f"Salam, {ad}!"\n\nprint(salamla("dost"))'};
+document.querySelectorAll('[data-python-example]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('pythonCode').value=pyExamples[b.dataset.pythonExample];document.getElementById('pythonStatus').textContent='Nümunə yükləndi.';}));
+document.getElementById('resetPython').addEventListener('click',()=>{document.getElementById('pythonCode').value=pyDefault;document.getElementById('pythonOutput').textContent='Nəticə burada görünəcək...';});
+document.getElementById('runPython').addEventListener('click',async()=>{const status=document.getElementById('pythonStatus'),out=document.getElementById('pythonOutput'),btn=document.getElementById('runPython');btn.disabled=true;status.textContent='Python mühərriki hazırlanır...';out.textContent='';try{if(!pyodideInstance){if(!window.loadPyodide)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';sc.onload=ok;sc.onerror=()=>no(new Error('Pyodide yüklənmədi. İnternet bağlantısını yoxla.'));document.head.appendChild(sc);});pyodideInstance=await window.loadPyodide();}let captured='';pyodideInstance.setStdout({batched:v=>{captured+=v+'\n';}});pyodideInstance.setStderr({batched:v=>{captured+=v+'\n';}});await pyodideInstance.runPythonAsync(document.getElementById('pythonCode').value);out.textContent=captured.trimEnd()||'Kod uğurla icra olundu, çıxış məlumatı yoxdur.';status.textContent='İcra tamamlandı.';}catch(e){out.textContent=String(e);status.textContent='İcra zamanı xəta baş verdi.';}finally{btn.disabled=false;}});
+const terminalOutput=document.getElementById('terminalOutput'),terminalInput=document.getElementById('terminalInput');let fsTree,cwd;
+function resetTerminal(){fsTree={'/':{home:{student:{Documents:{},Downloads:{},'notes.txt':'InfoTech Linux Lab faylı.'}},etc:{hostname:'infotech-lab'},var:{log:{}}}};cwd='/home/student';terminalOutput.textContent='InfoTech Linux Lab [tədris simulyatoru]\nYardım üçün: help\nstudent@infotech:~$ ';}
+function parts(p){return p.split('/').filter(Boolean);}function normalize(p){const a=p.startsWith('/')?[]:parts(cwd);for(const x of parts(p)){if(x==='..')a.pop();else if(x!=='.')a.push(x);}return '/'+a.join('/');}
+function nodeAt(p){let n=fsTree['/'];for(const x of parts(p)){if(!n||typeof n[x]!=='object')return null;n=n[x];}return n;}
+function parentName(p){const a=parts(normalize(p)),name=a.pop();return{parent:'/'+a.join('/'),name};}function prompt(){return 'student@infotech:'+(cwd==='/home/student'?'~':cwd)+'$ ';}
+function appendResult(v){terminalOutput.textContent+=v+'\n'+prompt();terminalOutput.scrollTop=terminalOutput.scrollHeight;}
+function runCommand(raw){const a=raw.trim().split(/\s+/),cmd=a.shift(),arg=a[0];let out='';if(!cmd)return;if(cmd==='help')out='Əmrlər: pwd, ls, cd, mkdir, touch, cat, echo, whoami, hostname, clear, help';else if(cmd==='clear'){terminalOutput.textContent=prompt();return;}else if(cmd==='pwd')out=cwd;else if(cmd==='whoami')out='student';else if(cmd==='hostname')out='infotech-lab';else if(cmd==='ls'){const n=nodeAt(arg?normalize(arg):cwd);out=n&&typeof n==='object'?(Object.keys(n).join('  ')||'(boş qovluq)'):'ls: belə qovluq yoxdur';}else if(cmd==='cd'){const d=normalize(arg||'/home/student');if(nodeAt(d))cwd=d;else out='cd: belə qovluq yoxdur';}else if(cmd==='mkdir'||cmd==='touch'){if(!arg)out='Ad göstərilməyib';else{const p=parentName(arg),n=nodeAt(p.parent);if(!n)out='Valideyn qovluq yoxdur';else if(Object.prototype.hasOwnProperty.call(n,p.name))out='Obyekt artıq mövcuddur';else n[p.name]=cmd==='mkdir'?{}:'';}}else if(cmd==='cat'){const p=parentName(arg||''),n=nodeAt(p.parent);out=n&&typeof n[p.name]==='string'?n[p.name]:'Fayl tapılmadı';}else if(cmd==='echo')out=a.join(' ').replace(/^["']|["']$/g,'');else out=cmd+': dəstəklənməyən əmr. help yaz.';if(out)appendResult(out);else terminalOutput.textContent+=prompt();}
+document.getElementById('terminalForm').addEventListener('submit',e=>{e.preventDefault();const raw=terminalInput.value;terminalInput.value='';terminalOutput.textContent+=raw+'\n';runCommand(raw);});
+document.getElementById('terminalReset').addEventListener('click',resetTerminal);document.getElementById('terminalHelp').addEventListener('click',()=>{terminalOutput.textContent+='help\n';runCommand('help');});resetTerminal();
+document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-lab-tab]').forEach(t=>t.classList.toggle('active',t===b));document.getElementById('pythonLab').hidden=b.dataset.labTab!=='python';document.getElementById('linuxLab').hidden=b.dataset.labTab!=='linux';}));
+
   </script>
 </body>
 </html>
