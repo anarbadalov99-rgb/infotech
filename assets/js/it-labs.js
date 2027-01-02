@@ -790,3 +790,68 @@ wecutil es`}
  $("copySiemWindowsTelemetryCode")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.textContent);$("siemWindowsTelemetryCopyStatus").textContent="Əmrlər kopyalandı. Pilot mühit və səlahiyyətləri yoxla.";}catch(e){$("siemWindowsTelemetryCopyStatus").textContent="Kopyalama mümkün olmadı; mətni əl ilə seç."; }});
  $("checkSiemWindowsTelemetryAnswer")?.addEventListener("click",()=>{$("siemWindowsTelemetryFeedback").textContent=$("siemWindowsTelemetryAnswer").value==="context"?"Düzgün yanaşmadır. Hadisələri kontekstlə əlaqələndir, əlavə telemetriya ilə təsdiqlə və sübutları qeyd et.":"Tək 4624 hadisəsi nə hücumu təsdiqləyir, nə də bütün siqnalları bağlamağa əsas verir. Kontekst və əlavə sübut topla.";});
 })();
+
+/* Wazuh SIEM practical lab */
+(function(){
+ const $=id=>document.getElementById(id);
+ const samples={
+ console:{title:"Console və manager hazırlığı",body:"Wazuh Console-da sınaq tenantini aç, manager/indexer/dashboard versiyasını qeyd et. Saat qurşağı, vaxt sinxronizasiyası, agent enrollment və istifadəçi rollarını yoxla. Sınaq müddəti və billing şərtlərini oxu.",code:`# Dashboard-da yoxla:
+# 1) Agents management > Summary
+# 2) Manager / cluster health
+# 3) Agent enrollment wizard
+# 4) Wazuh version and trial details
+# Qeyd: token, admin password və API secret paylaşma.`},
+ windows:{title:"Windows agent enrollment",body:"Dashboard-da Deploy new agent / Add agent wizard aç, Windows versiyasını və arxitekturasını seç. Server address və tokeni həmin wizard-dən götür; agent MSI quraşdırma əmrini oradan kopyala.",code:`# Administrator PowerShell — dashboard-un yaratdığı
+# versiyaya uyğun quraşdırma əmrini istifadə et.
+Get-Service -Name WazuhSvc -ErrorAction SilentlyContinue
+Get-Service -Name WazuhSvc | Select Name,Status,StartType
+Get-Content "C:\\Program Files (x86)\\ossec-agent\\ossec.log" -Tail 40
+# Tokeni command history və screenshot-da saxlama.`},
+ linux:{title:"Linux agent enrollment",body:"Dashboard wizard-də Linux distribution və paket menecerini seç. Verilən repository, paket və enrollment addımlarını eyni versiyaya uyğun icra et. Agent statusunu manager dashboard-da Active kimi təsdiqlə.",code:`sudo systemctl status wazuh-agent
+sudo systemctl enable wazuh-agent
+sudo systemctl restart wazuh-agent
+sudo tail -n 50 /var/ossec/logs/ossec.log
+# Tokeni shell history-də açıq saxlamamağa çalış.`},
+ fim:{title:"File Integrity Monitoring (FIM)",body:"Yalnız test qovluğunu monitor et. Windows agent ossec.conf faylında syscheck bölməsinə test qovluğunu əlavə et, sonra agenti yenidən başladaraq dashboard-da FIM event-lərini yoxla.",code:`<!-- Windows agent ossec.conf daxilində syscheck bölməsinə -->
+<syscheck>
+  <disabled>no</disabled>
+  <frequency>300</frequency>
+  <directories check_all="yes" realtime="yes">C:\\Lab\\Wazuh-FIM</directories>
+</syscheck>
+<!-- Dəyişiklikdən sonra agent service restart:
+Restart-Service WazuhSvc
+-->
+# Test: C:\\Lab\\Wazuh-FIM daxilində sintetik test.txt faylı yarat və dəyiş.`},
+ sca:{title:"Security Configuration Assessment (SCA)",body:"SCA policy-ləri endpoint konfiqurasiyasını yoxlayır. Dashboard-da policy adı, passed/failed checks, severity və remediation guidance sahələrini nəzərdən keçir. Hər tövsiyəni kor-koranə tətbiq etmə.",code:`Get-Service WazuhSvc
+Get-Content "C:\\Program Files (x86)\\ossec-agent\\ossec.log" -Tail 60
+# Dashboard:
+# Security configuration assessment > Endpoint > Policy
+# Passed / Failed / Not applicable nəticələrini müqayisə et.
+# Remediation-dan əvvəl backup və change approval al.`},
+ vuln:{title:"Vulnerability Detection",body:"Wazuh inventory məlumatlarından paket və OS versiyalarını qiymətləndirə bilər. CVE nəticələrində CVSS, package version, fixed version və endpoint kontekstini yoxla. Köhnə proqram versiyası təkbaşına istismar sübutu deyil.",code:`Get-ComputerInfo | Select WindowsProductName,WindowsVersion,OsBuildNumber
+Get-Package | Select Name,Version,ProviderName
+# Linux endpoint-də:
+cat /etc/os-release
+dpkg-query -W | head -n 30
+# Dashboard: Vulnerability Detection > Inventory / Events`},
+ alerts:{title:"Alert və rule araşdırması",body:"Alert-də rule.id, rule.level, description, agent.name, location, timestamp və full_log sahələrini araşdır. Rule level təkbaşına risk dərəcəsi deyil; asset criticality və əlavə telemetriya ilə qiymətləndir.",code:`# Wazuh manager-də server shell access tələb olunur:
+sudo tail -n 50 /var/ossec/logs/alerts/alerts.json
+# Dashboard Discover / Threat Hunting-də:
+# agent.name, rule.id, rule.level, timestamp, location
+# Axtarış filterlərini sınaq tenantinin məlumatına uyğunlaşdır.`},
+ troubleshoot:{title:"Troubleshooting və agent lifecycle",body:"Agent disconnected görünürsə, əvvəl service, manager address, DNS, vaxt, versiya uyğunluğu və şəbəkə portunu yoxla. 5.x və 4.x portlarını qarışdırma.",code:`# Windows:
+Get-Service WazuhSvc
+Test-NetConnection <MANAGER_ADDRESS> -Port 1517
+Get-Content "C:\\Program Files (x86)\\ossec-agent\\ossec.log" -Tail 80
+# Linux:
+sudo systemctl status wazuh-agent
+sudo journalctl -u wazuh-agent -n 80 --no-pager
+nc -vz <MANAGER_ADDRESS> 1517
+# 4.x mühitində portlar fərqli ola bilər; manager versiyasını təsdiqlə.`}
+ };
+ const s=$("wazuhSiemStage"),g=$("wazuhSiemGuide"),c=$("wazuhSiemCode");if(!s||!g||!c)return;
+ function render(){const x=samples[s.value];g.innerHTML="<strong>"+x.title+"</strong><p>"+x.body+"</p>";c.textContent=x.code;}
+ s.addEventListener("change",render);render();
+ $("copyWazuhSiemCode")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.textContent);$("wazuhSiemCopyStatus").textContent="Mətn kopyalandı. Token və ünvanları təhlükəsiz saxla.";}catch(e){$("wazuhSiemCopyStatus").textContent="Kopyalama alınmadı; mətni əl ilə seç."; }});
+ $("checkWazuhSiemAnswer")?.addEventListener("click",()=>{$("wazuhSiemFeedback").textContent=$("wazuhSiemAnswer").value==="investigate"?"Düzgün! Rule ID, agent, fayl yolu, vaxt və dəyişiklik kontekstini yoxla; dəyişiklik sahibindən təsdiq al.":"Bu qərar tələskəndir. Əvvəl alert-i və dəyişiklik kontekstini araşdır, sonra təsdiqlənmiş müdafiə addımını seç.";});
+})();
