@@ -1187,6 +1187,30 @@ b ← temp</code></pre>
 <div class="netw-calc"><h5>IPv4 / alt şəbəkə kalkulyatoru</h5><p>IP ünvanını və maskanı daxil et. Nümunə: 192.168.1.34 və 255.255.255.0.</p><div class="netw-inputs"><label>IPv4 ünvanı<input id="netw-ip" value="192.168.1.34" inputmode="decimal"></label><label>Alt şəbəkə maskası<input id="netw-mask" value="255.255.255.0" inputmode="decimal"></label></div><button type="button" id="netw-calc">Hesabla</button><div class="netw-output" id="netw-calc-result" aria-live="polite">Nəticə burada göstəriləcək.</div></div>
 <div class="netw-note"><b>Digər anlayışlar:</b> default gateway — başqa şəbəkələrə çıxış üçün istifadə olunan marşrutlaşdırıcı ünvanı; SSID — Wi-Fi şəbəkəsinin adı; VPN — ictimai şəbəkə üzərindən şifrələnmiş tunel yarada bilən texnologiya.</div>
 </section>
+<section class="netw-lesson"><div class="netw-kicker">DİM üslubu · uyğunluğu müəyyən et</div><h4>Şəbəkə anlayışlarını funksiyaları ilə əlaqələndir</h4>
+<p>DİM tapşırıqlarında yalnız tərif seçmək deyil, qurğunun və texnologiyanın funksiyasını uyğunlaşdırmaq da tələb oluna bilər. Hər sətirdə düzgün funksiyanı seç.</p>
+<div class="netw-match-task">
+<h5>Tapşırıq A · Şəbəkə qurğuları</h5>
+<div class="netw-match-row"><label for="netw-match-router">Router</label><select id="netw-match-router"><option value="">Funksiyanı seç</option><option value="a">Müxtəlif IP şəbəkələri arasında paketləri yönləndirir</option><option value="b">Rabitə xəttinə uyğun siqnalı modulyasiya/demodulyasiya edir</option><option value="c">Kabel və port arasında fiziki birləşmə yaradır</option></select></div>
+<div class="netw-match-row"><label for="netw-match-modem">Modem</label><select id="netw-match-modem"><option value="">Funksiyanı seç</option><option value="a">Müxtəlif IP şəbəkələri arasında paketləri yönləndirir</option><option value="b">Rabitə xəttinə uyğun siqnalı modulyasiya/demodulyasiya edir</option><option value="c">Kabel və port arasında fiziki birləşmə yaradır</option></select></div>
+<div class="netw-match-row"><label for="netw-match-connector">Connector</label><select id="netw-match-connector"><option value="">Funksiyanı seç</option><option value="a">Müxtəlif IP şəbəkələri arasında paketləri yönləndirir</option><option value="b">Rabitə xəttinə uyğun siqnalı modulyasiya/demodulyasiya edir</option><option value="c">Kabel və port arasında fiziki birləşmə yaradır</option></select></div>
+</div>
+<div class="netw-match-task">
+<h5>Tapşırıq B · Simsiz şəbəkə təhlükəsizliyi</h5>
+<div class="netw-match-row"><label for="netw-match-mac">MAC filtrasiyası</label><select id="netw-match-mac"><option value="">Funksiyanı seç</option><option value="a">Wi-Fi şəbəkəsinin adının (SSID) yayımını gizlədir</option><option value="b">Seçilmiş MAC ünvanlarına əsasən qoşulmanı məhdudlaşdırır</option><option value="c">Şəbəkə trafiki üçün şifrələnmiş tunel yaradır</option></select></div>
+<div class="netw-match-row"><label for="netw-match-ssid">SSID gizliliyi</label><select id="netw-match-ssid"><option value="">Funksiyanı seç</option><option value="a">Wi-Fi şəbəkəsinin adının (SSID) yayımını gizlədir</option><option value="b">Seçilmiş MAC ünvanlarına əsasən qoşulmanı məhdudlaşdırır</option><option value="c">Şəbəkə trafiki üçün şifrələnmiş tunel yaradır</option></select></div>
+<div class="netw-match-row"><label for="netw-match-vpn">VPN</label><select id="netw-match-vpn"><option value="">Funksiyanı seç</option><option value="a">Wi-Fi şəbəkəsinin adının (SSID) yayımını gizlədir</option><option value="b">Seçilmiş MAC ünvanlarına əsasən qoşulmanı məhdudlaşdırır</option><option value="c">Şəbəkə trafiki üçün şifrələnmiş tunel yaradır</option></select></div>
+<p class="netw-note"><b>Təhlükəsizlik qeydi:</b> SSID yayımını gizlətmək şəbəkəni görünən siyahıdan çıxara bilər, lakin onu etibarlı şəkildə qorumaq üçün kifayət deyil. MAC ünvanı saxtalaşdırıla bildiyindən MAC filtrasiyası da güclü autentifikasiya üsulu sayılmır. WPA2/WPA3 və güclü parol kimi qorunma vasitələri vacibdir.</p>
+</div>
+<div class="netw-match-task">
+<h5>Tapşırıq C · Qoşulma növü və protokol</h5>
+<div class="netw-match-row"><label for="netw-match-access">ADSL və Dial-Up</label><select id="netw-match-access"><option value="">Kateqoriyanı seç</option><option value="a">İnternetə qoşulma texnologiyaları</option><option value="b">Marşrutlaşdırma protokolları</option><option value="c">Əsas protokol ailəsi</option></select></div>
+<div class="netw-match-row"><label for="netw-match-routing">EGP və IGP</label><select id="netw-match-routing"><option value="">Kateqoriyanı seç</option><option value="a">İnternetə qoşulma texnologiyaları</option><option value="b">Marşrutlaşdırma protokolları</option><option value="c">Əsas protokol ailəsi</option></select></div>
+<div class="netw-match-row"><label for="netw-match-tcp">TCP/IP</label><select id="netw-match-tcp"><option value="">Kateqoriyanı seç</option><option value="a">İnternetə qoşulma texnologiyaları</option><option value="b">Marşrutlaşdırma protokolları</option><option value="c">Əsas protokol ailəsi</option></select></div>
+</div>
+<div class="netw-match-actions"><button type="button" class="lab-btn" id="netw-match-check">Uyğunluğu yoxla</button><button type="button" class="lab-btn secondary" id="netw-match-reset">Sıfırla</button></div>
+<p class="netw-output" id="netw-match-feedback" aria-live="polite">Bütün sətirlərdə uyğunluğu seç, sonra cavabını yoxla.</p>
+</section>
 <section class="netw-lesson"><div class="netw-kicker">DİM formatında yekun yoxlama</div><h4>Kompüter şəbəkələri — 12 suallıq test</h4><p>Hər sualda bir düzgün cavab seç. Seçimdən sonra cavabın izahı göstərilir.</p><div class="netw-progress"><span id="netw-progress"></span></div><p id="netw-count">Sual 1 / 12</p><div id="netw-question" class="netw-question"></div><div id="netw-options" class="netw-options"></div><p id="netw-feedback" aria-live="polite"></p><div class="netw-controls"><button type="button" id="netw-next" disabled>Növbəti sual</button><button type="button" id="netw-restart" hidden>Yenidən başla</button></div><p id="netw-score"></p></section>
 </div></details>
 <details id="master-topic-13-plan" class="dim-topic master-topic">
@@ -1803,6 +1827,24 @@ function render(){answered=false;$("inet-count").textContent="Sual "+(qi+1)+" / 
 function answer(n){if(answered)return;answered=true;const q=qs[qi],ok=n===q[2];if(ok)score++;Array.from($("inet-options").children).forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");if(i===n&&!ok)b.classList.add("wrong");});$("inet-feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];$("inet-next").disabled=false;if(qi===qs.length-1)$("inet-next").textContent="Nəticəni göstər";}
 $("inet-next").addEventListener("click",()=>{if(!answered)return;if(qi<qs.length-1){qi++;$("inet-next").textContent="Növbəti sual";render();}else{$("inet-progress").style.width="100%";$("inet-count").textContent="Test tamamlandı";$("inet-question").textContent="Yekun nəticə";$("inet-options").innerHTML="";$("inet-feedback").textContent="";$("inet-next").hidden=true;$("inet-restart").hidden=false;$("inet-score").textContent="Nəticə: "+score+" / "+qs.length+" ("+Math.round(score/qs.length*100)+"%).";}});
 $("inet-restart").addEventListener("click",()=>{qi=0;score=0;$("inet-next").textContent="Növbəti sual";render();});render();
+})();
+</script>
+<script>
+(function(){
+const ids=["netw-match-router","netw-match-modem","netw-match-connector","netw-match-mac","netw-match-ssid","netw-match-vpn","netw-match-access","netw-match-routing","netw-match-tcp"];
+const correct=["a","b","c","b","a","c","a","b","c"];
+const check=document.getElementById("netw-match-check");
+const reset=document.getElementById("netw-match-reset");
+const feedback=document.getElementById("netw-match-feedback");
+if(!check||!reset||!feedback)return;
+check.addEventListener("click",()=>{
+ const values=ids.map(id=>document.getElementById(id).value);
+ const missing=values.filter(v=>!v).length;
+ if(missing){feedback.textContent="Zəhmət olmasa bütün 9 uyğunluğu seç. Boş qalan: "+missing+".";return;}
+ const score=values.reduce((n,v,i)=>n+(v===correct[i]?1:0),0);
+ feedback.textContent="Nəticə: "+score+" / 9. "+(score===9?"Əla! Bütün uyğunluqlar doğrudur.":"Səhv olan seçimləri dəyiş və yenidən yoxla.")+" Router IP şəbəkələri arasında yönləndirir; modem siqnalı rabitə xəttinə uyğunlaşdırır; connector fiziki birləşmə yaradır. MAC filtrasiyası ünvan siyahısına, SSID gizliliyi şəbəkə adının yayımına, VPN isə şifrələnmiş tunelə aiddir. ADSL/Dial-Up qoşulma texnologiyaları, EGP/IGP marşrutlaşdırma protokolları, TCP/IP isə protokol ailəsidir.";
+});
+reset.addEventListener("click",()=>{ids.forEach(id=>document.getElementById(id).value="");feedback.textContent="Seçimlər sıfırlandı. Bütün uyğunluqları yenidən müəyyən et.";});
 })();
 </script>
 </body></html>
