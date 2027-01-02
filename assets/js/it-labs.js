@@ -722,3 +722,71 @@ try {
  $("copyPowerShellAutomationCode")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.textContent);$("powershellAutomationCopyStatus").textContent="Kod kopyalandı. İcra etməzdən əvvəl dəyişənləri və OU path-i yoxla.";}catch(e){$("powershellAutomationCopyStatus").textContent="Kopyalama mümkün olmadı; kodu əl ilə seç."; }});
  $("checkPowerShellAutomationAnswer")?.addEventListener("click",()=>{$("powershellAutomationFeedback").textContent=$("powershellAutomationAnswer").value==="validate"?"Düzgün! Əvvəl CSV və AD obyektlərini yoxla, sonra -WhatIf preview və təsdiqlənmiş test OU istifadə et.":"Bu təhlükəli yanaşmadır. Əvvəl validation, duplicate check və -WhatIf preview apar; parolları CSV-də saxlama.";});
 })();
+
+/* Windows telemetry, Sysmon, WEF and SIEM learning lab */
+(function(){
+ const $=id=>document.getElementById(id);
+ const samples={
+ baseline:{title:"Başlanğıc inventar və audit siyasəti",body:"Əvvəl host, Windows versiyası, vaxt sinxronizasiyası və mövcud audit siyasətini inventarlaşdır. Audit dəyişiklikləri Event ID-lərin yaranmasına və log həcminə təsir edir.",code:`hostname
+Get-ComputerInfo | Select WindowsProductName,WindowsVersion,OsBuildNumber
+w32tm /query /status
+auditpol /get /category:*
+wevtutil gl Security
+Get-WinEvent -ListLog Security | Select LogName,RecordCount,MaximumSizeInBytes`},
+ sysmon:{title:"Sysmon quraşdırılması və yoxlanması",body:"Sysmon Microsoft Sysinternals alətidir. Rəsmi mənbədən endir, konfiqurasiyanı əvvəlcə oxu və pilot endpoint-də tətbiq et. Event həcmini və false positive-ləri ölç.",code:`# Quraşdırma nümunəsi: rəsmi Sysinternals paketi və yoxlanmış config istifadə et
+sysmon64.exe -accepteula -i sysmonconfig.xml
+# Mövcud konfiqurasiyanı yenilə
+sysmon64.exe -c sysmonconfig.xml
+# Sysmon logunu yoxla
+Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 20 |
+ Select TimeCreated,Id,ProviderName,Message`},
+ wef:{title:"Windows Event Forwarding",body:"WEF source-initiated və collector-initiated subscription dəstəkləyir. Pilotda bir Windows client və ayrıca collector istifadə et. WinRM və firewall dəyişikliklərini change control ilə et.",code:`# Collector server-də (administrator səlahiyyəti və change approval ilə)
+wecutil qc
+# Subscription-ları siyahıla
+wecutil es
+# Client-də WinRM vəziyyətini yoxla
+winrm enumerate winrm/config/listener
+Get-Service WinRM
+# Client-də Event Forwarding Runtime logu
+Get-WinEvent -LogName "Microsoft-Windows-Eventlog-ForwardingPlugin/Operational" -MaxEvents 20 |
+ Select TimeCreated,Id,LevelDisplayName,Message`},
+ collector:{title:"Collector və subscription yoxlaması",body:"Collector-da Forwarded Events logunu, subscription runtime statusunu və source kompüterin son əlaqəsini yoxla. Event gəlmirsə DNS, WinRM, GPO, firewall və subscription scope-u ardıcıllıqla yoxla.",code:`# Collector-da qəbul edilən hadisələr
+Get-WinEvent -LogName ForwardedEvents -MaxEvents 30 |
+ Select TimeCreated,MachineName,Id,ProviderName
+# Subscription status
+wecutil gs "Security-Events-Pilot"
+wecutil gr "Security-Events-Pilot"
+# Client-dən collector DNS və portunu yoxla
+Resolve-DnsName "WEF-COLLECTOR.techcompany.local"
+Test-NetConnection "WEF-COLLECTOR.techcompany.local" -Port 5985`},
+ siem:{title:"SIEM agent / log source inteqrasiyası",body:"SIEM məhsuluna uyğun rəsmi agent və deployment guide seç. Agent service, input/channel, TLS, certificate trust, parsing, hostname və time field-ləri yoxlanmalıdır. Məhsuldan asılı olaraq WEF və ya birbaşa agent seçilə bilər.",code:`# Ümumi Windows service inventarı — agent adını öz məhsuluna uyğunlaşdır
+Get-Service | Where-Object {
+  $_.Name -match "splunk|wazuh|elastic|nxlog"
+} | Select Name,DisplayName,Status,StartType
+# Collector loglarının vəziyyətini yoxla
+Get-WinEvent -LogName ForwardedEvents -MaxEvents 10 |
+ Select TimeCreated,MachineName,Id
+# SIEM tərəfdə yoxlanmalı sahələr:
+# timestamp, hostname, channel, provider, event_id, user, source_ip`},
+ hunt:{title:"İlkin hunt və korrelyasiya",body:"4625 hadisələrini 4624 ilə əlaqələndirərkən hesab, host, mənbə IP, Logon Type və zaman pəncərəsini nəzərə al. Təkcə say həddi hücumun sübutu deyil; normal autentifikasiya xətaları da ola bilər.",code:`$since = (Get-Date).AddHours(-2)
+Get-WinEvent -FilterHashtable @{LogName="Security"; Id=4625,4624; StartTime=$since} |
+ Select TimeCreated,Id,MachineName,Message |
+ Sort-Object TimeCreated
+# Sysmon process creation (Event ID 1)
+Get-WinEvent -FilterHashtable @{LogName="Microsoft-Windows-Sysmon/Operational"; Id=1; StartTime=$since} |
+ Select TimeCreated,Id,Message`},
+ verify:{title:"Sübut, monitorinq və rollback",body:"Pilot nəticələrini ölç: event coverage, gecikmə, itən event, CPU/disk yükü, false positive və retention. Rollback planında agent removal, subscription disable və əvvəlki audit konfiqurasiyasına qayıdış addımları olmalıdır.",code:`# Log ölçüsü və son hadisələrin yoxlanması
+Get-WinEvent -ListLog Security,"ForwardedEvents","Microsoft-Windows-Sysmon/Operational" |
+ Select LogName,RecordCount,MaximumSizeInBytes,IsEnabled
+# Son 20 hadisənin vaxtı və mənbəyi
+Get-WinEvent -LogName ForwardedEvents -MaxEvents 20 |
+ Select TimeCreated,MachineName,Id,ProviderName
+# Subscription siyahısı
+wecutil es`}
+ };
+ const s=$("siemWindowsTelemetryStage"),g=$("siemWindowsTelemetryGuide"),c=$("siemWindowsTelemetryCode");if(!s||!g||!c)return;
+ function render(){const x=samples[s.value];g.innerHTML="<strong>"+x.title+"</strong><p>"+x.body+"</p>";c.textContent=x.code;}
+ s.addEventListener("change",render);render();
+ $("copySiemWindowsTelemetryCode")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.textContent);$("siemWindowsTelemetryCopyStatus").textContent="Əmrlər kopyalandı. Pilot mühit və səlahiyyətləri yoxla.";}catch(e){$("siemWindowsTelemetryCopyStatus").textContent="Kopyalama mümkün olmadı; mətni əl ilə seç."; }});
+ $("checkSiemWindowsTelemetryAnswer")?.addEventListener("click",()=>{$("siemWindowsTelemetryFeedback").textContent=$("siemWindowsTelemetryAnswer").value==="context"?"Düzgün yanaşmadır. Hadisələri kontekstlə əlaqələndir, əlavə telemetriya ilə təsdiqlə və sübutları qeyd et.":"Tək 4624 hadisəsi nə hücumu təsdiqləyir, nə də bütün siqnalları bağlamağa əsas verir. Kontekst və əlavə sübut topla.";});
+})();
