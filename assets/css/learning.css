@@ -579,3 +579,26 @@
 .info-property-option{padding:9px;border:1px solid rgba(102,184,224,.25);border-radius:8px;background:rgba(15,43,65,.75);color:var(--text);cursor:pointer;text-align:left;font-size:.8rem}
 .info-property-option.active{border-color:#54b7e7;background:rgba(35,112,153,.28)}
 @media(max-width:560px){.info-process-arrow{display:none}.info-process-step{flex-basis:calc(50% - 6px)}}
+
+/* DİM chapter 2: hardware visual learning */
+.computer-generation-tabs,.computer-class-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.computer-generation-tab,.computer-class-tab{border:1px solid rgba(102,184,224,.28);border-radius:8px;padding:8px 12px;background:rgba(15,43,65,.75);color:var(--text);font-size:.78rem;cursor:pointer}
+.computer-generation-tab.active,.computer-class-tab.active{background:rgba(35,112,153,.3);border-color:#54b7e7;color:#c9efff}
+.computer-generation-panel,.computer-class-panel{padding:14px;border:1px solid rgba(102,184,224,.22);border-radius:10px;background:rgba(8,25,41,.55)}
+.generation-era{font-size:.68rem;color:#8bc9e9;font-weight:800}.computer-generation-panel h5{margin:5px 0;font-size:1rem}.computer-generation-panel p,.computer-class-panel p{margin:5px 0;color:var(--muted);font-size:.82rem;line-height:1.6}
+.generation-visual{min-height:84px;margin-top:10px;border-radius:9px;background:linear-gradient(120deg,rgba(32,91,126,.45),rgba(17,42,62,.8));display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px}
+.generation-visual span{font-size:.7rem;letter-spacing:.1em;color:#9bd8f4;font-weight:800}.generation-visual b{font-size:2rem;color:#e2f5ff}.generation-visual small{font-size:.7rem;color:var(--muted)}
+.generation-note{font-size:.7rem;color:var(--muted);margin:9px 0 0}
+.memory-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.memory-compare{padding:11px;border-radius:10px;border:1px solid rgba(102,184,224,.22);background:rgba(8,25,41,.48)}
+.memory-compare>b{display:block;font-size:.83rem;margin-bottom:8px;color:#a9def6}
+.memory-device{padding:8px;margin-top:6px;border-radius:7px;background:rgba(24,58,80,.62);display:flex;flex-direction:column;gap:3px}
+.memory-device strong{font-size:.78rem}.memory-device small{font-size:.68rem;color:var(--muted);line-height:1.4}
+.memory-rule{font-size:.76rem;line-height:1.6;padding:10px;border-radius:8px;background:rgba(40,106,91,.15);color:var(--muted)}.memory-rule b{color:#a3e6c4}
+.peripheral-question{padding:12px;border:1px solid rgba(102,184,224,.22);border-radius:9px;background:rgba(8,25,41,.5);display:flex;flex-direction:column;gap:6px}
+.peripheral-counter{font-size:.67rem;color:#8bc9e9;font-weight:800}.peripheral-question>b{font-size:1.05rem}.peripheral-question p{font-size:.78rem;color:var(--muted);margin:0}
+.peripheral-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.peripheral-option{padding:9px;border:1px solid rgba(102,184,224,.25);border-radius:8px;background:rgba(15,43,65,.75);color:var(--text);cursor:pointer;font-size:.78rem}
+.peripheral-option:disabled{opacity:.7;cursor:default}.peripheral-option.active{border-color:#54b7e7;background:rgba(35,112,153,.28)}
+#nextPeripheral:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:560px){.memory-compare-grid{grid-template-columns:1fr}.computer-generation-tab,.computer-class-tab{flex:1 1 auto}.peripheral-options{grid-template-columns:1fr 1fr}}
