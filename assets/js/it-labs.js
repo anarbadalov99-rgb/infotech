@@ -433,3 +433,49 @@ document.getElementById('checkClientJoinEvidence').addEventListener('click',()=>
  if(note.length<12){out.textContent='Daha dolğun qeyd yaz: client adı, DNS nəticəsi, DC locator və ya dəqiq xəta.';return;}
  out.textContent='Qeyd kifayət qədər dolğundur. Bu mətn yalnız cari səhifədə yoxlanılır və serverə göndərilmir; ayrıca laboratoriya jurnalında saxla.';
 });
+
+/* Domain client GPO and event verification guide; commands are display-only. */
+const clientVerifyStages={
+ scope:{guide:'Client kompüterində kompüter və istifadəçi kontekstini təsdiqlə. GPO kompüter və istifadəçi konfiqurasiyasını ayrı emal edir; kompüter hesabının OU-su və istifadəçi hesabının OU-su fərqli ola bilər.',command:'hostname\nwhoami\nwhoami /fqdn\nGet-CimInstance Win32_ComputerSystem | Select-Object Name,Domain,PartOfDomain\nGet-ADComputer $env:COMPUTERNAME -Properties DistinguishedName | Select-Object Name,DistinguishedName',event:'none',hint:'Əsas sübut: host adı, domen üzvlüyü və AD-də kompüter hesabının DistinguishedName sahəsi.'},
+ applied:{guide:'Computer scope üçün gpresult, user scope üçün ayrıca user hesabatı yarat. Applied Group Policy Objects və Denied GPOs siyahılarını oxu; Denied səbəbi security filtering, WMI filter, boş settings və ya başqa tətbiq şərti ola bilər.',command:'gpupdate /force\ngpresult /scope computer /r\ngpresult /scope user /r\ngpresult /h "$env:TEMP\\gpo-full-report.html"',event:'5312',hint:'Security jurnalında 5312 tətbiq oluna bilən GPO siyahısının DC-dən alındığını göstərə bilər; əsas tətbiq sübutu yenə gpresult və faktiki parametrdir.'},
+ event:{guide:'GroupPolicy Operational jurnalında emalın başlanması, tamamlanması və mümkün xətaları araşdır. Yalnız son 30 hadisəyə baxmaqla kifayətlənmə; hadisənin vaxtını gpupdate vaxtı ilə uyğunlaşdır.',command:'Get-WinEvent -LogName "Microsoft-Windows-GroupPolicy/Operational" -MaxEvents 50 | Select-Object TimeCreated,Id,LevelDisplayName,Message | Format-List\nwevtutil gl Microsoft-Windows-GroupPolicy/Operational',event:'none',hint:'GroupPolicy Operational kanalı: Applications and Services Logs → Microsoft → Windows → GroupPolicy → Operational. Hadisə ID-ləri əməliyyat növünə və Windows versiyasına görə dəyişir.'},
+ logon:{guide:'Security jurnalında uğurlu və uğursuz girişləri hesab, logon type, workstation və source network address sahələri ilə araşdır. 4624 uğurlu, 4625 uğursuz logon hadisəsidir; onları təkbaşına zərərli fəaliyyət kimi qiymətləndirmə.',command:'Get-WinEvent -FilterHashtable @{LogName="Security";Id=4624,4625;StartTime=(Get-Date).AddHours(-4)} -MaxEvents 50 | Select-Object TimeCreated,Id,MachineName,Message | Format-List',event:'4624',hint:'Event Viewer → Windows Logs → Security. 4624/4625 üçün Subject/Target, Logon Type, Workstation və Source Network Address sahələrini yoxla.'},
+ policy:{guide:'GPO-da seçilmiş parametrin faktiki vəziyyətini ayrıca yoxla. Məsələn, Interactive logon message üçün registry dəyərini oxu; bu parametr test üçün nisbətən təhlükəsizdir və istifadəçiyə bildiriş göstərir.',command:'Get-ItemProperty "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" | Select-Object legalnoticecaption,legalnoticetext\n# Tətbiq olunan siyasət hesabatını da yoxla:\ngpresult /scope computer /r',event:'none',hint:'Faktiki parametrin dəyəri və gpresult hesabatı əsas sübutdur; bu oxu əmri özü Security Event ID yaratmır.'},
+ report:{guide:'Hesabatda host adı, domen, OU, GPO adı/GUID, link və filtering, gpresult Applied/Denied nəticəsi, faktiki parametr, log mənbəyi, Event ID, vaxt və rollback nəticəsini qeyd et. Həssas məlumat və parol daxil etmə.',command:'gpresult /h "$env:TEMP\\gpo-evidence.html"\nGet-Date -Format o\nGet-CimInstance Win32_ComputerSystem | Select-Object Name,Domain\n# Event log export yalnız təşkilat proseduru və sübut saxlama qaydasına uyğun aparılmalıdır.',event:'none',hint:'Sübutu təşkilatın qaydasına uyğun saxla; istifadəçi adları, IP-lər və loglar məxfi məlumat ola bilər.'}
+};
+const clientVerifyStage=document.getElementById('clientVerifyStage');
+function renderClientVerifyStage(){
+ const s=clientVerifyStages[clientVerifyStage.value];
+ document.getElementById('clientVerifyGuide').textContent=s.guide;
+ document.getElementById('clientVerifyCommand').textContent=s.command;
+ document.getElementById('clientVerifyEventHint').textContent=s.hint;
+ document.getElementById('clientVerifyEventId').value='';
+ document.getElementById('clientVerifyEventFeedback').textContent='Mərhələyə uyğun hadisə növünü seç.';
+ document.getElementById('clientVerifyCopyStatus').textContent='Əmrləri domenə qoşulmuş test client-də icra et.';
+}
+clientVerifyStage.addEventListener('change',renderClientVerifyStage);
+renderClientVerifyStage();
+document.getElementById('copyClientVerifyCommand').addEventListener('click',()=>{
+ const value=document.getElementById('clientVerifyCommand').textContent;
+ const status=document.getElementById('clientVerifyCopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Əmrlər kopyalandı. Nəticələri yalnız səlahiyyətli test client-də yoxla.';}).catch(()=>{status.textContent='Kopyalama alınmadı; mətni əl ilə seçib kopyala.';});
+ }else{status.textContent='Brauzer kopyalama API-sini dəstəkləmir; mətni əl ilə seçib kopyala.';}
+});
+document.getElementById('checkClientVerifyEvent').addEventListener('click',()=>{
+ const expected=clientVerifyStages[clientVerifyStage.value].event;
+ const chosen=document.getElementById('clientVerifyEventId').value;
+ const out=document.getElementById('clientVerifyEventFeedback');
+ if(!chosen){out.textContent='Əvvəlcə hadisə növünü seç.';return;}
+ if(expected==='none'){
+  out.textContent=chosen==='none'?'Düzgündür. Bu mərhələdə əsas sübut Event ID deyil, komanda nəticəsi və faktiki parametrdir.':'Bu mərhələnin əsas sübutu seçdiyin Event ID deyil; göstərilən yoxlama nəticələrinə bax.';
+ }else{
+  out.textContent=chosen===expected?'Düzgündür. Hadisənin vaxtını, hesabı, hostu və digər kontekst sahələrini də yoxla.':'Bu mərhələ üçün əsas Event ID '+expected+'-dir. Hadisə audit konfiqurasiyasından asılı olaraq görünə bilər.';
+ }
+});
+document.getElementById('checkClientVerifyEvidence').addEventListener('click',()=>{
+ const note=document.getElementById('clientVerifyEvidence').value.trim();
+ const out=document.getElementById('clientVerifyEvidenceFeedback');
+ if(note.length<15){out.textContent='Daha dolğun sübut yaz: client adı, GPO adı, Applied/Denied nəticəsi və yoxlama vaxtı.';return;}
+ out.textContent='Qeyd kifayət qədər dolğundur. Bu səhifə onu serverə göndərmir; ayrıca laboratoriya jurnalında saxla.';
+});
