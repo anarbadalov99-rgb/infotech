@@ -149,6 +149,27 @@
 <details class="master-lesson-entry"><summary>Dərs 06.1 · Kompüterin texniki quruluşu və iş prinsipi</summary>
 <section class="master-lesson" id="master-lesson-06-01">
 <div class="master-lesson-head"><div><span class="dim-tag">Nəzəriyyə + qurğu müqayisəsi + praktika</span><h3>Kompüter və onun texniki təminatı</h3><p>Kompüter sisteminin əsas hissələri, CPU, yaddaş iyerarxiyası, ana plata, giriş-çıxış qurğuları, portlar, şinlər və məhsuldarlıq göstəriciləri.</p></div><span class="course-level">Dərs 1 / 1</span></div>
+
+<div class="master-visual-card" id="hardware-recognition">
+  <div class="master-visual-heading"><span class="dim-tag">Vizual öyrənmə · Hardware</span><h4>Kompüterin əsas hissələrini tanı</h4><p>Sxemdə 1–5 nömrələri ilə göstərilən hissələri nəzərdən keçir. Sonra aşağıdakı yoxlama ilə özünü sına.</p></div>
+  <svg class="hardware-map" viewBox="0 0 760 340" role="img" aria-labelledby="hwTitle hwDesc">
+    <title id="hwTitle">Kompüterin əsas qurğularının sxemi</title><desc id="hwDesc">Prosessor, operativ yaddaş, SSD, giriş qurğuları və çıxış qurğuları ana plata və sistem magistralı ilə əlaqələndirilmişdir.</desc>
+    <rect x="190" y="40" width="380" height="255" rx="18" class="hw-board-bg"/>
+    <text x="380" y="65" text-anchor="middle" class="hw-svg-label">ANA PLATA · SİSTEM MAGİSTRALI</text>
+    <rect x="315" y="94" width="140" height="64" rx="10" class="hw-svg-part"/><text x="385" y="120" text-anchor="middle" class="hw-svg-number">1</text><text x="385" y="141" text-anchor="middle" class="hw-svg-label">CPU</text>
+    <rect x="480" y="96" width="65" height="54" rx="8" class="hw-svg-part"/><text x="512" y="119" text-anchor="middle" class="hw-svg-number">2</text><text x="512" y="137" text-anchor="middle" class="hw-svg-small">RAM</text>
+    <rect x="315" y="208" width="140" height="48" rx="8" class="hw-svg-part"/><text x="385" y="230" text-anchor="middle" class="hw-svg-number">3</text><text x="385" y="247" text-anchor="middle" class="hw-svg-small">SSD</text>
+    <rect x="25" y="120" width="125" height="76" rx="10" class="hw-svg-side"/><text x="87" y="149" text-anchor="middle" class="hw-svg-number">4</text><text x="87" y="171" text-anchor="middle" class="hw-svg-label">Giriş</text><text x="87" y="187" text-anchor="middle" class="hw-svg-small">klaviatura və s.</text>
+    <rect x="610" y="120" width="125" height="76" rx="10" class="hw-svg-side"/><text x="672" y="149" text-anchor="middle" class="hw-svg-number">5</text><text x="672" y="171" text-anchor="middle" class="hw-svg-label">Çıxış</text><text x="672" y="187" text-anchor="middle" class="hw-svg-small">monitor və s.</text>
+    <path d="M150 158 H190 M570 158 H610 M385 158 V208 M455 126 H480" class="hw-svg-link"/>
+    <text x="380" y="322" text-anchor="middle" class="hw-svg-small">Sadələşdirilmiş funksional sxem · real ana plata düzülüşü deyil</text>
+  </svg>
+  <div class="hardware-quiz">
+    <label for="hardwarePartSelect">2 nömrəsi ilə hansı komponent göstərilib?</label>
+    <div class="hardware-quiz-controls"><select id="hardwarePartSelect"><option value="">Cavabı seç</option><option value="cpu">Prosessor (CPU)</option><option value="ram">Operativ yaddaş (RAM)</option><option value="ssd">SSD yaddaş</option><option value="gpu">Videokart (GPU)</option></select><button type="button" class="lab-btn" id="checkHardwarePart">Cavabı yoxla</button></div>
+    <p id="hardwarePartFeedback" class="hardware-feedback" aria-live="polite">Sxemə bax və cavabını seç.</p>
+  </div>
+</div>
 <div class="master-lesson-grid">
 <details open><summary>1. Kompüter arxitekturası və iş prinsipi</summary><p><strong>Hardware</strong> kompüterin fiziki, toxunula bilən hissələridir. Kompüter sistemi aparat təminatı, proqram təminatı və verilənlərin qarşılıqlı fəaliyyəti ilə işləyir.</p><p>Klassik fon Neyman arxitekturasında proqram əmrləri və verilənlər ümumi yaddaşda saxlanıla bilər. Prosessor yaddaşdan əmri götürür, onu dekodlaşdırır və icra edir; nəticə registrdə, yaddaşda və ya çıxış qurğusunda əks oluna bilər. Bu ardıcıllıq “əmri götür — dekodlaşdır — icra et” (fetch–decode–execute) dövrü kimi tanınır.</p><p>Əsas funksional hissələr: mərkəzi prosessor (CPU), əsas yaddaş, giriş qurğuları, çıxış qurğuları və onları əlaqələndirən sistem magistralları.</p></details>
 <details><summary>2. Sistem bloku və ana plata</summary><p><strong>Sistem bloku</strong> masaüstü kompüterdə əsas daxili komponentləri yerləşdirən korpusdur. Onun daxilində ana plata, CPU, RAM modulları, yaddaş qurğuları, enerji bloku, soyutma sistemi və lazım gəldikdə genişlənmə kartları yerləşir.</p><p><strong>Ana plata (motherboard)</strong> komponentlərin qoşulduğu əsas lövhədir. Prosessor yuvası (socket), RAM yuvaları, genişlənmə slotları, yaddaş interfeysləri, çipset və enerji konnektorları onun əsas elementlərindəndir. Komponentlərin uyğunluğu ana platanın soketinə, yaddaş standartına, ölçüsünə və dəstəklədiyi interfeyslərə bağlıdır.</p><p><strong>BIOS/UEFI</strong> kompüter işə düşərkən ilkin aparat yoxlamasını və yükləmə prosesinin başlanmasını təmin edən firmware mühitidir. POST ilkin özünü yoxlama prosesidir.</p></details>
@@ -830,4 +851,17 @@ vlan 20
 <article class="lab-task-card"><span class="lab-task-level">Orta · 2</span><h5>/26 host sayı</h5><p><code>10.0.0.5/26</code> şəbəkəsində neçə istifadə edilə bilən host ünvanı olduğunu hesabla.</p><button class="lab-btn secondary" data-net-task="10.0.0.5|26">Nümunəni yüklə</button></article>
 <article class="lab-task-card"><span class="lab-task-level">Orta · 3</span><h5>DHCP və DNS fərqi</h5><p>DHCP prosesini başladaraq IP parametrlərinin alınmasını, sonra DNS sorğusu ilə domenin IP-yə çevrilməsini müşahidə et.</p><button class="lab-btn secondary" data-net-task="flow">Simulyasiyanı aç</button></article></div></div>
 <div class="lab-warning">Bu laboratoriya tədris simulyatorudur: real router, switch, DHCP server və DNS serverə qoşulmur, paket göndərmir və kompüterinin şəbəkə parametrlərini dəyişmir.</div></div></div></div></section></main>
-<footer><div class="container footer-inner"><span>© <span id="year">2027</span> <strong>InfoTech</strong> · Rəqəmsal biliklərin ünvanı</span><a href="index.html">Əsas səhifə ↑</a></div></footer><script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
+<footer><div class="container footer-inner"><span>© <span id="year">2027</span> <strong>InfoTech</strong> · Rəqəmsal biliklərin ünvanı</span><a href="index.html">Əsas səhifə ↑</a></div></footer><script>
+(function(){
+ const select=document.getElementById('hardwarePartSelect');
+ const button=document.getElementById('checkHardwarePart');
+ const feedback=document.getElementById('hardwarePartFeedback');
+ if(!select||!button||!feedback)return;
+ button.addEventListener('click',function(){
+  if(!select.value){feedback.textContent='Zəhmət olmasa, əvvəlcə cavab seç.';feedback.dataset.state='neutral';return;}
+  if(select.value==='ram'){feedback.textContent='Doğrudur! 2 nömrə operativ yaddaşı (RAM) göstərir. RAM işləyən proqram və verilənləri müvəqqəti saxlayır.';feedback.dataset.state='correct';}
+  else{feedback.textContent='Bu cavab düzgün deyil. 2 nömrəli hissənin üzərində RAM yazısına diqqət et.';feedback.dataset.state='incorrect';}
+ });
+})();
+</script>
+<script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
