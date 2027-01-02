@@ -418,6 +418,39 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="soc-log-row"><strong>1102 · Audit log cleared</strong><small>Security audit log-un təmizlənməsi. Səlahiyyətli əməliyyat və digər host logları ilə tutuşdur.</small></div>
 </div></div>
 <div class="net-card" style="margin:18px 0">
+<h3>Windows Event Viewer → SIEM: hadisə araşdırması</h3>
+<p class="lab-help">Sintetik Windows Security loglarını oxu, hadisələri hesab və zaman üzrə əlaqələndir, sübutlara əsaslanan nəticə seç. Event ID-lər audit siyasətindən asılıdır; nümunələr təlim üçündür.</p>
+<label for="windowsSocCase">Araşdırma ssenarisi</label>
+<select id="windowsSocCase" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="logon">CASE-W01 · Uğursuz girişlərdən sonra uğurlu giriş</option>
+<option value="privilege">CASE-W02 · Yeni hesab və imtiyaz dəyişikliyi</option>
+<option value="audit">CASE-W03 · Security audit log təmizlənib</option>
+</select>
+<div id="windowsSocSummary" class="lab-status" aria-live="polite"></div>
+<div class="lab-layout">
+<div><h4>Windows Security logları</h4><pre class="lab-output" id="windowsSocLogs">Loglar burada görünəcək...</pre></div>
+<div>
+<label for="windowsSocFinding">Əsas analitik nəticə</label>
+<select id="windowsSocFinding" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Nəticəni seç...</option>
+<option value="sequence">Eyni hesab üzrə uğursuz girişlərdən sonra uğurlu giriş — hesab risk altında ola bilər</option>
+<option value="approved">Dəyişiklik təsdiqlənib və fəaliyyət change record ilə uyğundur</option>
+<option value="privilege">Yeni hesab yaradılıb və imtiyazlı qrupa əlavə edilib — səlahiyyət yoxlanmalıdır</option>
+<option value="audit">Audit jurnalı təmizlənib — səbəb və icra edən hesab araşdırılmalıdır</option>
+<option value="insufficient">Məlumat nəticə çıxarmaq üçün kifayət deyil</option>
+</select>
+<label for="windowsSocAction">İlkin müdafiə addımı</label>
+<select id="windowsSocAction" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Addım seç...</option><option value="verify">İstifadəçi və giriş kontekstini təsdiqlə</option>
+<option value="identity">Identity/AD komandası ilə hesabı və qrup üzvlüyünü yoxla</option>
+<option value="preserve">Logları qoruyub əlavə mənbələrlə korrelyasiya et</option>
+<option value="close">Hadisəni dərhal benign kimi bağla</option>
+</select>
+<button class="lab-btn" id="windowsSocCheck" type="button">Təhlili yoxla</button>
+<div class="lab-status" id="windowsSocFeedback" aria-live="polite">Logları oxu, müşahidəni və müdafiə addımını seç.</div>
+</div></div>
+</div>
+<div class="net-card" style="margin:18px 0">
 <h3>Linux auth.log analizi</h3>
 <p class="lab-help">Aşağıdakı sətirlər sintetik Ubuntu/Debian tipli auth.log nümunələridir. Onları zaman ardıcıllığı və istifadəçi kontekstində təhlil et.</p>
 <label for="linuxSocCase">Linux ssenarisi</label>
