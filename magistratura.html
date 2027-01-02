@@ -1178,7 +1178,16 @@ b ← temp</code></pre>
 <details class="master-task"><summary>2. Açıq pəncərələr arasında keçid üçün hansı qısayol istifadə olunur?</summary><p><strong>Cavab:</strong> Alt + Tab.</p></details>
 <details class="master-task"><summary>3. Task Manager-i birbaşa açan qısayol hansıdır?</summary><p><strong>Cavab:</strong> Ctrl + Shift + Esc.</p></details>
 </section></details>
-<div class="win-visual" id="win11-dim-quiz"><div class="win-kicker">DİM formatında yekun yoxlama</div><h4>Microsoft Windows 11 — 15 suallıq test</h4><p>Hər sualda bir düzgün cavab seç. Cavabdan sonra izah göstərilir.</p><div class="win-progress"><span id="win-quiz-progress"></span></div><p id="win-quiz-count">Sual 1 / 15</p><div id="win-quiz-question" class="win-quiz-question"></div><div id="win-quiz-options" class="win-quiz-options"></div><p id="win-quiz-feedback" class="win-quiz-feedback" aria-live="polite"></p><div class="win-quiz-controls"><button type="button" id="win-quiz-next" disabled>Növbəti sual</button><button type="button" id="win-quiz-restart" hidden>Yenidən başla</button></div><p id="win-quiz-score" class="win-quiz-score"></p></div>
+<div class="win-visual" id="win11-dim-quiz"><div class="win-kicker">DİM formatında yekun yoxlama</div><section class="win11-lesson"><div class="win11-kicker">DİM vizual əlavəsi · Axtarış şablonları</div><h4>Windows 11-də * və ? joker simvolları</h4>
+<p>Fayl və qovluq adlarında axtarış apararkən <b>*</b> sıfır və ya daha çox simvolu, <b>?</b> isə bir simvolu əvəz edə bilər.</p>
+<div class="win11-wild-grid"><article><code>hesabat*.docx</code><p>“hesabat” ilə başlayan, sonra istənilən sayda simvol gələn və .docx ilə bitən adlar.</p></article><article><code>foto?.jpg</code><p>“foto”dan sonra məhz bir simvol gələn .jpg faylları.</p></article></div>
+<div class="win11-practice"><label for="win11-wild-question">Hansı şablon “layihe1.docx”, “layihe-final.docx” və “layihe2026.docx” adlarının hamısına uyğun gələ bilər?</label><select id="win11-wild-question"><option value="">Şablon seç</option><option value="a">layihe?.docx</option><option value="b">layihe*.docx</option><option value="c">layihe1?.docx</option></select><button type="button" id="win11-wild-check">Yoxla</button><p id="win11-wild-result" aria-live="polite">Cavabını seç.</p></div>
+</section>
+<section class="win11-lesson"><div class="win11-kicker">DİM vizual əlavəsi · İş masası fonu</div><h4>Şəkilin iş masasında yerləşdirilmə rejimləri</h4>
+<p>Settings → Personalization → Background bölməsində şəkilin ekrana uyğunlaşdırılma üsulunu seçmək mümkündür.</p>
+<div class="win11-wallpaper-grid" id="win11-wallpaper-grid"><button type="button" data-wall="fill"><b>Fill</b><span>Boş sahəni doldurur; kənar hissələr kəsilə bilər.</span></button><button type="button" data-wall="fit"><b>Fit</b><span>Bütün şəkli göstərir; boş zolaqlar qala bilər.</span></button><button type="button" data-wall="stretch"><b>Stretch</b><span>Şəkli ekrana dartır; nisbət pozula bilər.</span></button><button type="button" data-wall="tile"><b>Tile</b><span>Şəkli təkrar-təkrar düzür.</span></button><button type="button" data-wall="center"><b>Center</b><span>Şəkli mərkəzdə, orijinal ölçüdə göstərir.</span></button><button type="button" data-wall="span"><b>Span</b><span>Şəkli bir neçə monitor boyunca yayır.</span></button></div>
+<p class="win11-wall-output" id="win11-wall-output" aria-live="polite">Rejim seçərək onun nəticəsini oxu.</p>
+</section><h4>Microsoft Windows 11 — 15 suallıq test</h4><p>Hər sualda bir düzgün cavab seç. Cavabdan sonra izah göstərilir.</p><div class="win-progress"><span id="win-quiz-progress"></span></div><p id="win-quiz-count">Sual 1 / 15</p><div id="win-quiz-question" class="win-quiz-question"></div><div id="win-quiz-options" class="win-quiz-options"></div><p id="win-quiz-feedback" class="win-quiz-feedback" aria-live="polite"></p><div class="win-quiz-controls"><button type="button" id="win-quiz-next" disabled>Növbəti sual</button><button type="button" id="win-quiz-restart" hidden>Yenidən başla</button></div><p id="win-quiz-score" class="win-quiz-score"></p></div>
 </div></details>
 
 <details id="master-topic-11-plan" class="dim-topic master-topic">
@@ -2054,6 +2063,14 @@ function render(){answered=false;$("access-quiz-count").textContent="Sual "+(qi+
 function answer(n){if(answered)return;answered=true;const q=qs[qi],ok=n===q[2];if(ok)score++;[...$("access-quiz-options").children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");if(i===n&&!ok)b.classList.add("wrong");});$("access-quiz-feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];$("access-quiz-next").disabled=false;if(qi===qs.length-1)$("access-quiz-next").textContent="Nəticəni göstər";}
 $("access-quiz-next").addEventListener("click",()=>{if(!answered)return;if(qi<qs.length-1){qi++;$("access-quiz-next").textContent="Növbəti sual";render();}else{$("access-quiz-progress").style.width="100%";$("access-quiz-count").textContent="Test tamamlandı";$("access-quiz-question").textContent="Yekun nəticə";$("access-quiz-options").innerHTML="";$("access-quiz-feedback").textContent="";$("access-quiz-next").hidden=true;$("access-quiz-restart").hidden=false;$("access-quiz-score").textContent="Nəticə: "+score+" / "+qs.length+" ("+Math.round(score/qs.length*100)+"%).";}});
 $("access-quiz-restart").addEventListener("click",()=>{qi=0;score=0;$("access-quiz-next").textContent="Növbəti sual";render();});render();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+$("win11-wild-check")?.addEventListener("click",()=>{const v=$("win11-wild-question").value;$("win11-wild-result").textContent=v==="b"?"Düzgün cavab. * istənilən sayda simvolu əvəz edir; buna görə üç fayl adı da uyğun gəlir.":v?"Yanlış cavab. ? yalnız bir simvolu əvəz edir.":"Əvvəlcə şablon seç.";});
+const wallInfo={fill:"Fill: şəkil ekranı tam doldurur, lakin tərəflər nisbəti uyğun gəlmədikdə kənar hissələr kəsilə bilər.",fit:"Fit: şəklin hamısı görünür; ekran nisbəti fərqlidirsə boş sahələr qala bilər.",stretch:"Stretch: şəkil ekran ölçüsünə dartılır və proporsiya pozula bilər.",tile:"Tile: şəkil təkrarlanaraq mozaika kimi düzülür.",center:"Center: şəkil mərkəzdə, orijinal ölçüdə yerləşdirilir.",span:"Span: şəkil bir neçə monitor boyunca vahid təsvir kimi yayılır."};
+document.querySelectorAll("[data-wall]").forEach(b=>b.addEventListener("click",()=>{$("win11-wall-output").textContent=wallInfo[b.dataset.wall];document.querySelectorAll("[data-wall]").forEach(x=>x.classList.toggle("active",x===b));}));
 })();
 </script>
 </body></html>
