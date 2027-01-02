@@ -335,7 +335,7 @@ Get-ADPrincipalGroupMembership -Identity username</code></pre><p>Bu cmdlet-lər 
 </section>
 <section id="practice-labs" data-track-panel="it-academy"><div class="container">
 <div class="section-head"><div class="section-kicker">InfoTech Lab · Praktika</div><h2>Öyrəndiyini elə indi sına</h2><p class="section-desc">Nəzəriyyədən sonra kod yaz, nəticəni yoxla və əmrləri təhlükəsiz simulyasiya mühitində məşq et.</p></div>
-<div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python"><button class="lab-tab" type="button" data-lab-tab="ticket">🧾 Helpdesk ticket simulyatoru</button>🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button><button class="lab-tab" type="button" data-lab-tab="network">🌐 Şəbəkə laboratoriyası</button></div>
+<div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python">🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="ticket">🧾 Helpdesk ticket simulyatoru</button><button class="lab-tab" type="button" data-lab-tab="soc">🛡️ SOC analitika laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button><button class="lab-tab" type="button" data-lab-tab="network">🌐 Şəbəkə laboratoriyası</button></div>
 <div class="lab-pane" id="pythonLab"><h3>Python kodunu yaz və icra et</h3><p class="lab-help">Kod brauzerdə Pyodide ilə icra olunur. İlk başladılmada Python mühərriki internetdən yüklənir.</p><div class="lab-layout"><div><label for="pythonCode">Python kodu</label><textarea id="pythonCode" class="lab-editor" spellcheck="false">ad = "Dost"
 print("Salam,", ad)
 ededler = [4, 7, 2, 9]
@@ -385,6 +385,26 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <h4>Hazırlanmış ticket</h4><pre class="lab-output" id="ticketPreview" aria-live="polite">Ticket məzmunu burada görünəcək...</pre>
 </div>
 <div class="lab-warning">Təlimdə real parol, MFA kodu, şəxsi məlumat və məxfi təşkilati məlumat daxil etmə. Təhlükəsizlik insidenti ssenarisində dərhal təşkilatın proseduruna uyğun eskalasiya et.</div>
+</div>
+<div class="lab-pane" id="socLab" hidden>
+<h3>🛡️ SOC analitika laboratoriyası</h3>
+<p class="lab-help">Sintetik Windows, VPN və endpoint hadisələrini araşdır. Alert-i təsnif et, sübutlara əsaslanan qərar ver və insident qeydi hazırla. Bu simulyasiya real sistemə qoşulmur.</p>
+<div class="net-card" style="margin-bottom:14px">
+<label for="socCase">Araşdırılacaq alert</label>
+<select id="socCase" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="vpn">CASE-001 · VPN — uğursuz girişlər</option><option value="mfa">CASE-002 · Identity — MFA təsdiqi</option><option value="powershell">CASE-003 · Endpoint — PowerShell</option><option value="exfil">CASE-004 · Data — outbound trafik</option>
+</select><div id="socCaseSummary" class="lab-status" aria-live="polite"></div></div>
+<div class="lab-layout">
+<div class="net-card"><h4>Hadisə jurnalı</h4><label for="socLogFilter">Loglarda axtarış</label><input id="socLogFilter" type="search" placeholder="Məs: user, IP, event ID..." style="width:100%;padding:10px;margin:8px 0"><div id="socLogList" aria-live="polite" style="display:grid;gap:8px;max-height:480px;overflow:auto"></div></div>
+<div class="net-card"><h4>Analitik qərarı</h4>
+<label for="socVerdict">Alert-in təsnifatı</label><select id="socVerdict" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Təsnifat seç...</option><option value="true_positive">True Positive</option><option value="false_positive">False Positive</option><option value="benign">Benign / Authorized</option><option value="needs_more">Needs More Investigation</option></select>
+<label for="socSeverity">Prioritet</label><select id="socSeverity" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Seç...</option><option value="critical">Kritik</option><option value="high">Yüksək</option><option value="medium">Orta</option><option value="low">Aşağı</option></select>
+<label for="socAction">Növbəti addım</label><select id="socAction" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Seç...</option><option value="monitor">Monitorinq və əlavə sübut</option><option value="identity">Identity komandası ilə yoxlama</option><option value="contain">Təsdiqlənmiş containment</option><option value="escalate">SOC / IR eskalasiyası</option><option value="close">Benign kimi bağla</option></select>
+<label for="socNotes">Analitik qeydi və əsaslandırma</label><textarea id="socNotes" class="lab-editor" style="min-height:125px" placeholder="Hansı loglar qərarını dəstəkləyir? Nə hələ təsdiqlənməyib?"></textarea>
+<div class="lab-actions"><button class="lab-btn" id="socSubmit" type="button">Araşdırmanı qiymətləndir</button><button class="lab-btn secondary" id="socReset" type="button">Sıfırla</button></div>
+<div class="lab-status" id="socFeedback" aria-live="polite">Alert-i araşdır və qərarını əsaslandır.</div><h4>İnsident qeydi</h4><pre class="lab-output" id="socReport">Araşdırma qeydi burada yaradılacaq...</pre>
+</div></div>
+<div class="lab-warning">Yalnız təlim datasıdır. Bu laboratoriya heç bir hesabı bloklamır, cihazı izolyasiya etmir və real loglara çıxış etmir. Real insidentdə təşkilatın IR proseduruna və sübutların qorunması qaydalarına əməl et.</div>
 </div></div></section>
 <section id="final-assessment" class="container" style="padding:32px 0 56px">
 <div class="section-head"><div class="section-kicker">InfoTech · Yekun qiymətləndirmə</div><h2>IT Bazasının bilik yoxlaması</h2><p class="section-desc">10 dərs üzrə 15 suallıq qarışıq sınaq. Cavablarını seç, nəticəni hesabla və izahlarla səhvlərini təhlil et. Bu, tədris yoxlamasıdır, rəsmi sertifikasiya imtahanı deyil.</p></div>
