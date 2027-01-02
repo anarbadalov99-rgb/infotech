@@ -771,6 +771,40 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="lab-warning" style="margin-top:16px">Audit qeydləri: 5140 — şəbəkə paylaşımına giriş; 5145 — paylaşım obyektinə girişin yoxlanması (Detailed File Share audit aktivdirsə); 4663 — obyektə giriş cəhdi, uyğun Object Access/File System audit və SACL tələb edə bilər. Hadisələrin yaranması audit siyasəti, SACL, OS versiyası və əməliyyat növündən asılıdır.</div>
 </div>
 </section>
+
+<section id="backupDrLab" class="container" style="padding:28px 0 34px">
+<div class="section-head"><div class="section-kicker">InfoTech Lab · Windows Server</div><h2>Backup, Restore və Disaster Recovery</h2><p class="section-desc">Ehtiyat nüsxə planla, bərpa sınağı keçir, RPO/RTO göstəricilərini hesabla və bərpa sübutlarını sənədləşdir.</p></div>
+<div class="topic-card">
+<div class="lab-warning"><strong>Vacib:</strong> bu laboratoriya təlim üçündür. Real DC01, şəxsi fayllar və ya istehsalat serverində bərpa əmri icra etmə. Yalnız ayrıca test VM, ayrılmış virtual disk və test faylları istifadə et. Backup-u eyni fiziki diskdə saxlamaq disk nasazlığına qarşı qoruma deyil.</div>
+<h3>1. Backup strategiyasının əsasları</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
+<div class="lab-task-card"><h4>Full backup</h4><p>Seçilmiş məlumatların tam nüsxəsi. Bərpa sadədir, lakin daha çox vaxt və saxlama yeri tələb edə bilər.</p></div>
+<div class="lab-task-card"><h4>Incremental</h4><p>Son backup-dan sonra dəyişən məlumatlar. Saxlama səmərəlidir, bərpa zənciri tələb edə bilər.</p></div>
+<div class="lab-task-card"><h4>Differential</h4><p>Son full backup-dan bəri dəyişən məlumatlar. Vaxt keçdikcə nüsxə həcmi arta bilər.</p></div>
+</div>
+<p><strong>3-2-1 qaydası:</strong> ən azı 3 nüsxə, 2 fərqli media növü, 1 nüsxə başqa məkanda. Müasir yanaşmada əlavə olaraq 1 offline/immutable nüsxə və 0 bərpa yoxlaması xətası hədəflənir (3-2-1-1-0).</p>
+<h3>2. RPO və RTO</h3>
+<p><strong>RPO</strong> qəbul edilə bilən maksimum məlumat itkisi intervalıdır. <strong>RTO</strong> xidmətin bərpası üçün hədəf maksimum müddətdir. Hər ikisi biznes tələbi ilə müəyyən edilir, texniki komanda təkbaşına təyin etmir.</p>
+<label for="backupRpo">Ssenari: son uğurlu backup 02:00, nasazlıq 10:00-da baş verib. RPO hədəfi 4 saatdır. Məlumat itkisi intervalı neçə saatdır?</label>
+<select id="backupRpo" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Cavab seç...</option><option value="2">2 saat</option><option value="8">8 saat</option><option value="4">4 saat</option></select>
+<button class="lab-btn" id="checkBackupRpo" type="button">Cavabı yoxla</button>
+<div class="lab-status" id="backupRpoFeedback" aria-live="polite">Son backup ilə nasazlıq arasındakı intervalı hesabla.</div>
+<h3 style="margin-top:22px">3. Windows Server Backup laboratoriyası</h3>
+<label for="backupStage">Mərhələni seç</label>
+<select id="backupStage" style="width:100%;padding:10px;margin:8px 0 12px"><option value="prepare">1 · Test mühitini hazırla</option><option value="feature">2 · Windows Server Backup funksiyası</option><option value="backup">3 · Test backup yarat</option><option value="verify">4 · Backup-ı yoxla</option><option value="restore">5 · Faylı alternativ yerə bərpa et</option><option value="dr">6 · DR planı və sınaq</option></select>
+<div class="lab-status" id="backupGuide" aria-live="polite"></div>
+<h4 style="margin-top:14px">PowerShell / CMD nümunələri</h4>
+<pre class="lab-output" id="backupCommands"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyBackupCommands" type="button">Əmrləri kopyala</button></div>
+<div class="lab-status" id="backupCopyStatus" aria-live="polite">Disk hərfini və test fayl yolunu öz VM-inə uyğunlaşdır.</div>
+<h3 style="margin-top:22px">4. Bərpa yoxlama qeydi</h3>
+<label for="backupEvidence">Backup tarixi, versiya, mənbə, hədəf, bərpa olunan fayl, hash/yoxlama nəticəsi və ticket</label>
+<textarea id="backupEvidence" class="lab-editor" style="min-height:100px" placeholder="Ticket: ...&#10;Backup vaxtı/version: ...&#10;Mənbə və hədəf: ...&#10;Bərpa olunan test faylı: ...&#10;Yoxlama (məs. hash): ...&#10;RPO/RTO nəticəsi: ..."></textarea>
+<button class="lab-btn" id="checkBackupEvidence" type="button">Qeydi yoxla</button>
+<div class="lab-status" id="backupEvidenceFeedback" aria-live="polite">Parol, recovery key və məxfi məlumat daxil etmə.</div>
+<div class="lab-warning" style="margin-top:16px">Active Directory Domain Controller üçün System State backup və AD DS bərpa prosedurları ayrıca planlaşdırılır. Təkcə adi fayl backup-u DC-nin tam bərpası strategiyası sayılmır. Backup uğurlu statusu bərpanın işlədiyini sübut etmir — müntəzəm restore test vacibdir.</div>
+</div>
+</section>
 <section id="final-assessment" class="container" style="padding:32px 0 56px">
 <div class="section-head"><div class="section-kicker">InfoTech · Yekun qiymətləndirmə</div><h2>IT Bazasının bilik yoxlaması</h2><p class="section-desc">10 dərs üzrə 15 suallıq qarışıq sınaq. Cavablarını seç, nəticəni hesabla və izahlarla səhvlərini təhlil et. Bu, tədris yoxlamasıdır, rəsmi sertifikasiya imtahanı deyil.</p></div>
 <div class="topic-card" id="itFinalQuiz"><div id="itQuizQuestions" class="lab-task-grid"></div><div class="lab-actions"><button class="lab-btn" id="gradeItQuiz" type="button">Cavabları yoxla</button><button class="lab-btn secondary" id="resetItQuiz" type="button">Yenidən başla</button></div><div class="lab-status" id="itQuizResult" aria-live="polite">15 sual · Hər sual 1 bal.</div></div>
