@@ -155,6 +155,19 @@
     .exam-types span { padding:7px 10px; border:1px solid rgba(120,210,225,.18); border-radius:9px; color:#d4f4f5; background:rgba(56,213,232,.06); font-size:.78rem; }
     @media(max-width:850px){.dim-grid{grid-template-columns:1fr}.dim-banner-grid{grid-template-columns:1fr}}
 
+    .master-priority { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:22px; align-items:start; margin:0 0 22px; padding:22px; border:1px solid rgba(56,213,232,.25); border-radius:18px; background:linear-gradient(135deg,rgba(19,55,78,.72),rgba(13,29,49,.92)); }
+    .master-priority h3 { margin:0 0 8px; }
+    .master-priority p,.master-priority li { color:var(--muted); font-size:.9rem; line-height:1.65; }
+    .master-priority ul { margin:0; padding-left:20px; }
+    .master-priority li { margin:0 0 7px; }
+    .master-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:26px; }
+    .master-card { padding:19px; border:1px solid var(--line); border-radius:17px; background:rgba(13,31,51,.78); }
+    .master-card h3 { margin:0 0 8px; font-size:1.05rem; }
+    .master-card p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.6; }
+    .master-featured { border-color:rgba(56,213,232,.28); background:linear-gradient(145deg,rgba(15,55,73,.55),rgba(13,31,51,.88)); }
+    .master-subhead { margin-top:30px; }
+    .master-syllabus { margin-top:15px; }
+    @media(max-width:850px){.master-priority,.master-grid{grid-template-columns:1fr}}
     /* InfoTech Academy — structured learning paths */
     .academy-intro { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 25px; }
     .academy-point { padding:17px 18px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
@@ -1555,16 +1568,98 @@ h1 { color: navy; }
       </div>
     </section>
 
-<section id="master-prep" data-track-panel="dim-master"><div class="container"><div class="section-head"><div class="section-kicker">DİM · Magistratura · İnformatika</div><h2>Magistraturaya hazırlıq</h2><p class="section-desc">Abituriyent proqramından fərqli ayrıca hazırlıq xətti: kompüterin quruluşu, proqram təminatı, əməliyyat sistemləri, Windows və ofis tətbiqləri.</p></div><div class="dim-banner"><div><strong>İmtahan formatı</strong><span>DİM-in rəsmi səhifəsində informatika üzrə 25 tapşırıq, o cümlədən 5 açıq tipli tapşırıq göstərilir.</span></div><a class="btn btn-secondary" href="https://dim.gov.az/az/fealiyyet/qebul-ve-imtahanlar/magistratura" target="_blank" rel="noopener">DİM məlumatı ↗</a></div><div class="dim-topic-grid">
-<details class="dim-topic" open><summary>01 · İnformatikanın əsasları və informasiya</summary><p>İnformatikanın predmeti, informasiya xassələri, növləri, prosesləri, kodlaşdırma və ölçü vahidləri.</p></details>
-<details class="dim-topic"><summary>02 · Kompüter və texniki təminat</summary><p>Kompüter arxitekturası, CPU, yaddaş növləri, ana plata, giriş-çıxış və periferiya qurğuları.</p></details>
-<details class="dim-topic"><summary>03 · Alqoritmləşdirmənin əsasları</summary><p>Alqoritm, xassələri, təsvir üsulları, xətti, budaqlanan və dövri strukturlar. Cari qəbul proqramına görə dəqiqləşdirilməlidir.</p></details>
-<details class="dim-topic"><summary>04 · Proqram təminatı və əməliyyat sistemləri</summary><p>Sistem və tətbiqi proqramlar, utilitlər, arxivləşdirmə, zərərli proqramlar, antiviruslar və fayl sistemləri.</p></details>
-<details class="dim-topic"><summary>05 · Windows əməliyyat sistemi</summary><p>İş masası, pəncərələr, fayl və qovluqlar, File Explorer, axtarış, qısayollar və parametrlər.</p></details>
-<details class="dim-topic"><summary>06 · Microsoft Word</summary><p>Mətnin redaktəsi, formatlaşdırma, üslublar, səhifə parametrləri, cədvəllər, obyektlər və mündəricat.</p><p class="dim-task"><strong>Praktika:</strong> başlıqlar və avtomatik mündəricatla sənəd hazırla.</p></details>
-<details class="dim-topic"><summary>07 · Microsoft Excel</summary><p>Xanalar, diapazonlar, ünvanlar, düsturlar, funksiyalar, statistik və məntiqi hesablamalar, diaqramlar.</p><p class="dim-task"><strong>Praktika:</strong> SUM, AVERAGE, COUNTIF və IF funksiyalarını tətbiq et.</p></details>
-<details class="dim-topic"><summary>08 · PowerPoint və verilənlər bazaları</summary><p>Təqdimatlar, slayd tərtibatı, verilənlər bazası, cədvəllər, sorğular və Access əsasları.</p></details>
-<details class="dim-topic"><summary>09 · Kompüter qrafikası, şəbəkələr və internet</summary><p>Rastr və vektor qrafikası, şəbəkələrin əsasları, internet xidmətləri və təhlükəsiz istifadə.</p></details></div><div class="dim-disclaimer"><strong>Vacib:</strong> Bu, ilkin tədris xəritəsidir, cari rəsmi magistratura proqramının tam surəti deyil. DİM proqramları “Magistr” jurnalında dərc edir; hər qəbul ili üçün mövzular rəsmi sənədlə tutuşdurulmalıdır. InfoTech tapşırıqları müəllif tapşırıqları olacaq.</div></div></section>
+<section id="master-prep" data-track-panel="dim-master">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">DİM · Magistratura · İnformatika</div>
+      <h2>Magistraturaya hazırlıq</h2>
+      <p class="section-desc">Magistraturaya qəbul imtahanının informatika bölməsi üçün ayrıca, rəsmi proqram və real imtahan tapşırıqlarının məntiqi əsasında qurulan hazırlıq xətti. Məqsəd menyu adlarını əzbərlətmək deyil, proqramların imkanlarını tanımaq və verilən situasiyada düzgün əmri, qrupu və ya nəticəni müəyyən etməkdir.</p>
+    </div>
+
+    <div class="dim-banner">
+      <div class="course-top">
+        <div>
+          <span class="dim-tag">Magistratura · İnformatika</span>
+          <h3 style="margin:0 0 7px">İmtahan yönümlü öyrənmə sistemi</h3>
+          <p style="margin:0;color:var(--muted)">DİM-in nəşr etdiyi informatika vəsaitinin 13 fəsli əsas mövzu xəritəsi kimi götürülür. Word, Excel, PowerPoint və Access ayrıca, daha geniş praktiki bloklarla işlənəcək.</p>
+        </div>
+        <span class="course-level">DİM proqramı</span>
+      </div>
+      <div class="dim-banner-grid">
+        <div class="dim-stat"><strong>25</strong><span>İnformatika üzrə test tapşırığı</span></div>
+        <div class="dim-stat"><strong>5</strong><span>Açıq tipli tapşırıq</span></div>
+        <div class="dim-stat"><strong>13</strong><span>Əsas mövzu/fəsil</span></div>
+      </div>
+      <div class="exam-types">
+        <span>Bir düzgün cavab</span><span>Uyğunluğu müəyyən et</span><span>Düzgün mülahizələri seç</span><span>Hesablama</span><span>Açıq cavab</span><span>Proqram menyusu və əmrləri</span>
+      </div>
+    </div>
+
+    <div class="master-priority">
+      <div>
+        <span class="dim-tag">Əsas prioritet</span>
+        <h3>Microsoft Office proqramları</h3>
+        <p>Hazırlığın mərkəzində Word 2019, Excel 2019, PowerPoint 2019 və Access 2019 dayanacaq. Xüsusilə Ribbon lentinin tabları, qrupları, əmrlərin yeri, dialoq pəncərələri, klaviatura qısayolları və real iş situasiyaları sistemli şəkildə öyrədiləcək.</p>
+      </div>
+      <ul>
+        <li><strong>Word:</strong> Layout tabı, Page Setup, Paragraph, Arrange və digər qruplar; səhifə, abzas, cədvəl, şəkil, istinad, yoxlama və redaktə.</li>
+        <li><strong>Excel:</strong> Home və Page Layout tabları, qruplar, xanalar və diapazonlar, nisbi/mütləq istinadlar, funksiyalar, diaqramlar və çap parametrləri.</li>
+        <li><strong>PowerPoint:</strong> tablar və qruplar, slayd maketləri, mövzular, keçidlər, animasiyalar, nümayiş və baxış rejimləri.</li>
+        <li><strong>Access:</strong> cədvəllər, sorğular, formalar, hesabatlar, sahələr, yazılar, açarlar və əlaqələr.</li>
+      </ul>
+    </div>
+
+    <div class="master-grid">
+      <article class="master-card master-featured">
+        <span class="dim-tag">Yüksək prioritet · Office</span>
+        <h3>07 · Microsoft Word 2019</h3>
+        <p>İnterfeys və Ribbon quruluşu, tab–group–command fərqi, səhifə tərtibatı, mətnin formatlaşdırılması, cədvəllər, obyektlər, səhifə nömrələri, istinadlar, Find/Replace, Review və çap.</p>
+        <div class="exam-types"><span>Layout</span><span>Page Setup</span><span>Paragraph</span><span>Arrange</span><span>Header &amp; Footer</span><span>Review</span></div>
+      </article>
+      <article class="master-card master-featured">
+        <span class="dim-tag">Yüksək prioritet · Office</span>
+        <h3>08 · Microsoft Excel 2019</h3>
+        <p>İş vərəqi, xana və diapazonlar, düsturlar, funksiyalar, istinadların köçürülməsi, xəta kodları, şərti formatlaşdırma, diaqramlar, Page Layout və çap parametrləri.</p>
+        <div class="exam-types"><span>Home</span><span>Page Layout</span><span>Formulas</span><span>Data</span><span>Cell references</span><span>Functions</span></div>
+      </article>
+      <article class="master-card master-featured">
+        <span class="dim-tag">Yüksək prioritet · Office</span>
+        <h3>09 · Microsoft PowerPoint 2019</h3>
+        <p>Təqdimatın yaradılması, slayd və maketlər, mövzular, obyektlərin yerləşdirilməsi, keçidlər, animasiyalar, Notes Page, Slide Sorter, Outline View və Reading View.</p>
+        <div class="exam-types"><span>Home</span><span>Insert</span><span>Design</span><span>Transitions</span><span>Animations</span><span>View</span></div>
+      </article>
+      <article class="master-card master-featured">
+        <span class="dim-tag">Yüksək prioritet · Office</span>
+        <h3>10 · Verilənlər bazası və Access 2019</h3>
+        <p>Relyasiya modeli, cədvəl, sahə və yazı, ilkin və xarici açar, əlaqələr, sorğu, forma, hesabat, seçim və çeşidləmə əməliyyatları.</p>
+        <div class="exam-types"><span>Tables</span><span>Queries</span><span>Forms</span><span>Reports</span><span>Keys</span><span>Relationships</span></div>
+      </article>
+    </div>
+
+    <div class="section-head master-subhead">
+      <div class="section-kicker">Tam proqram xəritəsi</div>
+      <h3>13 mövzu üzrə hazırlıq planı</h3>
+      <p class="section-desc">Hər mövzu sonradan ayrıca dərs səhifəsi, addım-addım izah, nümunələr, praktiki tapşırıqlar və DİM üslubunda müəllif testləri ilə doldurulacaq.</p>
+    </div>
+    <div class="dim-grid master-syllabus">
+      <details class="dim-topic"><summary>01 · İnformatika və onun əsas anlayışları</summary><ul><li>İnformatikanın predmeti və əsas anlayışları.</li><li>İnformasiya, verilən, bilik, informasiya xassələri və prosesləri.</li><li>İnformasiyanın təqdim olunması, kodlaşdırılması və ölçü vahidləri.</li></ul></details>
+      <details class="dim-topic"><summary>02 · Kompüter və onun texniki təminatı (Hardware)</summary><ul><li>Kompüterin arxitekturası və iş prinsipi.</li><li>Prosessor, ana plata, yaddaş qurğuları və şinlər.</li><li>Giriş-çıxış qurğuları, portlar və texniki xarakteristikalar.</li></ul></details>
+      <details class="dim-topic"><summary>03 · Alqoritmləşdirmənin əsasları</summary><ul><li>Alqoritm, xassələri, icraçı və komandalar sistemi.</li><li>Alqoritmin təsvir üsulları və blok-sxemlər.</li><li>Xətti, budaqlanan və dövri alqoritmlər; iz və nəticə hesablamaları.</li></ul></details>
+      <details class="dim-topic"><summary>04 · Proqram təminatı və onun təsnifatı</summary><ul><li>Sistem, tətbiqi və instrumental proqram təminatı.</li><li>Translyatorlar, kompilyator və interpretator.</li><li>Proqramların quraşdırılması, lisenziyalar və utilitlər.</li></ul></details>
+      <details class="dim-topic"><summary>05 · Əməliyyat sistemləri</summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları.</li><li>Fayl, qovluq, fayl sistemi və istifadəçi interfeysi.</li><li>Proseslər, yaddaşın və qurğuların idarə olunması.</li></ul></details>
+      <details class="dim-topic"><summary>06 · Microsoft Windows</summary><ul><li>İş masası, Start menyusu, tapşırıqlar paneli və pəncərələr.</li><li>File Explorer, fayl/qovluq əməliyyatları, axtarış və qısayollar.</li><li>Parametrlər, idarəetmə vasitələri və Windows 10/11 üzrə imtahan nüansları.</li></ul></details>
+      <details class="dim-topic master-featured"><summary>07 · Microsoft Word 2019 mətn prosessoru</summary><ul><li>Ribbon: tablar, qruplar, əmrlər və kontekstual lentlər.</li><li>Home, Insert, Design, Layout, References, Mailings, Review və View.</li><li>Layout tabı və Page Setup, Paragraph, Arrange kimi qruplar.</li><li>Formatlaşdırma, cədvəl, şəkil, səhifə nömrəsi, kolontitul, Find/Replace və Proofing.</li></ul></details>
+      <details class="dim-topic master-featured"><summary>08 · Microsoft Excel 2019 cədvəl prosessoru</summary><ul><li>Ribbon tabları və qruplar; Home, Insert, Page Layout, Formulas, Data, Review, View.</li><li>Xanalar, diapazonlar, verilən tipləri və formatlaşdırma.</li><li>Düsturlar, operatorların prioriteti, nisbi/mütləq/qarışıq istinadlar.</li><li>Funksiyalar, xəta kodları, diaqramlar, səhifə parametrləri və çap.</li></ul></details>
+      <details class="dim-topic master-featured"><summary>09 · Microsoft PowerPoint 2019 təqdimat proqramı</summary><ul><li>Tablar, qruplar, əmrlər və təqdimat rejimləri.</li><li>Slayd, maket, mövzu, şablon, master slayd və obyektlər.</li><li>Transitions, Animations, Slide Show, Notes Page və Slide Sorter.</li></ul></details>
+      <details class="dim-topic master-featured"><summary>10 · Verilənlər bazası və Microsoft Access 2019</summary><ul><li>Verilənlər bazası modelləri və relyasiya modeli.</li><li>Cədvəl, sahə, yazı, verilən tipi, ilkin/xarici açar.</li><li>Tables, Queries, Forms, Reports; əlaqələr, seçim və çeşidləmə.</li></ul></details>
+      <details class="dim-topic"><summary>11 · Kompüter qrafikasının əsasları</summary><ul><li>Rastr, vektor və fraktal qrafika.</li><li>Piksel, ayırdetmə qabiliyyəti, rəng modelləri və rəng dərinliyi.</li><li>Qrafik fayl formatları və təsvirlərin yaddaş tutumu.</li></ul></details>
+      <details class="dim-topic"><summary>12 · Kompüter şəbəkələri</summary><ul><li>Şəbəkə növləri, topologiyalar və ötürmə mühiti.</li><li>Şəbəkə qurğuları, protokollar, ünvanlama və şlüzlər.</li><li>Wi-Fi, MAC ünvanı, SSID və VPN kimi anlayışlar.</li></ul></details>
+      <details class="dim-topic"><summary>13 · İnternet qlobal şəbəkəsi</summary><ul><li>İnternet xidmətləri, WWW, brauzer və axtarış sistemləri.</li><li>URL, domen, DNS, elektron poçt və fayl ötürülməsi.</li><li>İnternetə qoşulma növləri və əsas protokollar.</li></ul></details>
+    </div>
+
+    <div class="dim-disclaimer"><strong>Proqram uyğunluğu və sual müəllifliyi:</strong> Bu xəritə DİM-in magistraturaya hazırlıq üçün nəşr etdiyi 13 fəsilli informatika vəsaitinə və dərc olunmuş imtahan nümunələrinə əsaslanan tədris planıdır. DİM-in rəsmi proqramı və cari qəbul ili üzrə “Magistr” jurnalının göstərişləri əsas götürüləcək. Saytdakı yeni testlər InfoTech tərəfindən müstəqil hazırlanacaq; rəsmi imtahan sualı kimi təqdim edilməyəcək. Python və HTML magistratura informatika bölməsinin bu hazırlıq xəttinə daxil edilmir.</div>
+  </div>
+</section>
 <section id="civil-prep" data-track-panel="civil-service"><div class="container"><div class="section-head"><div class="section-kicker">DİM · Dövlət qulluğu · İnformasiya texnologiyaları</div><h2>Dövlət qulluğuna hazırlıq</h2><p class="section-desc">Proqram vəzifə qrupuna görə fərqlənir. AB, AC, BA və ya BB qrupunu seçərək uyğun mövzuları öyrən.</p></div><div class="group-picker"><button class="group-btn active" data-civil-group="AB">AB</button><button class="group-btn" data-civil-group="AC">AC</button><button class="group-btn" data-civil-group="BA">BA</button><button class="group-btn" data-civil-group="BB">BB</button></div><div class="civil-summary" id="civilSummary" aria-live="polite"><strong>AB qrupu</strong> — ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.</div><div class="dim-topic-grid">
 <details class="dim-topic" open><summary>01 · İnformatika və informasiya</summary><p>İnformatikanın predmeti, informasiya xassələri, verilən-məlumat-bilik, informasiya prosesləri, kodlaşdırma, ASCII/Unicode və ölçü vahidləri.</p></details>
 <details class="dim-topic"><summary>02 · Kompüter və texniki təminat</summary><p>Kompüter arxitekturası, əsas qurğular, yaddaş, periferiya və texniki xarakteristikalar.</p></details>
