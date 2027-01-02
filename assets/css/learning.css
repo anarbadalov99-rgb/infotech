@@ -803,3 +803,20 @@
 .win-explorer-parts button.active{border-color:var(--accent);background:var(--surface-hover)}
 .win-explorer-note{margin:8px 0 2px;color:var(--muted);font-size:.82rem}
 @media(max-width:520px){.win-explorer-address{grid-template-columns:1fr}.win-explorer-address>span:first-child{display:none}.win-explorer-main{grid-template-columns:95px 1fr}.win-explorer-files>div{grid-template-columns:minmax(90px,1fr) minmax(50px,.7fr)}.win-explorer-files>div>*:last-child{display:none}.win-explorer-parts{grid-template-columns:1fr}}
+
+.win-explorer-mode{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.win-explorer-mode button,.win-explorer-exam>button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--text);cursor:pointer}
+.win-explorer-mode button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.win-explorer-window .win-explorer-command,.win-explorer-window .win-explorer-address,.win-explorer-window .win-explorer-main aside,.win-explorer-window .win-explorer-files,.win-explorer-window .win-explorer-status{position:relative}
+.win-explorer-marker{position:absolute;z-index:2;top:5px;right:7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1e65aa;color:#fff;font:bold 12px/1 Arial,sans-serif;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.win-explorer-window .win-explorer-files>div:first-of-type{color:#60748b;font-size:10px}
+.win-explorer-quiz-mode .win-explorer-parts,.win-explorer-quiz-mode .win-detail{display:none}
+.win-explorer-quiz-mode .win-explorer-marker{width:25px;height:25px;background:#143e69;font-size:13px}
+.win-explorer-exam{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.win-explorer-exam[hidden]{display:none}
+.win-explorer-exam>p{margin:5px 0 10px}
+.win-explorer-quiz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.win-explorer-quiz-grid label{display:flex;align-items:center;gap:8px;font-weight:700}
+.win-explorer-quiz-grid select{min-width:0;flex:1;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text)}
+#win-explorer-exam-result{margin:8px 0 0;font-weight:600}
+@media(max-width:520px){.win-explorer-quiz-grid{grid-template-columns:1fr}.win-explorer-marker{top:3px;right:4px}}
