@@ -2101,19 +2101,8 @@ vlan 20
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
 
-    // Bütün daxili keçidləri vahid qaydada idarə et: bölməyə sürüşdür və menyunu bağla.
-    document.addEventListener('click', (event) => {
-      const link = event.target.closest('a[href^="#"]');
-      if (!link) return;
-      const targetId = decodeURIComponent(link.getAttribute('href').slice(1));
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      event.preventDefault();
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      history.replaceState(null, '', '#' + targetId);
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    // Daxili keçidləri brauzerin standart anchor mexanizmi idarə edir.
+    // Bu, bütün bölmələrə, o cümlədən Haqqımda (#about) keçidi etibarlı edir.
 
     menuBtn.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
