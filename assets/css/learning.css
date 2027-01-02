@@ -554,3 +554,14 @@
 .access-object-view{min-width:0;background:#fff;border:1px solid #c8d4de;border-radius:7px;padding:10px}.access-object-view>b{font-size:.82rem}.access-object-view>p{font-size:.75rem;color:#516779;min-height:54px}
 .access-mini-table{display:grid;grid-template-columns:.5fr 1.4fr 1.1fr;font-size:.66rem}.access-mini-table span{padding:5px;border:1px solid #d3dce4;overflow-wrap:anywhere}.access-mini-table span:nth-child(-n+3){background:#e1ebf2;font-weight:700}
 @media(max-width:560px){.access-workspace{grid-template-columns:1fr}.access-object-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.access-object-view>p{min-height:0}}
+
+/* DİM-aligned number-system visual */
+.number-place-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0 9px}
+.number-place{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1px solid rgba(102,184,224,.28);border-radius:9px;background:rgba(18,49,72,.72);min-width:0}
+.number-place span{font-size:.62rem;color:var(--muted)}.number-place b{font-size:1.3rem;color:#f2f8ff}.number-place small{font-size:.7rem;color:#8bc7e9}.number-place strong{font-size:.84rem;color:#a4edc6}
+.number-place-result{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:11px;border-radius:9px;background:rgba(37,112,90,.16);font-size:.85rem}
+.number-place-result strong{font-size:1.1rem;color:#9de8c1}
+.number-conversion-visual{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.number-conversion-visual>div{padding:10px;border:1px solid rgba(102,184,224,.2);border-radius:9px;background:rgba(9,27,43,.55)}
+.number-conversion-visual b{font-size:.82rem}.number-conversion-visual p{font-size:.78rem;color:var(--muted);margin:6px 0 0}.number-conversion-visual strong{color:#9bd8f4}
+@media(max-width:560px){.number-place-grid{gap:4px}.number-place{padding:8px 2px}.number-place span{font-size:.55rem}.number-place b{font-size:1.1rem}.number-place small{font-size:.62rem}.number-place strong{font-size:.75rem}.number-conversion-visual{grid-template-columns:1fr}}
