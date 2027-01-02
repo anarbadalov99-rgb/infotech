@@ -605,6 +605,38 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div id="gpoDeployFeedback" class="lab-status" aria-live="polite">Hər mərhələ üçün yoxlama sübutunu qeyd et. Məlumat bu səhifədə serverə göndərilmir.</div>
 <div class="lab-warning">Audit siyasətini test kompüterində tətbiq etdikdən sonra gpresult /h və auditpol /get nəticələrini müqayisə et. GPO linkinin mövcudluğu siyasətin mütləq tətbiq edildiyini sübut etmir: security filtering, WMI filter, inheritance, link status və kompüterin OU yeri də yoxlanmalıdır.</div>
 </div>
+<div class="net-card" id="clientGpoVerifyLab" style="margin:18px 0">
+<h3>Domain Client-də GPO və Event Viewer yoxlaması</h3>
+<p class="lab-help">Windows Client domenə qoşulduqdan sonra GPO-nun tətbiqini, istifadəçi girişini və siyasət hadisələrini yoxla. Nümunələr yalnız test VM üçündür; səhifə əmrləri icra etmir.</p>
+<div class="lab-warning">Test OU və ayrıca test hesabından istifadə et. GPO-nun tətbiq olunması üçün kompüter hesabının düzgün OU-da olması, link/security filtering və DNS əlaqəsi yoxlanmalıdır. GPO linki təkbaşına tətbiq sübutu deyil.</div>
+<label for="clientVerifyStage" style="display:block;margin-top:12px">Yoxlama mərhələsi</label>
+<select id="clientVerifyStage" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="scope">1 · Kompüter və istifadəçi scope-u</option>
+<option value="applied">2 · Applied / Denied GPO</option>
+<option value="event">3 · GroupPolicy Operational log</option>
+<option value="logon">4 · İstifadəçi giriş hadisələri</option>
+<option value="policy">5 · Parametrin faktiki dəyəri</option>
+<option value="report">6 · Sübut və hesabat</option>
+</select>
+<div id="clientVerifyGuide" class="lab-status" aria-live="polite"></div>
+<h4 style="margin-top:14px">PowerShell / CMD</h4>
+<pre class="lab-output" id="clientVerifyCommand"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyClientVerifyCommand" type="button">Əmrləri kopyala</button></div>
+<div class="lab-status" id="clientVerifyCopyStatus" aria-live="polite">Əmrləri domenə qoşulmuş test client-də icra et.</div>
+<h4 style="margin-top:14px">Event Viewer yolu və hadisələr</h4>
+<p class="lab-help" id="clientVerifyEventHint"></p>
+<label for="clientVerifyEventId">Hadisə ID-si üzrə mini yoxlama</label>
+<select id="clientVerifyEventId" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Event ID seç...</option><option value="4624">4624 — uğurlu logon</option><option value="4625">4625 — uğursuz logon</option><option value="5312">5312 — tətbiq olunan GPO-lar (GroupPolicy)</option><option value="8004">8004 — Group Policy processing (kanal/versiyadan asılı)</option><option value="none">Hadisə ID-si bu mərhələnin əsas sübutu deyil</option>
+</select>
+<button class="lab-btn" id="checkClientVerifyEvent" type="button">Cavabı yoxla</button>
+<div class="lab-status" id="clientVerifyEventFeedback" aria-live="polite">Mərhələyə uyğun hadisə növünü seç.</div>
+<label for="clientVerifyEvidence" style="display:block;margin-top:12px">Yoxlama qeydi</label>
+<textarea id="clientVerifyEvidence" class="lab-editor" style="min-height:80px" placeholder="Client adı, GPO adı, Applied/Denied nəticəsi, Event ID və vaxt..."></textarea>
+<button class="lab-btn" id="checkClientVerifyEvidence" type="button" style="margin-top:10px">Qeydi yoxla</button>
+<div class="lab-status" id="clientVerifyEvidenceFeedback" aria-live="polite">Qeyd yalnız bu səhifədə yoxlanılır.</div>
+<div class="lab-warning">4624/4625 hadisələri Security jurnalında logon audit siyasətindən asılı olaraq görünür. GPO emalı üçün GroupPolicy Operational jurnalını araşdır. Event ID və mesaj mətnləri Windows versiyası və siyasət konfiqurasiyasına görə dəyişə bilər; bir ID-ni təkbaşına insident sübutu sayma.</div>
+</div>
 <div class="net-card" style="margin:18px 0">
 <h3>Linux auth.log analizi</h3>
 <p class="lab-help">Aşağıdakı sətirlər sintetik Ubuntu/Debian tipli auth.log nümunələridir. Onları zaman ardıcıllığı və istifadəçi kontekstində təhlil et.</p>
