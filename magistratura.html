@@ -307,7 +307,17 @@
 <div class="master-practice"><h4>İmtahan üslubunda yoxlama</h4>
 <details class="master-task"><summary>1. Aşağıdakılardan hansı enerjidən asılı yaddaşdır: SSD, HDD, RAM, ROM?</summary><p><strong>Cavab:</strong> RAM.</p></details><details class="master-task"><summary>2. Prosessorun hesab-məntiq qurğusu hansı işləri görür?</summary><p><strong>Cavab:</strong> Hesabi və məntiqi əməliyyatları.</p></details><details class="master-task"><summary>3. Məlumatların uzunmüddətli saxlanması üçün hansı qurğu daha uyğundur?</summary><p><strong>Cavab:</strong> SSD və ya HDD.</p></details><details class="master-task"><summary>4. Skaner hansı qurğudur?</summary><p><strong>Cavab:</strong> Giriş qurğusu.</p></details><details class="master-task"><summary>5. Ana plata üzərində prosessorun yerləşdiyi hissə necə adlanır?</summary><p><strong>Cavab:</strong> CPU soketi.</p></details><details class="master-task"><summary>6. L1, L2 və L3 hansı yaddaş növünə aiddir?</summary><p><strong>Cavab:</strong> Keş yaddaş.</p></details><details class="master-task"><summary>7. Şəbəkə kabeli adətən hansı porta qoşulur?</summary><p><strong>Cavab:</strong> Ethernet (RJ-45) portuna.</p></details><details class="master-task"><summary>8. CPU əmrləri icra etməzdən əvvəl hansı mərhələlərdən keçir?</summary><p><strong>Cavab:</strong> Əmri götürmə, dekodlaşdırma və icra.</p></details><details class="master-task"><summary>9. GPU-nun ayrıca yaddaşı necə adlanır?</summary><p><strong>Cavab:</strong> VRAM.</p></details><details class="master-task"><summary>10. USB-C haqqında hansı fikir doğrudur?</summary><p><strong>Cavab:</strong> Konnektorun fiziki formasıdır; sürət və funksiyalar dəstəklənən standartdan asılıdır.</p></details>
 </div>
-</section></details>
+
+<div class="master-visual-card hardware-dim-quiz" id="hardwareDimQuiz">
+ <div class="master-visual-heading"><span class="dim-tag">DİM üslubunda yoxlama · Fəsil 2</span><h4>Aparat təminatı üzrə mövzu yoxlaması</h4><p>10 sual. Hər sualda bir düzgün cavab var. Cavabdan sonra izah göstərilir.</p></div>
+ <div class="hardware-dim-quiz-meta"><span id="hardwareDimProgress">1 / 10</span><span id="hardwareDimScore">Bal: 0</span></div>
+ <div class="hardware-dim-progress"><span id="hardwareDimBar"></span></div>
+ <p class="hardware-dim-question" id="hardwareDimQuestion">Sual yüklənir…</p>
+ <div class="hardware-dim-options" id="hardwareDimOptions"></div>
+ <p class="office-feedback" id="hardwareDimFeedback" aria-live="polite">Cavab variantlarından birini seç.</p>
+ <div class="hardware-dim-actions"><button type="button" class="lab-btn" id="hardwareDimNext" disabled>Növbəti sual</button><button type="button" class="lab-btn secondary" id="hardwareDimRestart">Yenidən başla</button></div>
+ <div id="hardwareDimResult" class="hardware-dim-result" aria-live="polite"></div>
+</div></section></details>
 </details>
 <details id="master-topic-07-plan" class="dim-topic master-topic"><summary>07 · Alqoritmləşdirmənin əsasları <span class="lesson-ready status-ready">3 dərs hazırdır</span></summary>
 <p class="master-intro">Bu mövzu InfoTech-in öyrənmə ardıcıllığında 07-ci, DİM-in magistratura vəsaitində isə 3-cü mövzuya uyğundur. Məqsəd alqoritmi anlamaq, onu düzgün təsvir etmək, blok-sxemləri oxumaq və verilmiş alqoritmin nəticəsini addım-addım hesablamaqdır.</p>
@@ -1088,4 +1098,28 @@ vlan 20
  pn.addEventListener('click',()=>{pi=(pi+1)%peripherals.length;renderPeripheral();});renderPeripheral();
 })();
 </script>
-<script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
+
+<script>
+(function(){
+ const root=document.getElementById('hardwareDimQuiz');if(!root)return;
+ const questions=[
+  ['Elektron lampaların tranzistorlarla əvəz olunması hansı EHM nəslinin əsas fərqləndirici əlamətidir?',['I nəsil','II nəsil','III nəsil','IV nəsil'],1,'II nəsildə elektron lampalar tranzistorlarla əvəz olundu.'],
+  ['İnteqral sxemlər hansı EHM nəslinin əsas element bazasıdır?',['I nəsil','II nəsil','III nəsil','IV nəsil'],2,'III nəsil inteqral sxemlərin tətbiqi ilə xarakterizə olunur.'],
+  ['Mikroprosessorların meydana çıxması hansı nəsillə əlaqələndirilir?',['I nəsil','II nəsil','III nəsil','IV nəsil'],3,'IV nəsil mikroprosessor texnologiyasının inkişafı ilə əlaqələndirilir.'],
+  ['Hansı kompüter tipi fasiləsiz fiziki kəmiyyətlərlə işləyir?',['Rəqəmsal','Analoq','Hibrid','Mikrokompüter'],1,'Analoq kompüterlər temperatur, təzyiq və sürət kimi fasiləsiz kəmiyyətləri modelləşdirə bilər.'],
+  ['Yalnız konkret texnoloji prosesi idarə etmək üçün hazırlanmış kompüter təyinatına görə necə təsnif olunur?',['Ümumi təyinatlı','Xüsusi təyinatlı','Analoq','Fərdi'],1,'Müəyyən bir tapşırıq və ya proses üçün qurulan sistem xüsusi təyinatlıdır.'],
+  ['Elektrik enerjisi kəsildikdə işçi verilənlərini itirən yaddaş hansıdır?',['ROM','SSD','RAM','DVD'],2,'RAM enerjidən asılı yaddaşdır; enerji kəsildikdə saxladığı müvəqqəti məzmun itir.'],
+  ['Prosessorun tez-tez istifadə etdiyi verilənlərə daha sürətli çıxış üçün hansı yaddaşdan istifadə olunur?',['Optik disk','Keş','USB flash','HDD'],1,'Keş yaddaş CPU-nun tez-tez lazım olan verilənlərə çıxış gecikməsini azaltmağa xidmət edir.'],
+  ['Sənədi kağızdan kompüterə rəqəmsal formada daxil edən qurğu hansıdır?',['Printer','Monitor','Skaner','Proyektor'],2,'Skaner fiziki sənədi oxuyub kompüterə daxil edir, buna görə giriş qurğusudur.'],
+  ['Hansı qurğu həm məlumatı göstərir, həm də istifadəçinin toxunuşunu qəbul edir?',['Adi monitor','Sensor ekran','Dinamik','Printer'],1,'Sensor ekran çıxış (görüntü) və giriş (toxunuş) funksiyalarını birləşdirir.'],
+  ['Hansı daşıyıcı məlumatı flash yaddaşda saxlayır və mexaniki fırlanan diskdən istifadə etmir?',['HDD','SSD','CD-ROM','Disket'],1,'SSD flash yaddaşdan istifadə edir və HDD-dəki kimi fırlanan maqnit lövhələrə malik deyil.']
+ ];
+ let index=0,score=0,answered=false;
+ const $=id=>document.getElementById(id);
+ function render(){answered=false;const q=questions[index];$('hardwareDimProgress').textContent=(index+1)+' / '+questions.length;$('hardwareDimScore').textContent='Bal: '+score;$('hardwareDimBar').style.width=((index+1)/questions.length*100)+'%';$('hardwareDimQuestion').textContent=(index+1)+'. '+q[0];$('hardwareDimFeedback').textContent='Cavab variantlarından birini seç.';$('hardwareDimFeedback').dataset.state='neutral';$('hardwareDimOptions').innerHTML='';$('hardwareDimNext').disabled=true;$('hardwareDimNext').textContent=index===questions.length-1?'Nəticəni göstər':'Növbəti sual';$('hardwareDimResult').textContent='';q[1].forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='hardware-dim-option';b.textContent=String.fromCharCode(65+i)+') '+v;b.addEventListener('click',()=>choose(i));$('hardwareDimOptions').appendChild(b);});}
+ function choose(choice){if(answered)return;answered=true;const q=questions[index],ok=choice===q[2];if(ok)score++;[...$('hardwareDimOptions').children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('correct');if(i===choice&&!ok)b.classList.add('incorrect');});$('hardwareDimScore').textContent='Bal: '+score;$('hardwareDimFeedback').textContent=(ok?'Düzgündür! ':'Yanlış cavab. ')+q[3];$('hardwareDimFeedback').dataset.state=ok?'correct':'incorrect';$('hardwareDimNext').disabled=false;}
+ function finish(){$('hardwareDimQuestion').textContent='Yoxlama tamamlandı';$('hardwareDimOptions').innerHTML='';$('hardwareDimFeedback').textContent='';$('hardwareDimNext').disabled=true;$('hardwareDimResult').textContent='Yekun nəticə: '+score+' / '+questions.length+' düzgün cavab.';}
+ $('hardwareDimNext').addEventListener('click',()=>{if(!answered)return;if(index===questions.length-1)finish();else{index++;render();}});
+ $('hardwareDimRestart').addEventListener('click',()=>{index=0;score=0;render();});render();
+})();
+</script><script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
