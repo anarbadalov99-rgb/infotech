@@ -290,3 +290,42 @@ document.getElementById('checkAdAuditEvent').addEventListener('click',()=>{
  answer===c.event?'Düzgün seçimdir. İndi hadisənin Subject, Target Account, host, vaxt və dəyişiklik təsdiqi sahələrini araşdır.':
  'Bu ssenari üçün uyğun deyil. Audit alt-kateqoriyasını və hadisənin təsvirini yenidən müqayisə et.';
 });
+
+/* Guided, non-executing DC01 Active Directory lab. */
+const dc01LabSteps={
+ ou:{guide:'Test OU yaratmaq üçün Active Directory modulunun yüklü olduğu səlahiyyətli PowerShell sessiyasından istifadə et. OU-nun DN-ni təsdiqlə və təsadüfi mövcud obyektlərə toxunma.',command:'Import-Module ActiveDirectory\nNew-ADOrganizationalUnit -Name "SOC-Lab" -Path "DC=techcompany,DC=local" -ProtectedFromAccidentalDeletion $true',event:'5137',hint:'Directory Service Changes auditi və uyğun SACL aktivdirsə, OU obyektinin yaradılması 5137 ilə qeydə alına bilər.'},
+ user:{guide:'Yalnız SOC-Lab OU daxilində təlim hesabı yarat. Parolu interaktiv SecureString kimi daxil et; onu skriptə, GitHub-a və ya loglara yazma. Hesabı real istifadəçi üçün istifadə etmə.',command:'$Password = Read-Host "Test hesabı üçün parol" -AsSecureString\nNew-ADUser -Name "SOC Lab User" -SamAccountName soc.lab.user -Path "OU=SOC-Lab,DC=techcompany,DC=local" -Enabled $true -AccountPassword $Password',event:'4720',hint:'Audit User Account Management aktivdirsə, yeni hesabın yaradılması adətən 4720 hadisəsi yaradır.'},
+ group:{guide:'Test üçün ayrıca global security group yarat və yalnız SOC Lab test hesabını ona əlavə et. Həssas domen qruplarına üzv əlavə etmə.',command:'New-ADGroup -Name "SOC-Lab-Readers" -GroupScope Global -GroupCategory Security -Path "OU=SOC-Lab,DC=techcompany,DC=local"\nAdd-ADGroupMember -Identity "SOC-Lab-Readers" -Members "soc.lab.user"',event:'4728',hint:'Audit Security Group Management aktivdirsə, global security group üzvlüyünə əlavə 4728 ilə qeydə alına bilər.'},
+ gpo:{guide:'Group Policy Management-də DC üçün tətbiq olunan audit GPO-nu yoxla. GPO-nun link, scope və inheritance vəziyyətini nəzərdən keçir; sonra nəticəni kompüter siyasəti hesabatı və auditpol ilə təsdiqlə.',command:'gpupdate /target:computer /force\ngpresult /scope computer /h "$env:TEMP\\dc01-gpo.html"\nauditpol /get /category:*',event:'none',hint:'Bu yoxlama əmrləri öz-özlüyündə seçilmiş hesab dəyişikliyi Event ID-sini yaratmır; GPO dəyişiklikləri üçün Group Policy və audit siyasəti hadisələrini ayrıca araşdır.'},
+ logs:{guide:'Security jurnalında yalnız son iki saatın və seçilmiş Event ID-lərin nəticəsini çıxar. Əvvəlcə DC01 hostunu, vaxt qurşağını və audit siyasətini təsdiqlə; nəticələri incident timeline ilə əlaqələndir.',command:'$Since = (Get-Date).AddHours(-2)\nGet-WinEvent -FilterHashtable @{LogName="Security"; Id=4720,4728,5136,5137,4738; StartTime=$Since} | Select-Object TimeCreated, Id, ProviderName, Message | Format-List',event:'none',hint:'Axtarış bir neçə mümkün hadisəni göstərir. Hər nəticədə Subject, Target, Object DN, vaxt və DC hostunu ayrıca yoxla.'}
+};
+const dc01Step=document.getElementById('dc01Step');
+function loadDc01Step(){
+ const c=dc01LabSteps[dc01Step.value];
+ document.getElementById('dc01StepGuide').textContent=c.guide;
+ document.getElementById('dc01StepCommand').textContent=c.command;
+ document.getElementById('dc01EventHint').textContent=c.hint;
+ document.getElementById('dc01EventChoice').value='';
+ document.getElementById('dc01EventFeedback').textContent='Addımı seç, əmri və gözlənilən logu nəzərdən keçir.';
+ document.getElementById('dc01CopyStatus').textContent='Əmr yalnız öz test domenində istifadə üçündür.';
+}
+dc01Step.addEventListener('change',loadDc01Step);
+loadDc01Step();
+document.getElementById('copyDc01Command').addEventListener('click',()=>{
+ const value=document.getElementById('dc01StepCommand').textContent;
+ const status=document.getElementById('dc01CopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Əmr kopyalandı. İcra etməzdən əvvəl domen DN-ni, OU-nu və səlahiyyəti yoxla.';}).catch(()=>{status.textContent='Kopyalama alınmadı; əmri əl ilə seçib kopyala.';});
+ }else{status.textContent='Brauzer kopyalama API-sini dəstəkləmir; əmri əl ilə seçib kopyala.';}
+});
+document.getElementById('checkDc01Event').addEventListener('click',()=>{
+ const expected=dc01LabSteps[dc01Step.value].event;
+ const chosen=document.getElementById('dc01EventChoice').value;
+ const out=document.getElementById('dc01EventFeedback');
+ if(!chosen){out.textContent='Əvvəlcə Event ID seç.';return;}
+ if(expected==='none'){
+  out.textContent=chosen==='none'?'Düzgündür. Bu addım birbaşa həmin obyekt dəyişikliyi hadisəsini yaratmır; nəticəni audit siyasəti və GPO tətbiqi kontekstində yoxla.':'Bu addım üçün birbaşa obyekt dəyişikliyi Event ID-si gözlənilmir.';
+ }else{
+  out.textContent=chosen===expected?'Düzgün seçimdir. İndi Subject hesabı, Target/Object DN, DC hostu və timestamp sahələrini yoxla.':'Bu addım üçün uyğun əsas hadisə '+expected+'-dir. Audit siyasəti və uyğun SACL olmadan bəzi hadisələr qeydə alınmaya bilər.';
+ }
+});
