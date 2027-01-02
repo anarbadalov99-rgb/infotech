@@ -92,8 +92,31 @@
       <div class="master-status-legend" aria-label="Mövzu statuslarının izahı"><span><i class="status-dot ready"></i> Dərs və praktika mövcuddur</span><span><i class="status-dot planned"></i> Hazırlıq planındadır</span></div>
     </div>
     <div class="dim-grid master-syllabus">
-      <details id="master-topic-01-plan" class="dim-topic master-topic master-featured"><summary>01 · Microsoft Word 2019 mətn prosessoru <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Ribbon: tablar, qruplar, əmrlər və kontekstual lentlər.</li><li>Home, Insert, Design, Layout, References, Mailings, Review və View.</li><li>Layout tabı və Page Setup, Paragraph, Arrange kimi qruplar.</li><li>Formatlaşdırma, cədvəl, şəkil, səhifə nömrəsi, kolontitul, Find/Replace və Proofing.</li></ul></details>
-<details id="master-topic-02-plan" class="dim-topic master-topic master-featured"><summary>02 · Microsoft Excel 2019 cədvəl prosessoru <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Ribbon tabları və qruplar; Home, Insert, Page Layout, Formulas, Data, Review, View.</li><li>Xanalar, diapazonlar, verilən tipləri və formatlaşdırma.</li><li>Düsturlar, operatorların prioriteti, nisbi/mütləq/qarışıq istinadlar.</li><li>Funksiyalar, xəta kodları, diaqramlar, səhifə parametrləri və çap.</li></ul></details>
+      <details id="master-topic-01-plan" class="dim-topic master-topic master-featured"><summary>01 · Microsoft Word 2019 mətn prosessoru <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Ribbon: tablar, qruplar, əmrlər və kontekstual lentlər.</li><li>Home, Insert, Design, Layout, References, Mailings, Review və View.</li><li>Layout tabı və Page Setup, Paragraph, Arrange kimi qruplar.</li><li>Formatlaşdırma, cədvəl, şəkil, səhifə nömrəsi, kolontitul, Find/Replace və Proofing.</li></ul>
+<div class="office-visual-demo" id="word-ribbon-demo">
+ <div class="office-demo-head"><span class="dim-tag">Vizual tanıma · Word 2019</span><h4>Ribbon lentində əmrləri tap</h4><p>Tab seçdikdə həmin bölmənin əsas qrupları görünür. Bu, öyrədici sxemdir; real Word ekran görüntüsü deyil.</p></div>
+ <div class="office-ribbon" aria-label="Word lentinin tədris sxemi">
+  <div class="office-tabs" role="group" aria-label="Word tabları">
+   <button type="button" class="office-tab active" data-word-tab="home">Home</button><button type="button" class="office-tab" data-word-tab="insert">Insert</button><button type="button" class="office-tab" data-word-tab="layout">Layout</button><button type="button" class="office-tab" data-word-tab="review">Review</button>
+  </div>
+  <div class="office-groups" id="wordRibbonGroups" aria-live="polite"><div><b>Clipboard</b><span>Paste · Cut · Copy</span></div><div><b>Font</b><span>Bold · Italic · Underline</span></div><div><b>Paragraph</b><span>Bullets · Alignment</span></div><div><b>Styles</b><span>Heading · Normal</span></div></div>
+ </div>
+ <div class="office-check"><label for="wordTabQuestion">Səhifənin kənar boşluqlarını (Margins) haradan dəyişirsən?</label><div class="office-answer-row"><select id="wordTabQuestion"><option value="">Tab seç</option><option>Home</option><option>Insert</option><option>Layout</option><option>Review</option></select><button type="button" class="lab-btn" id="checkWordTab">Yoxla</button></div><p id="wordTabFeedback" class="office-feedback" aria-live="polite">Düzgün tabı seç və cavabını yoxla.</p></div>
+</div></details>
+<details id="master-topic-02-plan" class="dim-topic master-topic master-featured"><summary>02 · Microsoft Excel 2019 cədvəl prosessoru <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Ribbon tabları və qruplar; Home, Insert, Page Layout, Formulas, Data, Review, View.</li><li>Xanalar, diapazonlar, verilən tipləri və formatlaşdırma.</li><li>Düsturlar, operatorların prioriteti, nisbi/mütləq/qarışıq istinadlar.</li><li>Funksiyalar, xəta kodları, diaqramlar, səhifə parametrləri və çap.</li></ul>
+<div class="office-visual-demo" id="excel-grid-demo">
+ <div class="office-demo-head"><span class="dim-tag">Vizual tanıma · Excel 2019</span><h4>Xananı seç və ünvanını tanı</h4><p>Excel-də sütun hərfi və sətir nömrəsi birlikdə xana ünvanını yaradır. Cədvəldə xanaya kliklə.</p></div>
+ <div class="excel-workspace">
+  <div class="excel-name-box" id="excelNameBox">B2</div><div class="excel-formula-label">Formula sətri</div><div class="excel-formula" id="excelFormula">=SUM(B2:B4)</div>
+  <div class="excel-grid-wrap"><table class="excel-grid" aria-label="Excel tədris cədvəli"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+   <tr><th>1</th><td data-cell="A1">Ad</td><td data-cell="B1">Bal</td><td data-cell="C1">Qrup</td><td data-cell="D1">Status</td></tr>
+   <tr><th>2</th><td data-cell="A2">Aysel</td><td data-cell="B2" class="selected">85</td><td data-cell="C2">A</td><td data-cell="D2">Keçdi</td></tr>
+   <tr><th>3</th><td data-cell="A3">Murad</td><td data-cell="B3">92</td><td data-cell="C3">B</td><td data-cell="D3">Keçdi</td></tr>
+   <tr><th>4</th><td data-cell="A4">Leyla</td><td data-cell="B4">78</td><td data-cell="C4">A</td><td data-cell="D4">Keçdi</td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="office-check"><label for="excelCellQuestion">Cədvəldə “92” qiyməti hansı xanadadır?</label><div class="office-answer-row"><select id="excelCellQuestion"><option value="">Xana ünvanı</option><option>A2</option><option>B2</option><option>B3</option><option>C3</option></select><button type="button" class="lab-btn" id="checkExcelCell">Yoxla</button></div><p id="excelCellFeedback" class="office-feedback" aria-live="polite">Cədvəldə 92 qiymətini tap.</p></div>
+</div></details>
 <details id="master-topic-03-plan" class="dim-topic master-topic master-featured"><summary>03 · Microsoft PowerPoint 2019 təqdimat proqramı <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Tablar, qruplar, əmrlər və təqdimat rejimləri.</li><li>Slayd, maket, mövzu, şablon, master slayd və obyektlər.</li><li>Transitions, Animations, Slide Show, Notes Page və Slide Sorter.</li></ul></details>
 <details id="master-topic-04-plan" class="dim-topic master-topic master-featured"><summary>04 · Verilənlər bazası və Microsoft Access 2019 <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Verilənlər bazası modelləri və relyasiya modeli.</li><li>Cədvəl, sahə, yazı, verilən tipi, ilkin/xarici açar.</li><li>Tables, Queries, Forms, Reports; əlaqələr, seçim və çeşidləmə.</li></ul></details>
 <details id="master-topic-05-plan" class="dim-topic master-topic">
@@ -862,6 +885,31 @@ vlan 20
   if(select.value==='ram'){feedback.textContent='Doğrudur! 2 nömrə operativ yaddaşı (RAM) göstərir. RAM işləyən proqram və verilənləri müvəqqəti saxlayır.';feedback.dataset.state='correct';}
   else{feedback.textContent='Bu cavab düzgün deyil. 2 nömrəli hissənin üzərində RAM yazısına diqqət et.';feedback.dataset.state='incorrect';}
  });
+})();
+</script>
+
+<script>
+(function(){
+ const wordData={
+  home:[['Clipboard','Paste · Cut · Copy'],['Font','Bold · Italic · Underline'],['Paragraph','Bullets · Alignment'],['Styles','Heading · Normal']],
+  insert:[['Pages','Cover · Blank Page'],['Tables','Table · Grid'],['Illustrations','Pictures · Shapes'],['Header & Footer','Header · Page Number']],
+  layout:[['Page Setup','Margins · Orientation · Size'],['Paragraph','Indent · Spacing'],['Arrange','Position · Wrap Text']],
+  review:[['Proofing','Spelling · Thesaurus'],['Comments','New Comment'],['Tracking','Track Changes'],['Protect','Restrict Editing']]
+ };
+ const groups=document.getElementById('wordRibbonGroups');
+ document.querySelectorAll('[data-word-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-word-tab]').forEach(b=>b.classList.toggle('active',b===btn));
+  if(groups)groups.innerHTML=(wordData[btn.dataset.wordTab]||[]).map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ }));
+ const wb=document.getElementById('checkWordTab'),wq=document.getElementById('wordTabQuestion'),wf=document.getElementById('wordTabFeedback');
+ if(wb&&wq&&wf)wb.addEventListener('click',()=>{wf.textContent=!wq.value?'Əvvəlcə tab seç.':wq.value==='Layout'?'Doğrudur! Margins əmri Layout tabının Page Setup qrupundadır.':'Bir daha düşün: səhifə ölçüsü, istiqamət və kənar boşluqlar Layout tabında yerləşir.';wf.dataset.state=wq.value?(wq.value==='Layout'?'correct':'incorrect'):'neutral';});
+ const grid=document.querySelector('.excel-grid'),name=document.getElementById('excelNameBox'),formula=document.getElementById('excelFormula');
+ if(grid)grid.querySelectorAll('[data-cell]').forEach(cell=>cell.addEventListener('click',()=>{
+  grid.querySelectorAll('[data-cell]').forEach(x=>x.classList.toggle('selected',x===cell));
+  if(name)name.textContent=cell.dataset.cell;if(formula)formula.textContent=cell.textContent.trim();
+ }));
+ const eb=document.getElementById('checkExcelCell'),eq=document.getElementById('excelCellQuestion'),ef=document.getElementById('excelCellFeedback');
+ if(eb&&eq&&ef)eb.addEventListener('click',()=>{ef.textContent=!eq.value?'Əvvəlcə xana ünvanı seç.':eq.value==='B3'?'Doğrudur! B sütunu və 3-cü sətir — B3 xanasıdır.':'Düzgün cavab B3-dür: B sütunu ilə 3-cü sətirin kəsişməsi.';ef.dataset.state=eq.value?(eq.value==='B3'?'correct':'incorrect'):'neutral';});
 })();
 </script>
 <script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
