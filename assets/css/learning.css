@@ -492,3 +492,13 @@
 .master-topic summary{gap:12px}
 @media(max-width:850px){.master-hero{grid-template-columns:1fr}.master-hero-visual{max-width:560px;width:100%;margin:0 auto;transform:none}.master-office-card{min-height:unset}}
 @media(max-width:560px){.master-hero{margin:14px 0 19px;padding:22px 17px;border-radius:18px}.master-hero h1{font-size:2.25rem}.master-hero-copy>p{font-size:.9rem}.master-hero-meta{display:grid;gap:7px}.master-visual-steps{gap:4px}.master-visual-steps span{font-size:.55rem;padding:6px}.master-page-preview{width:78%}.master-ribbon span,.master-ribbon b{padding:5px 6px;font-size:.58rem}}
+
+/* Magistratura syllabus: readable, honest progress states */
+.lesson-ready.status-ready{color:#8ce8c2;border-color:rgba(92,220,164,.34);background:rgba(39,135,91,.12)}
+.lesson-ready.status-planned{color:#f0d49a;border-color:rgba(229,181,91,.34);background:rgba(153,105,35,.12)}
+.master-status-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:15px 0 5px;color:var(--muted);font-size:.78rem}
+.master-status-legend>span{display:inline-flex;align-items:center;gap:7px}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.status-dot.ready{background:#71dca9;box-shadow:0 0 10px rgba(113,220,169,.35)}
+.status-dot.planned{background:#e3b65f;box-shadow:0 0 10px rgba(227,182,95,.3)}
+@media(max-width:560px){.master-status-legend{display:grid;gap:7px}}
