@@ -450,6 +450,56 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="lab-status" id="windowsSocFeedback" aria-live="polite">Logları oxu, müşahidəni və müdafiə addımını seç.</div>
 </div></div>
 </div>
+<div class="net-card" id="adAuditLab" style="margin:18px 0">
+<h3>Active Directory monitorinqi — DC01 audit laboratoriyası</h3>
+<p class="lab-help">Bu modul sənin <strong>techcompany.local</strong> təlim domenin üçün planlaşdırılıb. Əvvəlcə GPO audit siyasətini konfiqurasiya et, sonra nümunə hadisələri SIEM məntiqi ilə yoxla. Buradakı əmrlər təlim üçündür; simulyator onları real serverdə icra etmir.</p>
+<div class="lab-layout">
+<div>
+<h4>1. Audit siyasətini seç</h4>
+<label for="adAuditScenario">Monitorinq məqsədi</label>
+<select id="adAuditScenario" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="logon">İstifadəçi girişləri və uğursuz autentifikasiya</option>
+<option value="accounts">İstifadəçi hesablarının yaradılması və silinməsi</option>
+<option value="groups">Təhlükəsizlik qruplarının üzvlüyü</option>
+<option value="policy">Audit siyasətinin dəyişdirilməsi</option>
+<option value="process">Proses yaradılması və command line</option>
+</select>
+<div id="adAuditGuide" class="lab-status" aria-live="polite"></div>
+<h4 style="margin-top:14px">GPO yolu</h4>
+<pre class="lab-output">Computer Configuration
+  → Policies
+  → Windows Settings
+  → Security Settings
+  → Advanced Audit Policy Configuration
+  → System Audit Policies</pre>
+<p class="lab-help">Domain Controller GPO-sunda yalnız zəruri audit alt-kateqoriyalarını aktivləşdir. Dəyişiklikdən əvvəl mövcud siyasəti və log həcmini qiymətləndir.</p>
+</div>
+<div>
+<h4>2. PowerShell / auditpol istinadı</h4>
+<pre class="lab-output" id="adAuditCommand">auditpol /get /category:*</pre>
+<p class="lab-help">Əmr nümunəsini öz mühitində uyğunlaşdır. Domen siyasətinin tətbiqini <code>gpupdate /force</code> ilə yeniləmək mümkündür; əvvəlcə dəyişiklik pəncərəsi və təsirini nəzərə al.</p>
+<button class="lab-btn secondary" id="copyAdAuditCommand" type="button">Əmri kopyala</button>
+<div class="lab-status" id="adAuditCopyStatus" aria-live="polite">Əmr yalnız nümunədir; bu səhifə onu serverdə icra etmir.</div>
+</div>
+</div>
+<div class="net-card" style="margin-top:14px">
+<h4>3. Hadisəni düzgün mənbə ilə əlaqələndir</h4>
+<p class="lab-help">Nümunə SIEM alert-i oxu və hansı audit kateqoriyasının, Event ID-nin araşdırmaya daha uyğun olduğunu seç.</p>
+<div id="adAuditEventCase" class="lab-status" aria-live="polite"></div>
+<label for="adAuditEventAnswer">Uyğun hadisə</label>
+<select id="adAuditEventAnswer" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Hadisə seç...</option>
+<option value="4625">4625 — uğursuz giriş</option>
+<option value="4720">4720 — istifadəçi hesabı yaradıldı</option>
+<option value="4728">4728 — qlobal təhlükəsizlik qrupuna üzv əlavə edildi</option>
+<option value="4719">4719 — sistem audit siyasəti dəyişdirildi</option>
+<option value="4688">4688 — yeni proses yaradıldı</option>
+</select>
+<button class="lab-btn" id="checkAdAuditEvent" type="button">Cavabı yoxla</button>
+<div class="lab-status" id="adAuditEventFeedback" aria-live="polite">Alert-i oxu və uyğun Event ID seç.</div>
+</div>
+<div class="lab-warning">İstehsalat domenində audit siyasətini dəyişməzdən əvvəl səlahiyyət, dəyişiklik təsdiqi, log həcmi, SIEM ötürülməsi və geri qaytarma planını yoxla. Real istifadəçi məlumatlarını təlim qeydlərinə köçürmə.</div>
+</div>
 <div class="net-card" style="margin:18px 0">
 <h3>Linux auth.log analizi</h3>
 <p class="lab-help">Aşağıdakı sətirlər sintetik Ubuntu/Debian tipli auth.log nümunələridir. Onları zaman ardıcıllığı və istifadəçi kontekstində təhlil et.</p>
