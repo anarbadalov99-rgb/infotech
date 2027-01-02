@@ -335,7 +335,7 @@ Get-ADPrincipalGroupMembership -Identity username</code></pre><p>Bu cmdlet-lər 
 </section>
 <section id="practice-labs" data-track-panel="it-academy"><div class="container">
 <div class="section-head"><div class="section-kicker">InfoTech Lab · Praktika</div><h2>Öyrəndiyini elə indi sına</h2><p class="section-desc">Nəzəriyyədən sonra kod yaz, nəticəni yoxla və əmrləri təhlükəsiz simulyasiya mühitində məşq et.</p></div>
-<div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python">🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button><button class="lab-tab" type="button" data-lab-tab="network">🌐 Şəbəkə laboratoriyası</button></div>
+<div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python"><button class="lab-tab" type="button" data-lab-tab="ticket">🧾 Helpdesk ticket simulyatoru</button>🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button><button class="lab-tab" type="button" data-lab-tab="network">🌐 Şəbəkə laboratoriyası</button></div>
 <div class="lab-pane" id="pythonLab"><h3>Python kodunu yaz və icra et</h3><p class="lab-help">Kod brauzerdə Pyodide ilə icra olunur. İlk başladılmada Python mühərriki internetdən yüklənir.</p><div class="lab-layout"><div><label for="pythonCode">Python kodu</label><textarea id="pythonCode" class="lab-editor" spellcheck="false">ad = "Dost"
 print("Salam,", ad)
 ededler = [4, 7, 2, 9]
@@ -357,5 +357,37 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="net-fields"><input id="netIp" value="192.168.1.10" aria-label="IPv4 ünvanı" placeholder="192.168.1.10"><select id="netCidr" aria-label="CIDR prefiksi"><option>/24</option><option>/16</option><option>/25</option><option>/26</option><option>/27</option><option>/28</option><option>/29</option><option>/30</option><option>/31</option><option>/32</option><option>/23</option><option>/22</option><option>/20</option><option>/8</option><option>/0</option></select></div>
 <div class="net-presets"><button class="lab-btn secondary" data-net-preset="192.168.1.10|24">/24 nümunəsi</button><button class="lab-btn secondary" data-net-preset="10.0.0.5|26">/26 nümunəsi</button><button class="lab-btn secondary" data-net-preset="172.16.4.20|28">/28 nümunəsi</button><button class="lab-btn" id="calculateSubnet">Hesabla</button></div>
 <div class="net-status" id="netStatus" aria-live="polite">Nümunə ünvan üçün nəticələr göstərilir.</div><div class="net-results" id="netResults">
-<div class="net-result"><small>Subnet maskası</small><strong>255.255.255.0</strong></div><div class="net-result"><small>Şəbəkə ünvanı</small><strong>192.168.1.0</strong></div><div class="net-result"><small>Broadcast</small><strong>192.168.1.255</strong></div><div class="net-result"><small>İstifadə edilə bilən diapazon</small><strong>192.168.1.1 – 192.168.1.254</strong></div><div class="net-result"><small>Ünvan sayı</small><strong>256</strong></div><div class="net-result"><small>İstifadə edilə bilən host</small><strong>254</strong></div></div></div></div></div></section></main>
-<footer><div class="container footer-inner"><span>© <span id="year">2027</span> <strong>InfoTech</strong> · Rəqəmsal biliklərin ünvanı</span><a href="index.html">Əsas səhifə ↑</a></div></footer><script src="assets/js/navigation.js"></script><script src="assets/js/it-labs.js"></script></body></html>
+<div class="net-result"><small>Subnet maskası</small><strong>255.255.255.0</strong></div><div class="net-result"><small>Şəbəkə ünvanı</small><strong>192.168.1.0</strong></div><div class="net-result"><small>Broadcast</small><strong>192.168.1.255</strong></div><div class="net-result"><small>İstifadə edilə bilən diapazon</small><strong>192.168.1.1 – 192.168.1.254</strong></div><div class="net-result"><small>Ünvan sayı</small><strong>256</strong></div><div class="net-result"><small>İstifadə edilə bilən host</small><strong>254</strong></div></div></div></div></div>
+<div class="lab-pane" id="ticketLab" hidden>
+<h3>Helpdesk ticket simulyatoru</h3>
+<p class="lab-help">Real müraciət üçün ticket hazırla. Ssenari seç, sahələri doldur və qeydin keyfiyyətini yoxla. Məlumatlar yalnız bu səhifədə emal olunur.</p>
+<div class="net-card" style="margin-bottom:14px">
+<label for="ticketScenario">Təlim ssenarisi</label>
+<select id="ticketScenario" class="net-fields" style="width:100%;padding:10px;margin:8px 0 14px">
+<option value="network">İstifadəçi şəbəkə qovluğuna daxil ola bilmir</option>
+<option value="slowpc">İş kompüteri yavaşdır</option>
+<option value="printer">Şöbə printeri çap etmir</option>
+<option value="account">Domain hesabına giriş alınmır</option>
+<option value="security">İstifadəçi gözlənilməyən MFA sorğusu alıb</option>
+</select>
+<div class="net-fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+<label>İstifadəçi / şöbə<input id="ticketUser" placeholder="Məs: A. Məmmədov / Mühasibat"></label>
+<label>Cihaz / aktiv<input id="ticketAsset" placeholder="Məs: PC-014"></label>
+<label>Prioritet<select id="ticketPriority"><option value="P1 — Kritik">P1 — Kritik</option><option value="P2 — Yüksək">P2 — Yüksək</option><option value="P3 — Normal" selected>P3 — Normal</option><option value="P4 — Aşağı">P4 — Aşağı</option></select></label>
+<label>Problemin başlama vaxtı<input id="ticketWhen" placeholder="Məs: 09:15, bu gün"></label>
+</div>
+<label for="ticketSummary" style="display:block;margin-top:12px">Problem və simptomun təsviri</label><textarea id="ticketSummary" class="lab-editor" style="min-height:90px" placeholder="İstifadəçinin gördüyü xəta və problemin nə vaxt başladığını yaz..."></textarea>
+<label for="ticketImpact" style="display:block;margin-top:12px">Təsir dairəsi</label><textarea id="ticketImpact" class="lab-editor" style="min-height:70px" placeholder="Neçə istifadəçi və hansı iş prosesi təsirlənir?"></textarea>
+<label for="ticketSteps" style="display:block;margin-top:12px">Görülmüş yoxlama addımları və nəticələri</label><textarea id="ticketSteps" class="lab-editor" style="min-height:90px" placeholder="Məs: IP konfiqurasiyası yoxlanıldı; gateway cavab verir; DNS sorğusu uğursuzdur..."></textarea>
+<label for="ticketNext" style="display:block;margin-top:12px">Növbəti addım / eskalasiya</label><textarea id="ticketNext" class="lab-editor" style="min-height:70px" placeholder="Kimə ötürüləcək, hansı yoxlama və ya təsdiq lazımdır?"></textarea>
+<div class="lab-actions"><button class="lab-btn" id="buildTicket" type="button">Ticket-i yarat və yoxla</button><button class="lab-btn secondary" id="resetTicket" type="button">Sıfırla</button></div>
+<div class="lab-status" id="ticketStatus" aria-live="polite">Ssenarini seç və məlumatları doldur.</div>
+<h4>Hazırlanmış ticket</h4><pre class="lab-output" id="ticketPreview" aria-live="polite">Ticket məzmunu burada görünəcək...</pre>
+</div>
+<div class="lab-warning">Təlimdə real parol, MFA kodu, şəxsi məlumat və məxfi təşkilati məlumat daxil etmə. Təhlükəsizlik insidenti ssenarisində dərhal təşkilatın proseduruna uyğun eskalasiya et.</div>
+</div></section></main>
+
+<section id="final-assessment" class="container" style="padding:32px 0 56px">
+<div class="section-head"><div class="section-kicker">InfoTech · Yekun qiymətləndirmə</div><h2>IT Bazasının bilik yoxlaması</h2><p class="section-desc">10 dərs üzrə 15 suallıq qarışıq sınaq. Cavablarını seç, nəticəni hesabla və izahlarla səhvlərini təhlil et. Bu, tədris yoxlamasıdır, rəsmi sertifikasiya imtahanı deyil.</p></div>
+<div class="topic-card" id="itFinalQuiz"><div id="itQuizQuestions" class="lab-task-grid"></div><div class="lab-actions"><button class="lab-btn" id="gradeItQuiz" type="button">Cavabları yoxla</button><button class="lab-btn secondary" id="resetItQuiz" type="button">Yenidən başla</button></div><div class="lab-status" id="itQuizResult" aria-live="polite">15 sual · Hər sual 1 bal.</div></div>
+</section><footer><div class="container footer-inner"><span>© <span id="year">2027</span> <strong>InfoTech</strong> · Rəqəmsal biliklərin ünvanı</span><a href="index.html">Əsas səhifə ↑</a></div></footer><script src="assets/js/navigation.js"></script><script src="assets/js/it-labs.js"></script></body></html>
