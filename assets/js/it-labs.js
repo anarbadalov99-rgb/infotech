@@ -255,3 +255,38 @@ document.getElementById('windowsSocCheck').addEventListener('click',()=>{
  (action===c.action?'İlkin addım uyğundur. ':'Daha təhlükəsiz müdafiə addımı seç. ')+
  'Real mühitdə hesab sahibi, host, vaxt qurşağı, Logon Type, dəyişiklik təsdiqi və mərkəzi SIEM qeydlərini tutuşdur. Tək Event ID ilə yekun qərar vermə.';
 });
+
+/* Active Directory audit policy learning simulator; commands are illustrative only. */
+const adAuditScenarios={
+ logon:{guide:'Məqsəd: DC01 və uyğun sistemlərdə uğurlu/uğursuz girişləri izləmək. Advanced Audit Policy → Logon/Logoff → Audit Logon üçün Success və Failure seç. Uğursuz autentifikasiya üçün 4625, uğurlu giriş üçün 4624 araşdırılır.',command:'auditpol /set /subcategory:"Logon" /success:enable /failure:enable',event:'4625',case:'SIEM alert: eyni hesab üçün qısa müddətdə bir neçə uğursuz giriş qeydə alınıb. Hansı hadisə bunu təsdiqləyir?'},
+ accounts:{guide:'Məqsəd: hesab həyat dövrünü izləmək. Account Management → Audit User Account Management üçün Success və Failure seç. Yeni istifadəçi yaradılması üçün 4720, hesabın silinməsi üçün 4726 araşdırılır.',command:'auditpol /set /subcategory:"User Account Management" /success:enable /failure:enable',event:'4720',case:'SIEM alert: domen nəzarətçisində yeni istifadəçi hesabı yaradılıb. Hansı Event ID ilkin sübutdur?'},
+ groups:{guide:'Məqsəd: imtiyazlı qruplara edilən dəyişiklikləri izləmək. Account Management → Audit Security Group Management aktivləşdir. Qlobal təhlükəsizlik qrupuna üzv əlavə edilməsi 4728 hadisəsi ilə qeydə alına bilər.',command:'auditpol /set /subcategory:"Security Group Management" /success:enable /failure:enable',event:'4728',case:'SIEM alert: hesab Domain Admins kimi həssas qlobal təhlükəsizlik qrupuna əlavə edilib. Hansı Event ID-ni yoxlamalısan?'},
+ policy:{guide:'Məqsəd: audit siyasətinin dəyişdirilməsini aşkar etmək. Policy Change → Audit Policy Change üçün Success və Failure seç. 4719 sistem audit siyasətinin dəyişdirildiyini bildirir; dəyişiklik edən hesab və vaxt yoxlanmalıdır.',command:'auditpol /set /subcategory:"Audit Policy Change" /success:enable /failure:enable',event:'4719',case:'SIEM alert: DC01 üzərində audit siyasəti dəyişdirilib. Bu dəyişiklik üçün uyğun Event ID hansıdır?'},
+ process:{guide:'Məqsəd: proses yaradılmasını izləmək. Detailed Tracking → Audit Process Creation üçün Success seç. 4688 prosesin yaradılmasını qeydə alır. Command line daxil edilməsini ayrıca siyasət və məxfilik qiymətləndirməsi ilə aktivləşdir.',command:'auditpol /set /subcategory:"Process Creation" /success:enable',event:'4688',case:'SIEM alert: endpoint-də yeni proses başladılıb. Proses yaradılmasını hansı Event ID göstərir?'}
+};
+const adAuditScenario=document.getElementById('adAuditScenario');
+function loadAdAuditScenario(){
+ const c=adAuditScenarios[adAuditScenario.value];
+ document.getElementById('adAuditGuide').textContent=c.guide;
+ document.getElementById('adAuditCommand').textContent=c.command;
+ document.getElementById('adAuditEventCase').textContent=c.case;
+ document.getElementById('adAuditEventAnswer').value='';
+ document.getElementById('adAuditEventFeedback').textContent='Alert-i oxu və uyğun Event ID seç.';
+ document.getElementById('adAuditCopyStatus').textContent='Əmr yalnız nümunədir; bu səhifə onu serverdə icra etmir.';
+}
+adAuditScenario.addEventListener('change',loadAdAuditScenario);
+loadAdAuditScenario();
+document.getElementById('copyAdAuditCommand').addEventListener('click',()=>{
+ const value=document.getElementById('adAuditCommand').textContent;
+ const status=document.getElementById('adAuditCopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Əmr kopyalandı. Onu yalnız uyğun test mühitində və səlahiyyətlə icra et.';}).catch(()=>{status.textContent='Avtomatik kopyalama mümkün olmadı; əmri əl ilə seçib kopyala.';});
+ }else{status.textContent='Bu brauzerdə avtomatik kopyalama dəstəklənmir; əmri əl ilə seçib kopyala.';}
+});
+document.getElementById('checkAdAuditEvent').addEventListener('click',()=>{
+ const c=adAuditScenarios[adAuditScenario.value];
+ const answer=document.getElementById('adAuditEventAnswer').value;
+ document.getElementById('adAuditEventFeedback').textContent=!answer?'Əvvəlcə Event ID seç.':
+ answer===c.event?'Düzgün seçimdir. İndi hadisənin Subject, Target Account, host, vaxt və dəyişiklik təsdiqi sahələrini araşdır.':
+ 'Bu ssenari üçün uyğun deyil. Audit alt-kateqoriyasını və hadisənin təsvirini yenidən müqayisə et.';
+});
