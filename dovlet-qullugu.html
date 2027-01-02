@@ -270,7 +270,100 @@ Qənaət (%) = (1 - Sıxlaşdırılmış həcm / İlkin həcm) × 100</pre>
 </div></details>
 <details class="lesson-detail quiz-detail"><summary>14 suallıq mövzu testi · Cavab və izahlarla</summary><div class="lesson-body"><p>Hər sualda bir düzgün cavab var. Cavabları seçdikdən sonra nəticəni yoxla.</p><div id="civilTopic4Quiz"></div><div class="quiz-actions"><button type="button" id="civilTopic4Check">Nəticəni yoxla</button><button type="button" id="civilTopic4Reset" class="secondary">Sıfırla</button></div><div id="civilTopic4Result" class="quiz-result" aria-live="polite"></div></div></details>
 </article>
-<article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">05</span><h3>Əməliyyat sistemləri</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>ƏS-in funksiyaları, növləri, fayl sistemləri, fayl və kataloqların idarəsi.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları</li><li>MS-DOS, UNIX, Linux, macOS, Windows, Android və iOS</li><li>Fayl, fayl sistemi və kataloq anlayışları</li><li>Fayl və kataloqların əsas xarakteristikaları</li></ul></details></article>
+<article class="topic" data-groups="AB AC BA BB">
+<div class="topic-top"><span class="num">05</span><h3>Əməliyyat sistemləri</h3></div>
+<div class="scope"><span class="all">AB · AC · BA · BB</span></div>
+<p>Əməliyyat sisteminin anlayışı və funksiyaları, növləri, fayl və kataloq anlayışları, fayl sistemləri və onların xarakteristikaları.</p>
+<details class="lesson-detail"><summary>Ətraflı dərs materialı · Nəzəriyyə, müqayisələr və nümunələr</summary><div class="lesson-body">
+<h4>5.1. Əməliyyat sistemi nədir?</h4>
+<p><strong>Əməliyyat sistemi (ƏS)</strong> kompüterin aparat resurslarını idarə edən, tətbiqi proqramların işləməsi üçün mühit yaradan və istifadəçi ilə kompüter arasında əlaqəni təmin edən sistem proqram təminatıdır. ƏS prosessor, operativ yaddaş, fayl sistemi, giriş-çıxış qurğuları və şəbəkə resurslarının istifadəsini əlaqələndirir.</p>
+<div class="lesson-callout"><strong>Əsas fikir:</strong> ƏS istifadəçi proqramlarının aparatla birbaşa və nizamsız şəkildə işləməsinin qarşısını alan idarəetmə qatıdır. Tətbiqlər xidmətlərə və sistem çağırışlarına müraciət edir, ƏS isə resursları təhlükəsiz bölüşdürür.</div>
+<h4>5.2. Əməliyyat sisteminin əsas funksiyaları</h4>
+<table class="lesson-table"><thead><tr><th>Funksiya</th><th>İzah</th><th>Nümunə</th></tr></thead><tbody>
+<tr><td>Proseslərin idarə edilməsi</td><td>Prosesləri yaradır, dayandırır, planlaşdırır və prosessor vaxtını bölüşdürür.</td><td>Bir neçə tətbiqin paralel işləməsi.</td></tr>
+<tr><td>Yaddaşın idarə edilməsi</td><td>Proseslərə yaddaş ayırır, qoruyur və virtual yaddaşı təşkil edir.</td><td>RAM dolduqda səhifələrin diskə köçürülməsi.</td></tr>
+<tr><td>Fayl sisteminin idarəsi</td><td>Fayl və kataloqların yaradılması, oxunması, yazılması, silinməsi və icazələr.</td><td>Faylın qovluğa köçürülməsi.</td></tr>
+<tr><td>Qurğuların idarəsi</td><td>Drayverlər və giriş-çıxış mexanizmləri ilə qurğulara müraciət.</td><td>Printer növbəsinin təşkili.</td></tr>
+<tr><td>İstifadəçi interfeysi</td><td>Əmrlər sətri və ya qrafik mühit təqdim edir.</td><td>Desktop, pəncərələr, terminal.</td></tr>
+<tr><td>Təhlükəsizlik</td><td>Hesabları, autentifikasiyanı, icazələri və proseslərin təcridini təmin edir.</td><td>İstifadəçi və administrator hüquqları.</td></tr>
+<tr><td>Şəbəkə və kommunikasiya</td><td>Şəbəkə interfeysləri və protokollarla işləmək üçün xidmətlər təqdim edir.</td><td>Wi-Fi və Ethernet bağlantısı.</td></tr>
+<tr><td>Xətaların idarəsi</td><td>Resurs və qurğu xətalarını aşkarlayır, qeydə alır və bərpa mexanizmlərini işə salır.</td><td>Sistem jurnallarına hadisənin yazılması.</td></tr>
+</tbody></table>
+<h4>5.3. ƏS-in əsas komponentləri</h4>
+<ul><li><strong>Nüvə (Kernel):</strong> ƏS-in mərkəzi hissəsidir; proses, yaddaş, kəsilmə və qurğularla əlaqəli əsas mexanizmləri idarə edir.</li><li><strong>Örtük (Shell):</strong> istifadəçi əmrlərini qəbul edib ƏS xidmətlərinə ötürən interfeysdir. Komanda sətri və qrafik örtük formaları mövcuddur.</li><li><strong>Drayver:</strong> konkret aparat qurğusu ilə ƏS arasında əlaqə yaradır.</li><li><strong>Sistem utilitləri:</strong> sistemə qulluq, sazlama, ehtiyat nüsxələmə və monitorinq vasitələridir.</li><li><strong>Sistem kitabxanaları və xidmətlər:</strong> tətbiqlərə standart funksiyalar və arxa fonda işləyən imkanlar təqdim edir.</li></ul>
+<p><strong>Nüvə və örtük fərqi:</strong> nüvə resursları idarə edən əsas komponentdir, örtük isə istifadəçinin əmrləri daxil etməsi və nəticələri görməsi üçün vasitədir. Terminal pəncərəsi ilə shell eyni anlayış deyil: terminal giriş-çıxış interfeysi, shell isə əmrləri şərh edən proqramdır.</p>
+<h4>5.4. Əməliyyat sistemlərinin təsnifatı</h4>
+<table class="lesson-table"><thead><tr><th>ƏS / ailə</th><th>Xüsusiyyət və istifadə sahəsi</th></tr></thead><tbody>
+<tr><td><strong>MS-DOS</strong></td><td>Disk əsaslı, əsasən mətn əmrləri ilə idarə olunan, fərdi kompüterlərdə tarixi əhəmiyyətə malik ƏS.</td></tr>
+<tr><td><strong>UNIX</strong></td><td>Çoxistifadəçili və çoxməsələli sistem ənənəsi; server və iş stansiyalarında geniş təsirə malikdir.</td></tr>
+<tr><td><strong>Linux</strong></td><td>UNIX-əbənzər, açıq mənbəli nüvə ətrafında qurulan ƏS ailəsi; server, masaüstü və quraşdırılmış sistemlərdə istifadə olunur.</td></tr>
+<tr><td><strong>macOS</strong></td><td>Apple kompüterləri üçün qrafik interfeysli, UNIX əsaslı əməliyyat sistemi.</td></tr>
+<tr><td><strong>Windows</strong></td><td>Microsoft-un fərdi kompüter və server platformaları üçün ƏS ailəsi; geniş proqram və qurğu dəstəyi.</td></tr>
+<tr><td><strong>Android</strong></td><td>Linux nüvəsinə əsaslanan, əsasən mobil qurğularda istifadə olunan platforma.</td></tr>
+<tr><td><strong>iOS</strong></td><td>Apple-ın iPhone qurğuları üçün mobil əməliyyat sistemi.</td></tr>
+</tbody></table>
+<p>ƏS-lər başqa əlamətlərə görə də təsnif edilir: biristifadəçili/çoxistifadəçili, bir və ya çoxməsələli, real vaxt, şəbəkə və paylanmış sistemlər. Bu təsnifatlar bir-birini istisna etmir: bir ƏS eyni vaxtda çoxistifadəçili və çoxməsələli ola bilər.</p>
+<h4>5.5. Proqram, proses və çoxməsələlilik</h4>
+<p><strong>Proqram</strong> yaddaşda saxlanan əmrlər və verilənlər toplusudur. <strong>Proses</strong> isə icra olunan proqramın konkret nümunəsi və onun cari vəziyyətidir. Eyni proqramın bir neçə prosesi yaradıla bilər. Proses öz ünvan fəzasına, resurslarına və icra kontekstinə malik olur.</p>
+<ul><li><strong>Yeni (New):</strong> proses yaradılır.</li><li><strong>Hazır (Ready):</strong> prosessor ayrılmasını gözləyir.</li><li><strong>İcra (Running):</strong> prosessorda əmrləri yerinə yetirir.</li><li><strong>Gözləmə/Bloklanmış (Waiting/Blocked):</strong> hadisə və ya giriş-çıxış əməliyyatının tamamlanmasını gözləyir.</li><li><strong>Bitmiş (Terminated):</strong> icrası tamamlanıb.</li></ul>
+<p><strong>Çoxməsələlilik (Multitasking)</strong> bir neçə prosesin idarə olunaraq istifadəçiyə eyni vaxtda işləyirmiş kimi görünməsidir. Tək nüvəli CPU-da proseslər arasında sürətli keçid, çoxnüvəli CPU-da isə həqiqi paralel icra da mümkündür. <strong>Kontekstin dəyişdirilməsi</strong> zamanı ƏS cari prosesin vəziyyətini saxlayıb digər prosesin vəziyyətini bərpa edir.</p>
+<div class="lesson-callout"><strong>Yadda saxla:</strong> hazır proses CPU gözləyir; bloklanmış proses isə adətən I/O və ya başqa hadisənin tamamlanmasını gözləyir. Bunlar eyni vəziyyət deyil.</div>
+<h4>5.6. Prosessor vaxtının planlaşdırılması</h4>
+<p>Planlaşdırıcı (scheduler) hansı prosesin nə vaxt CPU alacağını müəyyən edir. Geniş tanınan yanaşmalar:</p>
+<ul><li><strong>FCFS (First Come, First Served):</strong> əvvəl gələn proses əvvəl xidmət alır.</li><li><strong>SJF (Shortest Job First):</strong> qısa icra müddətli işlərə üstünlük verir; müddətin əvvəlcədən qiymətləndirilməsi çətin ola bilər.</li><li><strong>Round Robin:</strong> proseslərə müəyyən vaxt kvantı ayrılır; kvant bitdikdə növbəti prosesə keçilir.</li><li><strong>Prioritet planlaşdırması:</strong> daha yüksək prioritetli proseslərə üstünlük verilir; aşağı prioritetlilərin uzun gözləməsi mümkündür.</li></ul>
+<p>Planlaşdırmanın məqsədləri cavabvermə müddətini azaltmaq, prosessorun boş dayanmasını məhdudlaşdırmaq, ədalətli xidmət və sistemin məhsuldarlığını təmin etməkdir.</p>
+<h4>5.7. Yaddaşın idarə edilməsi və virtual yaddaş</h4>
+<p>ƏS operativ yaddaşı proseslər arasında bölüşdürür və proseslərin bir-birinin yaddaşına icazəsiz müdaxiləsini məhdudlaşdırır. <strong>Virtual yaddaş</strong> hər prosesə məntiqi ünvan fəzası təqdim edir; virtual ünvanlar fiziki RAM ünvanlarına yaddaş idarəetmə mexanizmləri ilə uyğunlaşdırılır.</p>
+<p><strong>Səhifələmə (Paging)</strong> virtual ünvan fəzasını səhifələrə, fiziki yaddaşı isə çərçivələrə bölür. Lazım olan səhifə RAM-da olmadıqda page fault baş verə bilər; ƏS səhifəni diskdəki dəyişdirmə sahəsindən (swap/pagefile) gətirə bilər. Disk RAM-dan xeyli yavaşdır, buna görə həddindən artıq səhifələmə sistemin işini ləngidir.</p>
+<p><strong>Vacib fərq:</strong> virtual yaddaş RAM-ın fiziki tutumunu artırmır; yaddaşın ünvanlaşdırılmasını və diskdən dəstək mexanizmini təmin edir. Swap/pagefile də RAM-la eyni sürətli yaddaş deyil.</p>
+<h4>5.8. Fayl və fayl sistemi anlayışı</h4>
+<p><strong>Fayl</strong> yaddaş daşıyıcısında müəyyən ad altında saxlanılan verilənlər toplusudur. Faylın məzmunu mətn, şəkil, səs, video, proqram kodu və ya digər verilənlər ola bilər.</p>
+<p><strong>Fayl sistemi</strong> daşıyıcıda fayl və kataloqların necə adlandırıldığını, yerləşdirildiyini, saxlandığını və onlara necə müraciət edildiyini müəyyən edən qaydalar və məlumat strukturları toplusudur. Fayl sistemi boş sahənin uçotunu, metadata və icazələri də idarə edə bilər.</p>
+<h4>5.9. Faylın adı, genişlənməsi və atributları</h4>
+<ul><li><strong>Ad:</strong> faylı fərqləndirən identifikatordur.</li><li><strong>Genişlənmə (extension):</strong> adın sonundakı nöqtədən sonrakı hissədir; çox vaxt fayl tipinə işarə edir, lakin məzmunun qəti sübutu deyil.</li><li><strong>Ölçü:</strong> faylın tutduğu və ya məntiqi ölçüsüdür; fayl sistemi bloklarının ölçüsünə görə diskdə tutduğu yer fərqlənə bilər.</li><li><strong>Tarix-vaxt:</strong> yaradılma, dəyişdirilmə və son müraciət vaxtları kimi metadata.</li><li><strong>Atributlar:</strong> read-only, hidden, system və arxiv atributu kimi xüsusiyyətlər (dəstək ƏS/fayl sistemindən asılıdır).</li><li><strong>İcazələr:</strong> hansı istifadəçi və qrupların oxuma, yazma, icra və ya dəyişdirmə hüququ olduğunu müəyyən edir.</li></ul>
+<p>Nümunə: <code>hesabat.final.docx</code> faylında adın son genişlənməsi <code>.docx</code>-dir. Faylın adını dəyişmək məzmun formatını avtomatik çevirmir.</p>
+<h4>5.10. Kataloq (qovluq) və qovluq ağacı</h4>
+<p><strong>Kataloq</strong> faylların və digər kataloqların siyahısını və onlar haqqında məlumatı saxlayan fayl sistemi obyektidir. Kataloqlar iyerarxik ağac şəklində təşkil olunur. Ən yuxarı səviyyə kök kataloq adlanır.</p>
+<ul><li><strong>Kök kataloq:</strong> fayl sistemi ağacının başlanğıcıdır. Windows-da disk hərfi ilə, UNIX/Linux-da isə <code>/</code> ilə göstərilə bilər.</li><li><strong>Alt kataloq:</strong> başqa kataloqun daxilində yerləşən kataloqdur.</li><li><strong>Valideyn kataloq:</strong> cari kataloqun bir üst səviyyəsidir.</li><li><strong>İşçi kataloq:</strong> əmrlərin nisbi yolla hesablandığı cari kataloqdur.</li></ul>
+<pre class="lesson-code">C:\
+ ├── Users
+ │    └── Student
+ │         ├── Documents
+ │         │    └── hesabat.docx
+ │         └── Downloads
+ └── Windows</pre>
+<h4>5.11. Tam və nisbi yol</h4>
+<p><strong>Tam (mütləq) yol</strong> faylın kök kataloqdan başlayaraq tam ünvanını göstərir. <strong>Nisbi yol</strong> cari işçi kataloqa nəzərən göstərilir.</p>
+<table class="lesson-table"><thead><tr><th>Növ</th><th>Nümunə</th><th>İzah</th></tr></thead><tbody>
+<tr><td>Tam yol (Windows)</td><td><code>C:\Users\Student\Documents\hesabat.docx</code></td><td>Disk kökündən başlayır.</td></tr>
+<tr><td>Tam yol (Linux)</td><td><code>/home/student/docs/hesabat.txt</code></td><td><code>/</code> kökündən başlayır.</td></tr>
+<tr><td>Nisbi yol</td><td><code>Documents/hesabat.docx</code></td><td>Cari kataloqdan hesablanır.</td></tr>
+<tr><td>Yuxarı kataloq</td><td><code>../</code></td><td>Valideyn kataloqa keçidi bildirir.</td></tr>
+</tbody></table>
+<p>Windows yollarında ənənəvi olaraq <code>\</code>, UNIX/Linux sistemlərində isə <code>/</code> ayırıcısı işlədilir. Bəzi müasir API-lər hər iki formatı qəbul edə bilər, lakin imtahan sualında platformanın qaydasına diqqət yetir.</p>
+<h4>5.12. Fayl sistemlərinin müqayisəsi</h4>
+<table class="lesson-table"><thead><tr><th>Fayl sistemi</th><th>Əsas xüsusiyyət</th><th>İstifadə / məhdudiyyət</th></tr></thead><tbody>
+<tr><td><strong>FAT32</strong></td><td>Geniş uyğunluq; bir faylın maksimal ölçüsü 4 GiB−1 baytdır.</td><td>USB daşıyıcılarda uyğunluq üçün istifadə oluna bilər; böyük fayllar üçün məhdudiyyət var.</td></tr>
+<tr><td><strong>exFAT</strong></td><td>Fleş daşıyıcılar üçün nəzərdə tutulub, FAT32-nin 4 GiB fayl məhdudiyyətini aradan qaldırır.</td><td>USB və SD kartlarda böyük fayllar üçün uyğundur; jurnal sistemi deyil.</td></tr>
+<tr><td><strong>NTFS</strong></td><td>Jurnallaşdırma, icazələr, böyük həcm və Windows funksiyaları.</td><td>Windows sistem disklərində geniş istifadə olunur.</td></tr>
+<tr><td><strong>ext4</strong></td><td>Linux-da geniş yayılmış jurnallaşdırılan fayl sistemi.</td><td>Linux sistem və məlumat bölmələrində istifadə edilir.</td></tr>
+<tr><td><strong>APFS</strong></td><td>Apple platformaları üçün müasir fayl sistemi; şifrələmə və snapshot imkanları.</td><td>Yeni macOS və Apple cihazlarında istifadə olunur.</td></tr>
+</tbody></table>
+<p><strong>Jurnallaşdırma</strong> fayl sistemində dəyişikliklərin qeydini apararaq qəfil enerji kəsilməsi və ya sistem dayanması sonrası strukturun bərpasını asanlaşdıra bilər. Jurnal ehtiyat nüsxəni əvəz etmir və bütün məlumat itkisinin qarşısını almır.</p>
+<h4>5.13. Bölmə, formatlaşdırma və klaster</h4>
+<p><strong>Bölmə (partition)</strong> fiziki daşıyıcının məntiqi hissəsidir. Disk bir və ya bir neçə bölməyə ayrıla bilər. <strong>Formatlaşdırma</strong> bölmədə seçilmiş fayl sisteminin yaradılması prosesidir. Sürətli formatlaşdırma bütün sektorların üzərinə yazılmaya bilər, lakin mövcud fayl sistemi məlumatlarını yenidən qurur.</p>
+<p><strong>Klaster</strong> fayl sisteminin fayllara yer ayırmaq üçün istifadə etdiyi bir və ya bir neçə sektordan ibarət ayırma vahididir. Faylın ölçüsü klaster ölçüsündən kiçik olsa belə, diskdə ən azı bir klaster yer tuta bilər. Buna görə faylın məntiqi ölçüsü ilə diskdə tutduğu ölçü fərqlənə bilər.</p>
+<h4>5.14. Fayllar üzərində əsas əməliyyatlar</h4>
+<ul><li><strong>Yaratmaq:</strong> yeni fayl və ya kataloq formalaşdırmaq.</li><li><strong>Oxumaq və yazmaq:</strong> faylın məzmununu əldə etmək və ya dəyişmək.</li><li><strong>Kopyalamaq:</strong> mənbəni saxlayaraq əlavə nüsxə yaratmaq.</li><li><strong>Köçürmək:</strong> faylın yerini dəyişmək; eyni diskdə çox vaxt metadata əməliyyatı kimi sürətli ola bilər.</li><li><strong>Adını dəyişmək:</strong> faylın adını dəyişmək, məzmunu avtomatik çevirməmək.</li><li><strong>Silmək:</strong> fayl sisteminin kataloq qeydini və ayrılmış sahəni azad etməsi; bərpa imkanı sonrakı yazılardan asılıdır.</li><li><strong>Sıxlaşdırmaq:</strong> məlumatın təqdimatını dəyişərək tutduğu həcmi azaltmaq.</li></ul>
+<h4>5.15. İstifadəçi hesabları və giriş hüquqları</h4>
+<p>ƏS istifadəçiləri və qrupları identifikasiya edir, autentifikasiya edir və onların fayl, kataloq, proses və sistem parametrlərinə girişini məhdudlaşdırır. <strong>Standart istifadəçi</strong> gündəlik işləri məhdud hüquqlarla yerinə yetirir; <strong>administrator/root</strong> isə sistem səviyyəsində daha geniş səlahiyyətə malikdir.</p>
+<p>Ən az səlahiyyət prinsipi (Least Privilege) istifadəçiyə yalnız işi üçün zəruri hüquqların verilməsini tövsiyə edir. Oxuma, yazma, icra və dəyişdirmə hüquqları fayl və kataloq səviyyəsində fərqli təyin oluna bilər.</p>
+<h4>5.16. İmtahan üçün vacib fərqlər və praktik situasiyalar</h4>
+<ol><li>Proqram diskdə saxlanan təlimatlar toplusudur; proses həmin proqramın icra olunan nümunəsidir.</li><li>Kernel ƏS-in nüvəsidir; shell istifadəçi əmrlərini qəbul edən interfeysdir.</li><li>Ready vəziyyətində proses CPU gözləyir; Blocked vəziyyətində hadisə və ya I/O gözləyir.</li><li>Virtual yaddaş RAM-ın əvəzi və ya eyni sürətli yaddaş deyil.</li><li>FAT32-də bir faylın ölçü limiti 4 GiB−1 baytdır; exFAT bu məhdudiyyəti aradan qaldırır.</li><li>Fayl genişlənməsi format barədə ipucu verir, lakin faylın məzmununu qəti müəyyən etmir.</li><li>Tam yol kökdən başlayır, nisbi yol cari kataloqa əsaslanır.</li><li>NTFS və ext4 jurnallaşdırma xüsusiyyətinə malikdir; FAT32 və exFAT klassik mənada jurnallaşdırılan fayl sistemləri deyil.</li><li>Formatlaşdırma, bölmələmə və faylın silinməsi fərqli əməliyyatlardır.</li><li>Faylı kopyalamaq orijinalı saxlayır; köçürmək isə onun yerini dəyişir.</li></ol>
+<div class="lesson-callout"><strong>Yekun yoxlama:</strong> ƏS-in funksiyalarını, nüvə/örtük fərqini, proses vəziyyətlərini, virtual yaddaşı, fayl və kataloqları, tam/nisbi yolları və FAT32–exFAT–NTFS fərqlərini izah edə bilməlisən.</div>
+</div></details>
+<details class="lesson-detail quiz-detail"><summary>16 suallıq mövzu testi · Cavab və izahlarla</summary><div class="lesson-body"><p>Hər sualda bir düzgün cavab var. Testi tamamladıqdan sonra nəticəni yoxla.</p><div id="civilTopic5Quiz"></div><div class="quiz-actions"><button type="button" id="civilTopic5Check">Nəticəni yoxla</button><button type="button" id="civilTopic5Reset" class="secondary">Sıfırla</button></div><div id="civilTopic5Result" class="quiz-result" aria-live="polite"></div></div></details>
+</article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">06</span><h3>Microsoft Windows 11 Pro, 25H2</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Windows 11 interfeysi, pəncərələr, File Explorer, fayl əməliyyatları və Settings.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Desktop, Start Menu, Taskbar və Fluent dizaynı</li><li>Fayl, qovluq, qısayol və pəncərələr</li><li>Snap Layouts, çoxmonitorlu iş və Clipboard</li><li>File Explorer, axtarış maskaları (*, ?), Settings</li><li>Paint, Notepad və Xbox Game Bar</li></ul></details></article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">07</span><h3>Microsoft Word 2019</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Mətnin daxil edilməsi, redaktəsi, formatlaşdırılması, səhifə tərtibatı və obyektlər.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Ribbon, Quick Access Toolbar və Status Bar</li><li>Seçmə, köçürmə, Drag and Drop və Clipboard</li><li>Formatlaşdırma, üslublar və mövzular</li><li>Səhifə parametrləri, cədvəllər və obyektlər</li><li>Mündəricat, sənədin icmalı və tezaurus</li></ul></details></article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">08</span><h3>Microsoft Excel 2019</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Düsturlar, funksiyalar, verilənlərin təhlili, sıralama, süzgəc və yekun cədvəllər.</p><details><summary>Rəsmi proqramda göstərilən funksiya qrupları</summary><ul><li>Statistik: AVERAGE, COUNT, COUNTA, COUNTIF, MAX, MIN</li><li>Məntiqi: AND, OR, NOT, IF, TRUE, FALSE</li><li>Riyazi: ABS, FACT, POWER, PRODUCT, SUM</li><li>Mətn: LEFT, RIGHT, LEN, UPPER, LOWER, PROPER, TRIM, CONCAT, TEXTJOIN</li><li>Tarix-vaxt: DAYS, NETWORKDAYS.INTL, NOW, TODAY, WEEKDAY, WORKDAY, WORKDAY.INTL</li><li>Axtarış və istinad: TRANSPOSE</li></ul></details></article>
@@ -399,5 +492,31 @@ const letters="ABCD";
 host.innerHTML=qs.map((q,i)=>'<section class="quiz-question" data-q="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4>'+q.o.map((v,j)=>'<label class="quiz-option"><input type="radio" name="civilTopic4Q'+i+'" value="'+j+'"><span><b>'+letters[j]+'.</b> '+v+'</span></label>').join("")+'<div class="quiz-explanation" hidden></div></section>').join("");
 document.getElementById("civilTopic4Check").addEventListener("click",()=>{let score=0,answered=0;qs.forEach((q,i)=>{const card=host.querySelector('[data-q="'+i+'"]'),chosen=card.querySelector('input:checked'),box=card.querySelector(".quiz-explanation");if(chosen)answered++;const ok=chosen&&Number(chosen.value)===q.a;if(ok)score++;box.hidden=false;box.className="quiz-explanation "+(ok?"correct":"incorrect");box.innerHTML="<b>"+(ok?"Düzgün":"Doğru cavab: "+letters[q.a])+".</b> "+q.e;});document.getElementById("civilTopic4Result").textContent="Nəticə: "+score+" / "+qs.length+" · Cavablandırılıb: "+answered+" / "+qs.length;});
 document.getElementById("civilTopic4Reset").addEventListener("click",()=>{host.querySelectorAll("input").forEach(x=>x.checked=false);host.querySelectorAll(".quiz-explanation").forEach(x=>{x.hidden=true;x.textContent="";x.className="quiz-explanation";});document.getElementById("civilTopic4Result").textContent="";});
+})();
+</script><script>
+(function(){
+const host=document.getElementById("civilTopic5Quiz");if(!host)return;
+const qs=[
+{q:"Əməliyyat sisteminin əsas təyinatı hansıdır?",o:["Yalnız mətn redaktəsi","Aparat resurslarını idarə etmək və proqramlara mühit yaratmaq","Yalnız internetə qoşulmaq","Yalnız faylları sıxlaşdırmaq"],a:1,e:"ƏS resursları idarə edir, tətbiqlərə xidmət göstərir və istifadəçi interfeysi yaradır."},
+{q:"ƏS-in mərkəzi hissəsi necə adlanır?",o:["Shell","Kernel","Browser","Compiler"],a:1,e:"Kernel proses, yaddaş və qurğu idarəetməsinin əsas mexanizmlərini təmin edir."},
+{q:"İstifadəçi əmrlərini qəbul edib şərh edən komponent hansıdır?",o:["Shell","RAM","BIOS batareyası","Fayl genişlənməsi"],a:0,e:"Shell əmrləri qəbul edən və ƏS xidmətlərinə ötürən örtükdür."},
+{q:"İcra olunmağa hazır olan, lakin CPU gözləyən proses hansı vəziyyətdədir?",o:["Blocked","Terminated","Ready","New"],a:2,e:"Ready proses icraya hazırdır və prosessor vaxtı gözləyir."},
+{q:"Diskdən oxuma əməliyyatının tamamlanmasını gözləyən proses adətən hansı vəziyyətdədir?",o:["Running","Blocked","Ready","Terminated"],a:1,e:"Giriş-çıxış hadisəsini gözləyən proses bloklanmış vəziyyətdə olur."},
+{q:"Proqram və proses arasındakı düzgün fərq hansıdır?",o:["Eyni anlayışdır","Proqram icra olunan nümunədir, proses fayldır","Proqram təlimatlar toplusudur, proses onun icra nümunəsidir","Proses yalnız diskdə olur"],a:2,e:"Proqram passiv təlimatlar toplusudur; proses icra vəziyyəti və resursları olan nümunədir."},
+{q:"Virtual yaddaş nəyi təmin edir?",o:["RAM-ı fiziki olaraq artırır","Proseslərə virtual ünvan fəzası və disk dəstəkli yaddaş mexanizmi verir","CPU tezliyini artırır","SSD-ni RAM-a çevirir"],a:1,e:"Virtual yaddaş məntiqi ünvan fəzası yaradır; diskdəki səhifələmə RAM-dan xeyli yavaşdır."},
+{q:"Linux hansı sistem ailəsinə aiddir?",o:["UNIX-əbənzər","MS-DOS əlavəsi","Yalnız mobil iOS","Yalnız firmware"],a:0,e:"Linux UNIX-əbənzər əməliyyat sistemi nüvəsidir və müxtəlif distributivlərdə təqdim olunur."},
+{q:"Fayl sistemi nəyi müəyyən edir?",o:["Monitorun rəngini","Fayl və kataloqların saxlanma, adlandırma və müraciət qaydalarını","CPU nüvələrinin sayını","Şəbəkə kabelinin uzunluğunu"],a:1,e:"Fayl sistemi faylların təşkili, metadata, boş sahə və giriş mexanizmlərini müəyyən edir."},
+{q:"FAT32-də bir faylın maksimal ölçüsü təxminən nə qədərdir?",o:["2 GB","4 GiB−1 bayt","16 TiB","Məhdudiyyətsiz"],a:1,e:"FAT32-də bir faylın ölçüsü 4 GiB−1 baytı keçə bilməz."},
+{q:"FAT32-nin 4 GiB fayl məhdudiyyətini aradan qaldıran fleş-yaddaş yönümlü fayl sistemi hansıdır?",o:["exFAT","FAT12","ISO 9660"," ext2"],a:0,e:"exFAT fleş daşıyıcılar üçün hazırlanıb və FAT32-nin 4 GiB fayl limitini aradan qaldırır."},
+{q:"Windows sistem disklərində geniş istifadə olunan, jurnallaşdırmanı dəstəkləyən fayl sistemi hansıdır?",o:["FAT32","NTFS","exFAT","FAT12"],a:1,e:"NTFS Windows sistem disklərində geniş yayılıb və jurnal, icazələr kimi imkanları dəstəkləyir."},
+{q:"Tam yolun xüsusiyyəti hansıdır?",o:["Cari kataloqdan hesablanır","Kök kataloqdan başlayaraq ünvanı göstərir","Yalnız fayl adını göstərir","Həmişə genişlənmədən ibarətdir"],a:1,e:"Tam yol faylın kök kataloqdan başlayaraq yerləşməsini göstərir."},
+{q:"Nisbi yolda ../ işarəsi adətən nəyi bildirir?",o:["Kök kataloqu","Valideyn kataloqu","Faylın genişlənməsini","Gizli faylı"],a:1,e:"../ cari kataloqun bir üst səviyyəsinə keçidi bildirir."},
+{q:"Faylın adını .txt-dən .jpg-yə dəyişmək nəyi təmin edir?",o:["Məzmunu avtomatik şəkilə çevirir","Disk bölməsini dəyişir","Yalnız adı/uzantını dəyişir, məzmunu çevirmir","Faylı mütləq sıxlaşdırır"],a:2,e:"Genişlənmənin dəyişdirilməsi faylın daxili formatını çevirmir."},
+{q:"Eyni faylın ikinci nüsxəsini yaradıb orijinalı saxlamaq hansı əməliyyatdır?",o:["Köçürmək","Kopyalamaq","Formatlaşdırmaq","Bölmələmək"],a:1,e:"Kopyalama əməliyyatı mənbəni saxlayaraq əlavə nüsxə yaradır."}
+];
+const L="ABCD";
+host.innerHTML=qs.map((q,i)=>'<section class="quiz-question" data-q="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4>'+q.o.map((v,j)=>'<label class="quiz-option"><input type="radio" name="civilTopic5Q'+i+'" value="'+j+'"><span><b>'+L[j]+'.</b> '+v+'</span></label>').join("")+'<div class="quiz-explanation" hidden></div></section>').join("");
+document.getElementById("civilTopic5Check").addEventListener("click",()=>{let score=0,answered=0;qs.forEach((q,i)=>{const c=host.querySelector('[data-q="'+i+'"]'),v=c.querySelector('input:checked'),e=c.querySelector(".quiz-explanation");if(v)answered++;const ok=v&&Number(v.value)===q.a;if(ok)score++;e.hidden=false;e.className="quiz-explanation "+(ok?"correct":"incorrect");e.innerHTML="<b>"+(ok?"Düzgün":"Doğru cavab: "+L[q.a])+".</b> "+q.e;});document.getElementById("civilTopic5Result").textContent="Nəticə: "+score+" / "+qs.length+" · Cavablandırılıb: "+answered+" / "+qs.length;});
+document.getElementById("civilTopic5Reset").addEventListener("click",()=>{host.querySelectorAll("input").forEach(x=>x.checked=false);host.querySelectorAll(".quiz-explanation").forEach(x=>{x.hidden=true;x.textContent="";x.className="quiz-explanation";});document.getElementById("civilTopic5Result").textContent="";});
 })();
 </script></body></html>
