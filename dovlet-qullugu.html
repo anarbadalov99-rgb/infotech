@@ -12,7 +12,7 @@
 
 .lesson-detail{margin-top:12px;border-top:1px solid #ffffff20;padding-top:10px}.lesson-detail>summary{cursor:pointer;color:#d7f3fb;font-weight:800}.lesson-body{padding:10px 0 2px}.lesson-body h4{margin:20px 0 7px;color:#bcecf5;font-size:1rem}.lesson-body ul,.lesson-body ol{padding-left:22px;color:var(--muted)}.lesson-body li{margin:5px 0}.lesson-body p{font-size:.94rem}.lesson-body code{color:#a5e6f2;background:#071321;padding:2px 5px;border-radius:5px}.lesson-callout{padding:13px 15px;margin:14px 0;border-left:3px solid var(--cyan);border-radius:8px;background:#0b2034;color:#d9eaf4;font-size:.92rem}.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.process-grid div{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b2034}.process-grid b,.process-grid span{display:block}.process-grid b{color:var(--cyan);margin-bottom:5px}.process-grid span{font-size:.85rem;color:var(--muted)}.lesson-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem}.lesson-table th,.lesson-table td{padding:9px;border:1px solid var(--line);text-align:left}.lesson-table th{background:#123047;color:#dff7ff}.quiz-question{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#0b1d30}.quiz-question h4{margin:0 0 10px;color:var(--text)}.quiz-option{display:flex;gap:9px;padding:8px 10px;margin:6px 0;border:1px solid #29465f;border-radius:8px;cursor:pointer;color:var(--muted);font-size:.9rem}.quiz-option:has(input:checked){border-color:var(--cyan);background:#123348}.quiz-option input{accent-color:var(--cyan);margin-top:4px}.quiz-explanation{margin-top:9px;padding:9px 11px;border-radius:8px;font-size:.88rem}.quiz-explanation.correct{background:#10392f;color:#a9edc8}.quiz-explanation.incorrect{background:#3b2630;color:#ffd0d5}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.quiz-actions button{border:1px solid #277f9a;border-radius:9px;padding:10px 15px;background:#087f9c;color:white;font-weight:750;cursor:pointer}.quiz-actions button.secondary{background:#10243a;border-color:#41627c;color:var(--text)}.quiz-result{font-weight:850;color:var(--cyan);margin-top:10px}
 @media(max-width:680px){.process-grid{grid-template-columns:repeat(2,1fr)}.lesson-table{font-size:.82rem}.lesson-table th,.lesson-table td{padding:7px}}
-</style>
+.topic-top[role="button"]{cursor:pointer}.topic-top[role="button]:focus-visible{outline:2px solid #7dd3fc;outline-offset:4px;border-radius:8px}</style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">Info<span>Tech</span></a></div></header>
@@ -37,9 +37,9 @@
 <div class="section-head"><div><div class="tag">Rəsmi proqramın strukturu</div><h2 id="topic-title">16 mövzulu tədris xəritəsi</h2></div><p>Hər mövzu üçün nəzəri izah, addım-addım nümunələr, praktiki tapşırıqlar və izahlı testlər hazırlanacaq.</p></div>
 <div class="filterbar"><label for="groupFilter">Mövzuları qrupa görə göstər:</label><select id="groupFilter"><option value="ALL">Bütün qruplar</option><option value="AB">AB</option><option value="AC">AC</option><option value="BA">BA</option><option value="BB">BB</option></select><span class="filter-summary" id="filterSummary" aria-live="polite">16 bölmə göstərilir</span></div>
 <div class="topics" id="topicGrid">
-<article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">01</span><h3>İnformatika və onun əsas anlayışları</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>İnformasiya, verilən və bilik; informasiya prosesləri, kodlaşdırma və ölçü vahidləri.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>İnformatika, predmeti və tərkib hissələri</li><li>İnformasiyanın xassələri, formaları və növləri</li><li>ASCII və Unicode, müxtəlif tip informasiyanın kodlaşdırılması</li>
+<article class="topic" data-groups="AB AC BA BB"><div class="topic-top" role="button" tabindex="0" aria-expanded="false" aria-label="1-ci mövzunun materialını aç və ya bağla"><span class="num">01</span><h3>İnformatika və onun əsas anlayışları</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>İnformasiya, verilən və bilik; informasiya prosesləri, kodlaşdırma və ölçü vahidləri.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>İnformatika, predmeti və tərkib hissələri</li><li>İnformasiyanın xassələri, formaları və növləri</li><li>ASCII və Unicode, müxtəlif tip informasiyanın kodlaşdırılması</li>
 </ul></details>
-<details class="lesson-detail" open><summary>Geniş dərs materialı · Nəzəriyyə və nümunələr</summary><div class="lesson-body">
+<details class="lesson-detail"><summary>Geniş dərs materialı · Nəzəriyyə və nümunələr</summary><div class="lesson-body">
 <h4>1.1. İnformatika elmi, predmeti və vəzifələri</h4>
 <p><strong>İnformatika</strong> informasiyanın alınması, toplanması, saxlanması, emalı, ötürülməsi və istifadəsinin qanunauyğunluqlarını, metodlarını və vasitələrini öyrənən elmi sahədir. Kompüter elmi və informasiya texnologiyaları ilə sıx bağlıdır, lakin yalnız kompüterdən istifadə bacarığı ilə məhdudlaşmır.</p>
 <p>Əsas vəzifələrinə informasiya proseslərinin araşdırılması, informasiyanın təqdim edilməsi və kodlaşdırılması üsullarının işlənməsi, informasiya sistemlərinin qurulması, emal alqoritmləri və texniki-proqram vasitələrinin səmərəli istifadəsi daxildir.</p>
@@ -76,8 +76,8 @@
 </div></details>
 <details class="lesson-detail quiz-detail"><summary>10 suallıq mövzu testi · Cavab və izahlarla</summary><div class="lesson-body"><p>Sualları cavablandır, sonra “Nəticəni yoxla” düyməsinə bas. Test 1-ci mövzunu əhatə edir.</p><div id="civilTopic1Quiz"></div><div class="quiz-actions"><button type="button" id="civilTopic1Check">Nəticəni yoxla</button><button type="button" id="civilTopic1Reset" class="secondary">Sıfırla</button></div><div id="civilTopic1Result" class="quiz-result" aria-live="polite"></div></div></details>
 </article>
-<article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">02</span><h3>Kompüter və onun texniki təminatı (Hardware)</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>EHM-in inkişafı, kompüter arxitekturası, əsas qurğular, yaddaş və periferiya.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>EHM nəsilləri və təsnifatı</li><li>Prosessor, ana plata və kompüterin xarakteristikaları</li><li>Daxili və xarici yaddaş qurğuları</li><li>Daxiletmə, xaricetmə və kommunikasiya qurğuları</li></ul></details>
-<details class="lesson-detail" open><summary>Geniş dərs materialı · Nəzəriyyə və praktika</summary><div class="lesson-body">
+<article class="topic" data-groups="AB AC BA BB"><div class="topic-top" role="button" tabindex="0" aria-expanded="false" aria-label="2-ci mövzunun materialını aç və ya bağla"><span class="num">02</span><h3>Kompüter və onun texniki təminatı (Hardware)</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>EHM-in inkişafı, kompüter arxitekturası, əsas qurğular, yaddaş və periferiya.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>EHM nəsilləri və təsnifatı</li><li>Prosessor, ana plata və kompüterin xarakteristikaları</li><li>Daxili və xarici yaddaş qurğuları</li><li>Daxiletmə, xaricetmə və kommunikasiya qurğuları</li></ul></details>
+<details class="lesson-detail"><summary>Geniş dərs materialı · Nəzəriyyə və praktika</summary><div class="lesson-body">
 <h4>2.1. Kompüter və aparat təminatı</h4>
 <p><strong>Kompüter</strong> proqram üzrə verilənləri qəbul edən, emal edən, saxlayan və nəticəni təqdim edən elektron sistemdir. <strong>Hardware</strong> onun fiziki komponentləri, <strong>software</strong> isə proqram təminatıdır. Kompüter sistemi bu komponentlərlə yanaşı istifadəçi və iş prosedurlarını da əhatə edir.</p>
 <p>Əsas iş ardıcıllığı giriş → emal → çıxışdır. Yaddaş verilənləri müvəqqəti və ya uzunmüddətli qoruyur, kommunikasiya qurğuları isə digər sistemlərlə mübadiləni təmin edir.</p>
@@ -757,4 +757,21 @@ host.innerHTML=qs.map((q,i)=>'<section class="quiz-question" data-q="'+i+'"><h4>
 document.getElementById("civilTopic8Check").addEventListener("click",()=>{let score=0,answered=0;qs.forEach((q,i)=>{const c=host.querySelector('[data-q="'+i+'"]'),v=c.querySelector('input:checked'),e=c.querySelector(".quiz-explanation");if(v)answered++;const ok=v&&Number(v.value)===q[2];if(ok)score++;e.hidden=false;e.className="quiz-explanation "+(ok?"correct":"incorrect");e.innerHTML="<b>"+(ok?"Düzgün":"Doğru cavab: "+letters[q[2]])+".</b> "+q[3];});document.getElementById("civilTopic8Result").textContent="Nəticə: "+score+" / "+qs.length+" · Cavablandırılıb: "+answered+" / "+qs.length;});
 document.getElementById("civilTopic8Reset").addEventListener("click",()=>{host.querySelectorAll("input").forEach(x=>x.checked=false);host.querySelectorAll(".quiz-explanation").forEach(x=>{x.hidden=true;x.textContent="";x.className="quiz-explanation";});document.getElementById("civilTopic8Result").textContent="";});
 })();
+</script><script>
+document.querySelectorAll('#topicGrid .topic').forEach(function(topic){
+  const heading=topic.querySelector('.topic-top[role="button"]');
+  const material=topic.querySelector('details.lesson-detail:not(.quiz-detail)');
+  if(!heading||!material)return;
+  function toggleMaterial(){
+    material.open=!material.open;
+    heading.setAttribute('aria-expanded',String(material.open));
+  }
+  heading.addEventListener('click',toggleMaterial);
+  heading.addEventListener('keydown',function(event){
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMaterial();}
+  });
+  material.addEventListener('toggle',function(){
+    heading.setAttribute('aria-expanded',String(material.open));
+  });
+});
 </script></body></html>
