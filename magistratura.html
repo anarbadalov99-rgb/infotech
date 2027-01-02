@@ -220,7 +220,11 @@
 <p>Formalar məlumat daxil etmə və baxış üçün istifadəçi interfeysidir. Hesabatlar isə əsasən ekranda baxış və çap üçün hazırlanır. Formanın özü məlumatın əsas saxlanma yeri deyil; məlumat cədvəldə saxlanılır.</p></section>
 <section class="access-course-lesson"><span class="access-course-kicker">İnteraktiv praktika</span><h4>Kortej və domen sayını hesabla</h4><p>Cədvəldə sətir və sütun sayını daxil et. Nəticədə kortej və domen sayını müəyyən et.</p><div class="access-dimensions-lab"><label for="access-rows">Sətirlərin sayı</label><input id="access-rows" type="number" min="1" max="1000" value="3"><label for="access-columns">Sütunların sayı</label><input id="access-columns" type="number" min="1" max="1000" value="5"><button type="button" id="access-dimensions-calc">Hesabla</button><p id="access-dimensions-result" aria-live="polite">3 kortej və 5 domen.</p></div>
 </section>
-<section class="access-course-lesson"><span class="access-course-kicker">DİM formatında mövzu yoxlaması</span><h4>Access 2019 — 10 suallıq test</h4><div class="access-quiz-progress"><span id="access-quiz-progress"></span></div><p id="access-quiz-count">Sual 1 / 10</p><div id="access-quiz-question"></div><div id="access-quiz-options" class="access-quiz-options"></div><p id="access-quiz-feedback" aria-live="polite"></p><div class="access-quiz-controls"><button type="button" id="access-quiz-next" disabled>Növbəti sual</button><button type="button" id="access-quiz-restart" hidden>Yenidən başla</button></div><p id="access-quiz-score"></p></section>
+<section class="access-course-lesson"><section class="access-course-lesson"><span class="access-course-kicker">DİM üslubu · uyğunluğu müəyyən et</span><h4>Access obyektlərini funksiyaları ilə əlaqələndir</h4>
+<div class="access-match-row"><label for="access-match-query">Queries</label><select id="access-match-query"><option value="">Funksiya seç</option><option value="a">Verilənləri seçir və emal edir</option><option value="b">Verilənləri cədvəldə saxlayır</option><option value="c">Verilənlərin daxil edilməsi və baxışı üçün interfeys yaradır</option></select></div>
+<div class="access-match-row"><label for="access-match-table">Tables</label><select id="access-match-table"><option value="">Funksiya seç</option><option value="a">Verilənləri seçir və emal edir</option><option value="b">Verilənləri cədvəldə saxlayır</option><option value="c">Verilənlərin daxil edilməsi və baxışı üçün interfeys yaradır</option></select></div>
+<div class="access-match-row"><label for="access-match-form">Forms</label><select id="access-match-form"><option value="">Funksiya seç</option><option value="a">Verilənləri seçir və emal edir</option><option value="b">Verilənləri cədvəldə saxlayır</option><option value="c">Verilənlərin daxil edilməsi və baxışı üçün interfeys yaradır</option></select></div>
+<button type="button" id="access-match-check">Uyğunluğu yoxla</button><p id="access-match-result" aria-live="polite">Hər obyekt üçün uyğun funksiyanı seç.</p></section><span class="access-course-kicker">DİM formatında mövzu yoxlaması</span><h4>Access 2019 — 10 suallıq test</h4><div class="access-quiz-progress"><span id="access-quiz-progress"></span></div><p id="access-quiz-count">Sual 1 / 10</p><div id="access-quiz-question"></div><div id="access-quiz-options" class="access-quiz-options"></div><p id="access-quiz-feedback" aria-live="polite"></p><div class="access-quiz-controls"><button type="button" id="access-quiz-next" disabled>Növbəti sual</button><button type="button" id="access-quiz-restart" hidden>Yenidən başla</button></div><p id="access-quiz-score"></p></section>
 </div></details>
 <details id="master-topic-05-plan" class="dim-topic master-topic">
 <summary>05 · İnformatika və onun əsas anlayışları <span class="lesson-ready status-ready">2 geniş dərs · izahlı praktika</span></summary>
@@ -2078,6 +2082,14 @@ document.querySelectorAll("[data-wall]").forEach(b=>b.addEventListener("click",(
 const s=document.getElementById("netw-not-protocol"),b=document.getElementById("netw-not-protocol-check"),r=document.getElementById("netw-not-protocol-result");
 if(!s||!b||!r)return;
 b.addEventListener("click",()=>{r.textContent=!s.value?"Əvvəlcə cavab seç.":s.value==="isdn"?"Düzgün cavab: ISDN. SMTP məktub göndərir, POP3 məktub qəbul edir, FTP fayl ötürür, TCP/IP isə protokol ailəsidir. ISDN rəqəmsal rabitə şəbəkəsi/qoşulma texnologiyasıdır, protokol deyil.":"Bu seçim protokoldur. ISDN-i seç: o, protokol deyil, rəqəmsal rabitə şəbəkəsi texnologiyasıdır.";});
+})();
+</script>
+<script>
+(function(){
+const ids=["access-match-query","access-match-table","access-match-form"],answers=["a","b","c"];
+const b=document.getElementById("access-match-check"),r=document.getElementById("access-match-result");
+if(!b||!r)return;
+b.addEventListener("click",()=>{const v=ids.map(id=>document.getElementById(id).value),missing=v.filter(x=>!x).length;if(missing){r.textContent="Bütün üç uyğunluğu seç. Boş qalan: "+missing+".";return;}const score=v.reduce((n,x,i)=>n+(x===answers[i]?1:0),0);r.textContent="Nəticə: "+score+" / 3. "+(score===3?"Bütün uyğunluqlar doğrudur.":"Səhv cavabları yenidən nəzərdən keçir.")+" Queries verilənləri seçir və emal edir; Tables məlumatı saxlayır; Forms məlumat daxil etmək və ona baxmaq üçün interfeysdir.";});
 })();
 </script>
 </body></html>
