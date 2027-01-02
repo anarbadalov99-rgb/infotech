@@ -353,6 +353,25 @@
     .master-syllabus .master-topic>ul{padding:0 22px 15px 39px;margin:0}
     .master-syllabus .master-topic>ul li{line-height:1.55}
     @media(max-width:600px){.master-syllabus .master-topic>summary{padding:15px;min-height:56px}.master-syllabus .master-topic>ul{padding:0 17px 14px 34px}}
+    /* Magistratura: vahid mövzu və dərs accordion görünüşü */
+    .master-syllabus .master-topic>summary{font-size:.96rem;line-height:1.45}
+    .master-syllabus .master-topic>summary .lesson-ready{flex:0 0 auto;margin-left:auto}
+    .master-syllabus .master-topic>summary:hover{color:#bff7ff}
+    .master-syllabus .master-topic>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px;border-radius:10px}
+    .master-lesson-entry{margin:10px 16px 14px 20px;border-color:rgba(88,217,239,.18);border-left:3px solid rgba(88,217,239,.42);background:rgba(5,16,29,.28);transition:border-color .2s,background .2s}
+    .master-lesson-entry:hover{border-color:rgba(88,217,239,.42);background:rgba(56,213,232,.045)}
+    .master-lesson-entry[open]{border-color:rgba(88,217,239,.48);background:rgba(56,213,232,.055)}
+    .master-lesson-entry>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;line-height:1.5}
+    .master-lesson-entry>summary:hover{color:#bff7ff}
+    .master-lesson-entry>summary .lesson-ready{margin-left:auto}
+    .master-lesson-entry[open]>summary{padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,.12)}
+    .master-lesson-entry[open]>.master-lesson{padding-top:16px}
+    .master-lesson-entry .master-lesson-head{margin-bottom:16px}
+    @media(max-width:600px){
+      .master-lesson-entry{margin:9px 10px 12px 12px;padding:0 11px}
+      .master-lesson-entry>summary{padding:12px 1px;font-size:.88rem}
+      .master-syllabus .master-topic>summary .lesson-ready,.master-lesson-entry>summary .lesson-ready{margin-left:0}
+    }
 
 </style>
 </head>
