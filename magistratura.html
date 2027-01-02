@@ -793,7 +793,7 @@ b ← temp</code></pre>
 <tr><td>Microsoft Word</td><td>Tətbiqi</td><td>Mətn sənədləri hazırlamaq üçündür.</td></tr>
 <tr><td>Microsoft Excel</td><td>Tətbiqi</td><td>Cədvəl, hesablamalar və verilənlərin təhlili üçündür.</td></tr>
 <tr><td>Verilənlər bazasının idarəetmə sistemi</td><td>Tətbiqi</td><td>Verilənlər bazasını yaratmaq və idarə etmək üçündür.</td></tr>
-<tr><td>Python IDE</td><td>İnstrumental</td><td>Kodun yazılması, icrası və sazlanmasına kömək edir.</td></tr>
+<tr><td>Pascal IDE</td><td>İnstrumental</td><td>Kodun yazılması, icrası və sazlanmasına kömək edir.</td></tr>
 <tr><td>Antivirus</td><td>Sistem / xidməti</td><td>Sistemin təhlükəsizliyini qorumağa xidmət edir.</td></tr>
 </tbody></table>
 
@@ -830,7 +830,7 @@ b ← temp</code></pre>
 <table class="master-table"><thead><tr><th>Səviyyə</th><th>Xüsusiyyət</th><th>Nümunə / izah</th></tr></thead><tbody>
 <tr><td>Maşın dili</td><td>Prosessorun birbaşa başa düşdüyü ikilik və ya prosessora xas əmrlər.</td><td>Əmrlər konkret prosessor arxitekturasından asılıdır.</td></tr>
 <tr><td>Assembler dili</td><td>Maşın əmrlərinə uyğun mnemonik işarələrdən istifadə edir.</td><td><code>MOV</code>, <code>ADD</code> kimi əmrlər; assembler vasitəsilə maşın koduna çevrilir.</td></tr>
-<tr><td>Yüksək səviyyəli dillər</td><td>İnsan düşüncəsinə daha yaxın, abstraksiyası yüksək sintaksisə malikdir.</td><td>Python, C, C++, Java, C#, Pascal və s.</td></tr>
+<tr><td>Yüksək səviyyəli dillər</td><td>İnsan düşüncəsinə daha yaxın, abstraksiyası yüksək sintaksisə malikdir.</td><td>Pascal, C, C++, BASIC, Java və s.</td></tr>
 </tbody></table>
 <p>Yüksək səviyyəli dil proqramçının məhsuldarlığını və kodun oxunaqlığını artıra bilər. Lakin maşın koduna çevrilmə və icra üsulu dilin özündən və konkret reallaşdırmadan asılıdır.</p>
 <h4>3. Translyator nədir?</h4>
@@ -1928,9 +1928,9 @@ const qs=[
 ["Poçt qutusunun serverdə saxlanaraq sinxron idarəsi ilə daha çox əlaqəli protokol hansıdır?",["IMAP","HTTP","DHCP","ARP"],0,"IMAP məktubların serverdə saxlanaraq müxtəlif cihazlarda sinxron idarəsinə imkan verir."],
 ["POP3 əsasən nə üçün istifadə olunur?",["Domeni IP-yə çevirmək","Poçt serverindən məktubları almaq","Veb-səhifə dizayn etmək","Şəbəkə marşrutu seçmək"],1,"POP3 elektron məktubları poçt serverindən almaq üçün istifadə olunur."],
 ["Fayl ötürülməsi ilə ənənəvi əlaqəli protokol hansıdır?",["FTP","DNS","SMTP","ICMP"],0,"FTP faylların ötürülməsi üçün nəzərdə tutulub."],
-["IP-telefoniya hansı qısaltma ilə tanınır?",["VPN","VoIP","HTML","URL"],1,"VoIP səsli rabitənin IP şəbəkələri üzərindən ötürülməsidir."],
+["IP-telefoniya hansı qısaltma ilə tanınır?",["VPN","VoIP","HTTP","URL"],1,"VoIP səsli rabitənin IP şəbəkələri üzərindən ötürülməsidir."],
 ["HTTPS olan sayt haqqında hansı fikir doğrudur?",["Məzmunu mütləq doğrudur","Bağlantı TLS ilə qoruna bilər, amma məzmun yenə yoxlanmalıdır","Sayt mütləq dövlətə məxsusdur","Sayt virusdan tam qorunur"],1,"Şifrəli bağlantı məxfiliyə və bütövlüyə kömək edir, lakin saytın dürüstlüyünü təsdiqləmir."],
-["Aşağıdakılardan hansı internetə qoşulma texnologiyasıdır?",["Fiber-optik bağlantı","JPEG","HTML","IMAP"],0,"Fiber-optik bağlantı internetə çıxış texnologiyalarından biridir."]
+["Aşağıdakılardan hansı internetə qoşulma texnologiyasıdır?",["Fiber-optik bağlantı","JPEG","DNS","IMAP"],0,"Fiber-optik bağlantı internetə çıxış texnologiyalarından biridir."]
 ];
 let qi=0,score=0,answered=false;
 function render(){answered=false;$("inet-count").textContent="Sual "+(qi+1)+" / "+qs.length;$("inet-progress").style.width=(qi/qs.length*100)+"%";$("inet-question").textContent=qs[qi][0];$("inet-options").innerHTML="";qs[qi][1].forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.textContent=String.fromCharCode(65+i)+") "+v;b.addEventListener("click",()=>answer(i));$("inet-options").appendChild(b);});$("inet-feedback").textContent="";$("inet-next").disabled=true;$("inet-next").hidden=false;$("inet-restart").hidden=true;$("inet-score").textContent="";}
