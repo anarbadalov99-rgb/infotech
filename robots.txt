@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anarbadalov99-rgb.github.io/infotech/sitemap.xml
