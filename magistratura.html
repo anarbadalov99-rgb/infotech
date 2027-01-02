@@ -159,6 +159,15 @@
 <details class="master-lesson-entry"><summary>Dərs 05.2 · İnformasiyanın kodlaşdırılması, ölçülməsi və say sistemləri</summary>
 <section class="master-lesson" id="master-lesson-05-02">
 <div class="master-lesson-head"><div><span class="dim-tag">Hesablama və çevirmə dərsi</span><h3>Kodlaşdırma, informasiya həcmi və say sistemləri</h3><p>İkilik kod, simvol və mətn həcmi, informasiya vahidləri, mövqeli və mövqesiz sistemlər, ikilik, səkkizlik, onluq və onaltılıq sistemlərdə çevirmələr və hesab əməliyyatları.</p></div><span class="course-level">Dərs 2 / 2</span></div>
+<div class="master-visual-card" id="number-system-visual">
+ <div class="master-visual-heading"><span class="dim-tag">DİM mövzu 1 · İnformasiyanın kodlaşdırılması və say sistemləri</span><h4>İkilik ədədi mərtəbələr üzrə təhlil et</h4><p>Hər rəqəmin mövqeyi 2-nin qüvvətinə uyğundur. Rəqəmi həmin mərtəbənin çəkisinə vur və nəticələri topla.</p></div>
+ <div class="number-place-grid" aria-label="101101 ikilik ədədinin mərtəbə cədvəli">
+  <div class="number-place"><span>Rəqəm</span><b>1</b><small>× 32</small><strong>32</strong></div><div class="number-place"><span>Rəqəm</span><b>0</b><small>× 16</small><strong>0</strong></div><div class="number-place"><span>Rəqəm</span><b>1</b><small>× 8</small><strong>8</strong></div><div class="number-place"><span>Rəqəm</span><b>1</b><small>× 4</small><strong>4</strong></div><div class="number-place"><span>Rəqəm</span><b>0</b><small>× 2</small><strong>0</strong></div><div class="number-place"><span>Rəqəm</span><b>1</b><small>× 1</small><strong>1</strong></div>
+ </div>
+ <div class="number-place-result"><span>101101₂ = 32 + 8 + 4 + 1 =</span><strong>45₁₀</strong></div>
+ <div class="number-conversion-visual"><div><b>İkilik → səkkizlik</b><p>110 101₂ → 6 5 → <strong>65₈</strong></p></div><div><b>İkilik → onaltılıq</b><p>0011 0101₂ → 3 5 → <strong>35₁₆</strong></p></div></div>
+ <div class="office-check"><label for="numberSystemQuestion">DİM tipli çalışma: 110101₂ ədədinin onluq qarşılığı hansıdır?</label><div class="office-answer-row"><select id="numberSystemQuestion"><option value="">Cavab seç</option><option value="51">51</option><option value="53">53</option><option value="49">49</option><option value="55">55</option></select><button type="button" class="lab-btn" id="checkNumberSystem">Yoxla</button></div><p id="numberSystemFeedback" class="office-feedback" aria-live="polite">Mərtəbə çəkilərindən istifadə et: 32 + 16 + 4 + 1.</p></div>
+</div>
 <div class="master-lesson-grid">
 <details open><summary>1. Kodlaşdırma nədir?</summary><p><strong>Kodlaşdırma</strong> informasiyanın müəyyən qayda ilə simvollar, işarələr və ya bitlər ardıcıllığı şəklində təqdim edilməsidir. <strong>Əks-kodlaşdırma</strong> (dekodlaşdırma) kodun ilkin məzmununun bərpa edilməsidir. Kodlaşdırma qaydası göndərən və qəbul edən tərəf üçün eyni olmalıdır.</p><p>Kompüterdə verilənlərin ən kiçik vahidi <strong>bit</strong>-dir. Bit yalnız 0 və ya 1 qiyməti alır. 8 bit bir bayt təşkil edir. İkilik kodlaşdırma elektron qurğuların iki sabit vəziyyəti etibarlı fərqləndirə bilməsi ilə əlaqədardır.</p></details>
 <details><summary>2. İnformasiya miqdarı və əlifba gücü</summary><p>Əlifbada N müxtəlif simvol olduqda, bərabər ehtimallı simvollar üçün bir simvolun informasiya miqdarı Hartli düsturu ilə hesablanır: <strong>i = log₂N bit</strong>. Sabit uzunluqlu ikilik kodda N simvolu kodlaşdırmaq üçün lazım olan minimum tam bit sayı <strong>k = ⌈log₂N⌉</strong>-dir.</p><div class="master-example">N=32 olduqda log₂32=5 bit. N=30 olduqda log₂30 təxminən 4,91 olduğuna görə 5 bit tələb olunur; çünki 4 bit yalnız 16 kod verir, 5 bit isə 32 kod verir.</div><p>Bu düstur bərabər ehtimallı simvolların informasiya miqdarı üçündür. Ehtimallar fərqli olduqda orta informasiya miqdarı üçün Şennon entropiyası anlayışı istifadə olunur.</p></details>
@@ -954,6 +963,16 @@ vlan 20
  }));
  const ab=document.getElementById('checkAccessObject'),aq=document.getElementById('accessQuestion'),af=document.getElementById('accessFeedback');
  if(ab&&aq&&af)ab.addEventListener('click',()=>{af.textContent=!aq.value?'Əvvəlcə obyekt seç.':aq.value==='Forms'?'Doğrudur! Forms məlumat daxil etmə və redaktə interfeysidir.':'Düzgün cavab Forms-dur. Formlar istifadəçi üçün rahat məlumat daxil etmə vasitəsidir.';af.dataset.state=aq.value?(aq.value==='Forms'?'correct':'incorrect'):'neutral';});
+})();
+</script>
+
+<script>
+(function(){
+ const b=document.getElementById('checkNumberSystem'),q=document.getElementById('numberSystemQuestion'),f=document.getElementById('numberSystemFeedback');
+ if(b&&q&&f)b.addEventListener('click',()=>{
+  f.textContent=!q.value?'Əvvəlcə cavab seç.':q.value==='53'?'Doğrudur! 110101₂ = 32 + 16 + 4 + 1 = 53₁₀.':'Düzgün cavab 53-dür: 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 1×1 = 53.';
+  f.dataset.state=q.value?(q.value==='53'?'correct':'incorrect'):'neutral';
+ });
 })();
 </script>
 <script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
