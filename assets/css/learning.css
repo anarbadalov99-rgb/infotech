@@ -907,3 +907,46 @@
 .all-topic-master-mock .office-mock-nav{gap:.8rem;flex-wrap:wrap}
 .all-topic-master-mock .office-mock-result{display:grid;gap:.7rem}
 @media(max-width:560px){.all-topic-master-mock .office-mock-toolbar{grid-template-columns:1fr 1fr}.all-topic-master-mock .office-mock-controls button,.all-topic-master-mock .office-mock-nav button{min-height:42px}}
+
+/* Fix: Office 2019 practice panels need dark text on their light surfaces.
+   The global page palette is dark, while these panels intentionally use light backgrounds. */
+.office-recognition-suite,
+.office-command-suite,
+.office-simulation-suite{
+  color:#172033;
+  background:#f8fafc;
+  border-color:#dbe3ef;
+}
+.office-recognition-head,
+.office-recognition-head h3,
+.office-recognition-head p{
+  color:#172033;
+}
+.office-recognition-card,
+.office-command-card,
+.office-simulation-card{
+  color:#172033;
+  background:#ffffff;
+  border-color:#dbe3ef;
+}
+.office-recognition-card h4,
+.office-command-card h4,
+.office-simulation-card h4,
+.office-recognition-card label,
+.office-command-card label,
+.office-simulation-card label{
+  color:#172033;
+}
+.office-recognition-card select,
+.office-command-card select,
+.office-simulation-card select{
+  color:#172033;
+  background:#ffffff;
+  border-color:#cbd5e1;
+}
+.office-recognition-card select option,
+.office-command-card select option,
+.office-simulation-card select option{
+  color:#172033;
+  background:#ffffff;
+}
