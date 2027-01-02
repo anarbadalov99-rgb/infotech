@@ -500,6 +500,31 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 </div>
 <div class="lab-warning">İstehsalat domenində audit siyasətini dəyişməzdən əvvəl səlahiyyət, dəyişiklik təsdiqi, log həcmi, SIEM ötürülməsi və geri qaytarma planını yoxla. Real istifadəçi məlumatlarını təlim qeydlərinə köçürmə.</div>
 </div>
+<div class="net-card" id="adGroupRbacLab" style="margin:18px 0">
+<h3>AD qrup strategiyası, OU delegasiyası və RBAC</h3>
+<p class="lab-help">İstifadəçilərə fərdi icazə vermək əvəzinə rol qrupları yarat, həmin qrupları resurs qruplarına bağla və idarəetmə səlahiyyətlərini məhdud OU daxilində delegasiya et.</p>
+<div class="lab-warning"><strong>Əsas prinsip:</strong> AGDLP — Accounts → Global groups → Domain Local groups → Permissions. Bu laboratoriya nümunəsi bir domen üçündür. Çoxdomenli mühitlərdə AGUDLP modeli də istifadə oluna bilər. İstehsalatda icazə dəyişikliklərini təsdiq və rollback planı olmadan etmə.</div>
+<label for="adRbacStage" style="display:block;margin-top:12px">Mərhələ</label>
+<select id="adRbacStage" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="design">1 · Rol və resursları müəyyən et</option><option value="groups">2 · Global və Domain Local qrupları yarat</option><option value="membership">3 · AGDLP üzvlüyünü qur</option><option value="delegate">4 · OU delegasiyası</option><option value="verify">5 · İcazə və üzvlüyü yoxla</option><option value="audit">6 · Audit və dəyişiklik qeydi</option>
+</select>
+<div class="lab-status" id="adRbacGuide" aria-live="polite"></div>
+<h4 style="margin-top:14px">PowerShell / idarəetmə addımları</h4>
+<pre class="lab-output" id="adRbacCommand"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyAdRbacCommand" type="button">Əmrləri kopyala</button></div>
+<div class="lab-status" id="adRbacCopyStatus" aria-live="polite">Nümunələri əvvəlcə öz OU və qrup adlarına uyğunlaşdır.</div>
+<h4 style="margin-top:14px">RBAC ssenarisi</h4>
+<p class="lab-help">Helpdesk əməkdaşı yalnız test istifadəçilərinin parolunu sıfırlaya və hesab kilidini aça bilməlidir. O, Domain Admin olmamalı və digər OU-lara müdaxilə etməməlidir.</p>
+<label for="adRbacDecision">Ən uyğun yanaşmanı seç</label>
+<select id="adRbacDecision" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Cavab seç...</option><option value="admin">Helpdesk istifadəçisini Domain Admins qrupuna əlavə etmək</option><option value="delegate">Ayrıca Helpdesk qrupuna yalnız test OU daxilində zəruri səlahiyyətləri delegasiya etmək</option><option value="direct">Hər istifadəçiyə ayrıca geniş ACL vermək</option></select>
+<button class="lab-btn" id="checkAdRbacDecision" type="button">Cavabı yoxla</button>
+<div class="lab-status" id="adRbacDecisionFeedback" aria-live="polite">Least Privilege və səlahiyyət sərhədlərini nəzərə al.</div>
+<h4 style="margin-top:14px">Yoxlama qeydi</h4>
+<textarea id="adRbacEvidence" class="lab-editor" style="min-height:90px" placeholder="Rol, Global group, Domain Local group, resurs, delegasiya scope-u, təsdiq və yoxlama nəticəsi..."></textarea>
+<button class="lab-btn" id="checkAdRbacEvidence" type="button" style="margin-top:10px">Qeydi yoxla</button>
+<div class="lab-status" id="adRbacEvidenceFeedback" aria-live="polite">Real istifadəçi məlumatı və parol daxil etmə.</div>
+<div class="lab-warning">Delegation of Control Wizard yalnız seçilmiş OU və seçilmiş tapşırıqlara tətbiq edilməlidir. Wizard-dan sonra effektiv icazələri test hesabı ilə yoxla. Geniş “Full Control”, Domain Admins üzvlüyü və bütün domenə delegasiya bu təlim ssenarisinin məqsədi deyil.</div>
+</div>
 <div class="net-card" id="adUserLifecycleLab" style="margin:18px 0">
 <h3>Active Directory — istifadəçi hesabının həyat dövrü</h3>
 <p class="lab-help">Helpdesk və Junior System Administrator işində ən çox rast gəlinən əməliyyatları öz <strong>techcompany.local</strong> test domenində məşq et: hesab yarat, aktiv/deaktiv et, parolu sıfırla, kilidi aç, qrup üzvlüyünü idarə et və audit jurnalında təsdiqlə.</p>
