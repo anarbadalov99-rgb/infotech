@@ -399,3 +399,37 @@ document.getElementById('saveGpoDeployNote').addEventListener('click',()=>{
  if(note.length<12){out.textContent='Daha dolğun sübut yaz: host adı, GPO adı, nəticə və ya xəta mesajı.';return;}
  out.textContent='Qeyd qəbul edildi. Bu qeyd yalnız cari brauzer səhifəsində qalır; serverə göndərilmir və səhifə yenilənəndə itə bilər. Növbəti addım: sübutu öz laboratoriya jurnalında saxla.';
 });
+
+/* Windows domain client join guide. Display-only commands; never executed by this page. */
+const clientJoinStages={
+ resources:{guide:'Sənin HP noutbukunda 12 GB RAM və 256 GB SSD var. DC01 VM üçün 4 GB RAM saxla, Kali-ni söndür və Windows client üçün təxminən 4 GB RAM, 1 vCPU və ən azı 64 GB dinamik virtual disk ayır. Host Windows üçün kifayət qədər yaddaş saxla. Eyni anda Kali + DC01 + Windows client işlətməyə çalışma. Windows 11 Pro üçün rəsmi minimum tələbləri və VirtualBox uyğunluğunu əvvəlcədən yoxla.',command:'VM planı (nümunə):\nDC01: 4 GB RAM, 1 vCPU\nWindows 11 Pro client: 4 GB RAM, 1 vCPU, 64 GB dinamik disk\nKali: test zamanı söndürülür\nHost: qalan RAM və CPU resursları',check:'Windows Pro/Enterprise/Education ISO qanuni mənbədən alınıb; lisenziya və TPM/Secure Boot tələbləri yoxlanılıb; host diskində kifayət qədər boş yer var; Kali söndürülüb.'},
+ network:{guide:'VirtualBox-da DC01 və Windows client üçün eyni Host-only şəbəkəni seç. Bu, laboratoriya trafikini fiziki LAN-dan ayırmağa kömək edir. DC01-in Host-only adapterində sabit IP olmalıdır; client eyni subnetdən unikal IP almalıdır. DC01-in NAT adapteri varsa, AD laboratoriya trafiki üçün Host-only adapterdən istifadə et.',command:'Client-də adapter məlumatı:\nGet-NetAdapter | Format-Table Name,Status,MacAddress\nGet-NetIPConfiguration\n\nNümunə topologiya:\nHost-only subnet: 192.168.56.0/24\nDC01: 192.168.56.10/24 (nümunə)\nClient: 192.168.56.20/24 (nümunə)\nClient DNS: 192.168.56.10 (DC01 DNS)\n\nBu IP-ləri yalnız öz VirtualBox şəbəkənə uyğunlaşdır.',check:'Hər iki VM eyni Host-only adapterdədir; IP-lər unikal və eyni subnetdədir; DC01-in statik IP-si təsdiqlənib; client DNS DC01-ə yönəlib.'},
+ dns:{guide:'Client-də DNS serveri DC01-in AD DNS xidmətinin IP-si olmalıdır. DNS sorğusunun SRV cavabı qaytarması Domain Controller-in tapılmasının əsas göstəricisidir. Əgər cavab yoxdursa, domain join etməzdən əvvəl DC01 DNS xidmətini və zona qeydlərini yoxla.',command:'# Client-də DC01 IP-ni öz ünvanınla əvəz et\nResolve-DnsName techcompany.local\nResolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.techcompany.local\nTest-NetConnection DC01_IP -Port 53\nTest-NetConnection DC01_IP -Port 88\nTest-NetConnection DC01_IP -Port 389\nTest-NetConnection DC01_IP -Port 445',check:'techcompany.local A/NS cavabları gözləniləndir; LDAP SRV qeydi DC01-i göstərir; DNS 53 və AD üçün lazım olan əsas portlar şəbəkə səviyyəsində əlçatandır.'},
+ join:{guide:'Əvvəlcə client kompüter adını unikal et. Sonra PowerShell-i administrator kimi aç və Add-Computer ilə domenə qoşul. Credential sorğusunda yalnız öz laboratoriya domeninin səlahiyyətli hesabını daxil et. Parolu heç bir skriptə və ya sayta yazma. Yenidən başlatma tələb olunur.',command:'# Əvvəlcə kompüter adını təyin et (nümunə)\nRename-Computer -NewName "W11-LAB01" -Restart\n\n# Yenidən başladıqdan sonra administrator PowerShell-də:\n$cred = Get-Credential\nAdd-Computer -DomainName "techcompany.local" -Credential $cred -Restart',check:'Kompüter adı unikaldır; DNS DC01-ə yönəlib; domenə qoşulma üçün səlahiyyətli hesab var; parol interaktiv daxil edilir; restartdan sonra domain sign-in seçimi görünür.'},
+ confirm:{guide:'Restartdan sonra DOMAIN\\username formatı ilə domen hesabı ilə daxil ol. Sonra DC locator, secure channel və kompüterin AD-dəki OU yerini yoxla. Əgər test OU-da deyilsə, GPO sınağından əvvəl kompüter hesabının düzgün OU-da olduğunu təsdiqlə.',command:'whoami\nwhoami /fqdn\nnltest /dsgetdc:techcompany.local\nTest-ComputerSecureChannel -Verbose\nGet-CimInstance Win32_ComputerSystem | Select-Object Name,Domain,PartOfDomain\ngpupdate /target:computer /force\ngpresult /scope computer /r',check:'PartOfDomain=True; Domain=techcompany.local; DC locator DC01-i tapır; secure channel True; kompüter hesabı gözlənilən test OU-dadır; GPO nəticəsi ayrıca yoxlanıb.'},
+ troubleshoot:{guide:'Domain join xətasında ardıcıllıqla DNS, vaxt sinxronizasiyası, IP marşrutlaşdırma, DC locator, portlar, kompüter adı konfliktləri və etimadnamələri yoxla. Ən çox rast gəlinən səbəb client-in ictimai DNS istifadə etməsidir. Firewall-u bütövlükdə söndürmə; yalnız tələb olunan laboratoriya trafikini analiz et.',command:'ipconfig /all\nGet-DnsClientServerAddress -AddressFamily IPv4\nResolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.techcompany.local\nw32tm /query /status\nnltest /dsgetdc:techcompany.local\nTest-ComputerSecureChannel -Verbose\nGet-WinEvent -LogName System -MaxEvents 40 | Where-Object {$_.ProviderName -match "Netlogon|GroupPolicy|DNS"} | Select-Object TimeCreated,ProviderName,Id,Message',check:'DNS server IP-si yoxlanılıb; saat fərqi araşdırılıb; DC locator və secure channel nəticələri qeydə alınıb; xəta jurnalı və dəqiq xəta mətni saxlanılıb.'}
+};
+const clientJoinStage=document.getElementById('clientJoinStage');
+function renderClientJoinStage(){
+ const s=clientJoinStages[clientJoinStage.value];
+ document.getElementById('clientJoinGuide').textContent=s.guide;
+ document.getElementById('clientJoinCommand').textContent=s.command;
+ document.getElementById('clientJoinChecklist').textContent=s.check;
+ document.getElementById('clientJoinCopyStatus').textContent='Əmrlər təlim nümunələridir. Placeholder IP-ni öz DC01 ünvanınla əvəz et.';
+ document.getElementById('clientJoinFeedback').textContent='Müşahidəni qeyd et və öz laboratoriya jurnalında saxla.';
+}
+clientJoinStage.addEventListener('change',renderClientJoinStage);
+renderClientJoinStage();
+document.getElementById('copyClientJoinCommand').addEventListener('click',()=>{
+ const value=document.getElementById('clientJoinCommand').textContent;
+ const status=document.getElementById('clientJoinCopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Əmrlər kopyalandı. Hədəf hostu, IP və domeni yoxlamadan icra etmə.';}).catch(()=>{status.textContent='Kopyalama alınmadı; mətni əl ilə seçib kopyala.';});
+ }else{status.textContent='Brauzer kopyalama API-sini dəstəkləmir; mətni əl ilə seçib kopyala.';}
+});
+document.getElementById('checkClientJoinEvidence').addEventListener('click',()=>{
+ const note=document.getElementById('clientJoinEvidence').value.trim();
+ const out=document.getElementById('clientJoinFeedback');
+ if(note.length<12){out.textContent='Daha dolğun qeyd yaz: client adı, DNS nəticəsi, DC locator və ya dəqiq xəta.';return;}
+ out.textContent='Qeyd kifayət qədər dolğundur. Bu mətn yalnız cari səhifədə yoxlanılır və serverə göndərilmir; ayrıca laboratoriya jurnalında saxla.';
+});
