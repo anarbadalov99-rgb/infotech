@@ -146,6 +146,114 @@
 <details><summary>6. Şübhəli faylı analiz edən VM üçün niyə Bridged rejimindən qaçmaq lazımdır?</summary><p>Bridged VM-i real LAN-a qoşur və riskli fəaliyyətin həmin şəbəkəyə təsir etmə ehtimalını artırır. İzolə olunmuş Host-only/Internal Network daha təhlükəsiz seçimdir; yenə də tam təhlükəsizlik zəmanəti deyil.</p></details>
 </div>
 </section>
+
+<section id="lesson-08" class="container master-lesson" style="padding:28px 0 56px">
+<div class="section-head"><div class="section-kicker">Dərs 08 · Python proqramlaşdırmasının əsasları</div><h2>İT mütəxəssisi üçün Python və avtomatlaşdırma</h2><p class="section-desc">Python sintaksisini sıfırdan möhkəmləndir, verilənlərlə işləməyi öyrən və gündəlik İT tapşırıqlarını kiçik skriptlərlə avtomatlaşdır. Nümunələr Helpdesk, sistem inzibatçılığı və şəbəkə diaqnostikasına uyğun seçilib.</p></div>
+<div class="topic-card" style="margin-bottom:18px"><h3>Öyrənmə nəticələri</h3><ul><li>Python interpreter, script, IDE və virtual environment anlayışlarını fərqləndirmək;</li><li>Dəyişənlər, verilənlər tipləri, operatorlar və input/output istifadə etmək;</li><li>Şərt, dövr və funksiyalarla alqoritm qurmaq;</li><li>List, tuple, set, dictionary və string strukturlarını seçmək;</li><li>Faylları təhlükəsiz oxumaq/yazmaq və exception-ları idarə etmək;</li><li>Modul və kitabxanalardan istifadə etməklə sistem tapşırıqlarını avtomatlaşdırmaq;</li><li>Sadə log analizi, IP yoxlaması və hesabat skriptləri yazmaq.</li></ul></div>
+<article class="topic-card" style="margin-bottom:16px"><h3>1. Python necə işləyir?</h3><p><strong>Python</strong> ümumi təyinatlı, yüksək səviyyəli proqramlaşdırma dilidir. Kod adətən <code>.py</code> faylında saxlanılır və Python interpreter-i tərəfindən icra olunur. İnteraktiv rejimdə əmrləri birbaşa terminalda yoxlamaq, script rejimində isə təkrar istifadə edilə bilən proqram yazmaq mümkündür.</p><p><strong>IDE</strong> kod yazmaq və sazlamaq üçün mühitdir; məsələn, VS Code və PyCharm. <strong>Terminal</strong> isə Python skriptini işə salmaq, paket quraşdırmaq və nəticəni görmək üçün istifadə olunur.</p>
+<div style="overflow-x:auto;margin:14px 0"><svg viewBox="0 0 720 170" role="img" aria-label="Python kodunun yazılmasından nəticənin alınmasına qədər icra prosesi" style="display:block;width:100%;min-width:520px;height:auto;background:#0b1b2b;border:1px solid #31516b;border-radius:14px;padding:12px"><defs><marker id="py-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#76dce8" stroke-width="1.3"/></marker></defs><g font-family="Arial,sans-serif" text-anchor="middle"><rect x="12" y="48" width="145" height="68" rx="10" fill="#173c55" stroke="#73dce8"/><text x="84" y="76" fill="#f0f8ff" font-size="15" font-weight="700">Python kodu</text><text x="84" y="97" fill="#b8d8e8" font-size="12">script.py</text><rect x="205" y="48" width="145" height="68" rx="10" fill="#173c55" stroke="#73dce8"/><text x="277" y="76" fill="#f0f8ff" font-size="15" font-weight="700">Interpreter</text><text x="277" y="97" fill="#b8d8e8" font-size="12">python</text><rect x="398" y="48" width="145" height="68" rx="10" fill="#173c55" stroke="#73dce8"/><text x="470" y="76" fill="#f0f8ff" font-size="15" font-weight="700">İcra</text><text x="470" y="97" fill="#b8d8e8" font-size="12">əmrlər / funksiyalar</text><rect x="591" y="48" width="117" height="68" rx="10" fill="#234b62" stroke="#9bc5ff"/><text x="649" y="76" fill="#f0f8ff" font-size="15" font-weight="700">Nəticə</text><text x="649" y="97" fill="#b8d8e8" font-size="12">çıxış / fayl</text><path d="M158 82H201M351 82H394M544 82H587" stroke="#76dce8" stroke-width="2" marker-end="url(#py-arrow)"/></g></svg></div>
+<p>Python 3 istifadə et. Versiyanı yoxlamaq üçün terminalda <code>python --version</code> və ya bəzi sistemlərdə <code>python3 --version</code> yaz. Bir neçə layihədə fərqli paket versiyalarını qarışdırmamaq üçün <strong>virtual environment</strong> (<code>venv</code>) yaratmaq faydalıdır.</p><pre><code>python -m venv .venv
+
+# Windows
+.venv\\Scripts\\activate
+
+# Linux / macOS
+source .venv/bin/activate
+
+python --version</code></pre></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>2. Dəyişənlər və verilənlər tipləri</h3><p>Dəyişən dəyərə verilən addır. Python-da dəyişənin tipini əvvəlcədən ayrıca elan etmək tələb olunmur; tip dəyərə görə müəyyənləşir.</p><pre><code>ad = "Aysel"          # str — mətn
+yas = 24              # int — tam ədəd
+temperatur = 22.5     # float — həqiqi ədəd
+aktivdir = True       # bool — məntiqi dəyər
+
+print(type(ad))
+print(f"{ad}, yaş: {yas}")</code></pre><p>Əsas tiplər: <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code>. Tip çevirməsi üçün <code>int()</code>, <code>float()</code> və <code>str()</code> istifadə olunur. İstifadəçidən alınan <code>input()</code> dəyəri həmişə mətn kimi qaytarır; ədədi hesablamadan əvvəl çevirmək lazımdır.</p><pre><code>port = int(input("Port nömrəsini daxil et: "))
+print("Port:", port)</code></pre></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>3. Operatorlar və ifadələr</h3><ul><li><strong>Riyazi:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>.</li><li><strong>Müqayisə:</strong> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</li><li><strong>Məntiqi:</strong> <code>and</code>, <code>or</code>, <code>not</code>.</li><li><strong>Mənsubetmə:</strong> <code>in</code>, <code>not in</code>.</li></ul><p><code>=</code> mənimsətmə, <code>==</code> isə bərabərlik müqayisəsidir. Bu iki operatoru qarışdırmaq tez-tez rast gəlinən başlanğıc səhvidir.</p><pre><code>istifadeci_aktiv = True
+mfa_var = False
+
+if istifadeci_aktiv and not mfa_var:
+    print("MFA aktivləşdirilməlidir")</code></pre></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>4. Şərt operatorları</h3><p><code>if</code>, <code>elif</code> və <code>else</code> proqramın qərar verməsini təmin edir. Python-da bloklar girinti (indentation) ilə müəyyən olunur; adətən 4 boşluq istifadə edilir.</p><pre><code>disk_faizi = 91
+
+if disk_faizi >= 90:
+    print("Kritik: disk dolmaq üzrədir")
+elif disk_faizi >= 75:
+    print("Xəbərdarlıq: disk istifadəsi yüksəkdir")
+else:
+    print("Disk istifadəsi normaldır")</code></pre><p>Şərtləri real sistem göstəricilərinə tətbiq etmək mümkündür: disk istifadəsi, servis statusu, cavab müddəti və ya uğursuz giriş cəhdlərinin sayı.</p></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>5. Dövrlər: for və while</h3><p><code>for</code> ardıcıllığın elementləri üzərində, <code>while</code> isə şərt doğru qaldığı müddətdə təkrar edir. Dövrün dayandırılması üçün <code>break</code>, cari addımın ötürülməsi üçün <code>continue</code> istifadə olunur.</p><pre><code>serverler = ["DC01", "WEB01", "FILE01"]
+
+for server in serverler:
+    print("Yoxlanılır:", server)
+
+say = 3
+while say > 0:
+    print("Qalan cəhd:", say)
+    say -= 1</code></pre><p><code>while</code> dövründə şərtin nə vaxt yanlış olacağını planlaşdır. Əks halda sonsuz dövr yarana bilər.</p></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>6. Verilənlər strukturları</h3><ul><li><strong>List:</strong> sıralı və dəyişdirilə bilən kolleksiya. <code>serverler = ["DC01", "WEB01"]</code></li><li><strong>Tuple:</strong> sıralı, dəyişdirilməyən kolleksiya. <code>ip = ("192.168.1.10", 24)</code></li><li><strong>Set:</strong> təkrarlanmayan elementlər. <code>portlar = {22, 53, 80, 443}</code></li><li><strong>Dictionary:</strong> açar-dəyər cütləri. <code>server = {"ad": "DC01", "ip": "192.168.1.10"}</code></li></ul><pre><code>server = {"ad": "DC01", "ip": "192.168.1.10", "rol": "Domain Controller"}
+print(server["ad"])
+server["status"] = "online"
+
+for acar, dey in server.items():
+    print(acar, "=", dey)</code></pre><p>Dictionary inventar və konfiqurasiya məlumatlarını strukturlaşdırmaq üçün xüsusilə faydalıdır.</p></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>7. String-lər və mətn emalı</h3><p>String mətn tipidir. İndeksləmə, kəsim (slicing), axtarış və formatlama əməliyyatları log fayllarının təhlilində tez-tez istifadə olunur.</p><pre><code>log = "ERROR: authentication failed for user admin"
+
+print(log.upper())
+print(log.startswith("ERROR"))
+print("failed" in log)
+print(log.split(":"))</code></pre><p>Fayl və loglardan gələn məlumatı emal edərkən boşluqları təmizləmək üçün <code>strip()</code>, hissələrə ayırmaq üçün <code>split()</code>, birləşdirmək üçün <code>join()</code> istifadə oluna bilər.</p></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>8. Funksiyalar</h3><p>Funksiya təkrar istifadə edilə bilən kod blokudur. <code>def</code> ilə yaradılır, parametr qəbul edə və <code>return</code> ilə nəticə qaytara bilər.</p><pre><code>def disk_status(istifade):
+    if istifade >= 90:
+        return "Kritik"
+    if istifade >= 75:
+        return "Xəbərdarlıq"
+    return "Normal"
+
+netice = disk_status(87)
+print(netice)</code></pre><p>Funksiyaları kiçik və bir məsuliyyətli saxla. Bu, kodun yoxlanmasını, sazlanmasını və təkrar istifadəsini asanlaşdırır.</p></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>9. Fayllarla iş və exception idarəetməsi</h3><p>Fayllarla işləyərkən <code>with open()</code> kontekst menecerindən istifadə et. Bu, əməliyyat bitdikdə faylın düzgün bağlanmasına kömək edir. <code>encoding="utf-8"</code> Azərbaycan hərflərinin düzgün oxunması üçün faydalıdır.</p><pre><code>try:
+    with open("servers.txt", "r", encoding="utf-8") as fayl:
+        for setir in fayl:
+            print(setir.strip())
+except FileNotFoundError:
+    print("Fayl tapılmadı")
+except PermissionError:
+    print("Faylı oxumaq üçün icazə yoxdur")</code></pre><p><strong>Exception</strong> proqram işləyərkən yaranan xətadır. Konkret xətaları tut; bütün xətaları səssizcə udan boş <code>except:</code> bloklarından qaç. Fayla yazarkən əvvəlcə test qovluğundan istifadə et, mövcud vacib faylın üzərinə təsadüfən yazma.</p></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>10. Modullar, pip və virtual environment</h3><p>Modul əlavə funksionallıq verən Python faylı və ya kitabxanadır. Standart kitabxanaya <code>os</code>, <code>pathlib</code>, <code>ipaddress</code>, <code>datetime</code>, <code>json</code> və <code>logging</code> daxildir. Xarici paketlər adətən <code>pip</code> ilə quraşdırılır.</p><pre><code>python -m pip install requests
+python -m pip list
+
+# Skript daxilində
+from pathlib import Path
+import ipaddress
+
+qovluq = Path("logs")
+unvan = ipaddress.ip_address("192.168.1.10")
+print(unvan.is_private)</code></pre><p>Layihə üzrə asılılıqları ayrıca <code>venv</code> mühitində saxla. Lazım olduqda <code>python -m pip freeze &gt; requirements.txt</code> ilə paket siyahısını qeydə al.</p></article>
+<article class="topic-card" style="margin-bottom:16px"><h3>11. İT işlərində Python tətbiqləri</h3><p><strong>Log təhlili:</strong> log faylında ERROR və WARNING sətrlərini saymaq. <strong>İnventar:</strong> server adlarını, IP ünvanlarını və rollarını CSV/JSON faylında saxlamaq. <strong>Şəbəkə:</strong> IP ünvanını yoxlamaq, subnet məlumatını hesablamaq. <strong>Helpdesk:</strong> ticket məlumatını standart formata salmaq və təkrarlanan mətn işlərini azaltmaq.</p><pre><code>from pathlib import Path
+
+log_fayli = Path("sample.log")
+say = 0
+
+try:
+    with log_fayli.open(encoding="utf-8") as fayl:
+        for setir in fayl:
+            if "ERROR" in setir.upper():
+                say += 1
+    print("ERROR sətrlərinin sayı:", say)
+except FileNotFoundError:
+    print("sample.log faylını test qovluğuna əlavə et")</code></pre><p>Şəbəkə sorğuları və sistem dəyişiklikləri edən skriptlərdə əvvəlcə yalnız oxuma rejimində test apar. İstifadəçi hesablarını silmək, firewall qaydalarını dəyişmək və ya uzaq sistemlərə sorğu göndərmək kimi əməliyyatları icazəsiz avtomatlaşdırma.</p></article>
+<div class="topic-card" style="margin-bottom:16px"><h3>Praktiki çalışmalar</h3><ol><li><strong>Disk xəbərdarlığı:</strong> disk istifadəsini faizlə qəbul edən funksiya yaz. 75%-dən aşağı “Normal”, 75–89% “Xəbərdarlıq”, 90% və yuxarı “Kritik” qaytarsın.</li><li><strong>Server inventarı:</strong> ən azı 4 serveri dictionary elementlərindən ibarət list-də saxla. Ad, IP və rol məlumatlarını dövrlə ekrana çıxar.</li><li><strong>Log analizi:</strong> test log faylında ERROR və WARNING sətrlərinin sayını hesabla. Fayl tapılmadıqda düzgün mesaj göstər.</li><li><strong>IP yoxlaması:</strong> <code>ipaddress</code> modulundan istifadə edərək daxil edilən IP-nin düzgünlüyünü və private/public statusunu göstər.</li><li><strong>Ticket formatı:</strong> istifadəçi adı, cihaz, problem və prioritet alan funksiya yaz; vahid formatda Helpdesk qeydi yaratsın.</li></ol></div>
+<div class="topic-card" style="margin-bottom:16px"><h3>Özünü yoxla</h3>
+<details><summary>1. input() funksiyası hansı tipdə dəyər qaytarır?</summary><p>Həmişə str (mətn) qaytarır. Ədədi əməliyyat üçün int() və ya float() ilə çevirmək lazımdır.</p></details>
+<details><summary>2. = və == operatorları nə ilə fərqlənir?</summary><p>= dəyişənə dəyər mənimsədir; == iki dəyəri müqayisə edir və True/False qaytarır.</p></details>
+<details><summary>3. List və tuple arasındakı əsas fərq nədir?</summary><p>List dəyişdirilə bilir, tuple isə yaradıldıqdan sonra elementləri dəyişdirilməyən sıralı kolleksiyadır.</p></details>
+<details><summary>4. Funksiyada return nə edir?</summary><p>Funksiyanın nəticəsini çağıran hissəyə qaytarır və həmin funksiyanın icrasını bitirir.</p></details>
+<details><summary>5. Faylı with open() ilə açmağın üstünlüyü nədir?</summary><p>Blok bitdikdə fayl avtomatik bağlanır, bu da resursların düzgün idarə edilməsinə kömək edir.</p></details>
+<details><summary>6. Virtual environment niyə istifadə olunur?</summary><p>Layihələrin paket və versiya asılılıqlarını bir-birindən ayırır, mühitin təkrar qurulmasını asanlaşdırır.</p></details>
+<details><summary>7. Log faylını təhlil edən skriptdə hansı təhlükəsizlik prinsipinə əməl etmək lazımdır?</summary><p>Əvvəlcə yalnız oxuma rejimində işləmək, test nüsxəsindən istifadə etmək, icazəsiz sistem dəyişikliklərindən və riskli əmrlərdən yayınmaq lazımdır.</p></details>
+</div>
+</section>
 <section id="practice-labs" data-track-panel="it-academy"><div class="container">
 <div class="section-head"><div class="section-kicker">InfoTech Lab · Praktika</div><h2>Öyrəndiyini elə indi sına</h2><p class="section-desc">Nəzəriyyədən sonra kod yaz, nəticəni yoxla və əmrləri təhlükəsiz simulyasiya mühitində məşq et.</p></div>
 <div class="lab-shell"><div class="lab-tabs"><button class="lab-tab active" type="button" data-lab-tab="python">🐍 Python laboratoriyası</button><button class="lab-tab" type="button" data-lab-tab="linux">⌨️ Linux terminalı</button><button class="lab-tab" type="button" data-lab-tab="network">🌐 Şəbəkə laboratoriyası</button></div>
