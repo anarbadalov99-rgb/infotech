@@ -1903,11 +1903,9 @@ vlan 20
  ["İtkisiz sıxılma üçün hansı format daha xarakterikdir?",["JPEG","PNG","MP3","AVI"],1,"PNG rastr təsvirlərdə itkisiz sıxılma və şəffaflığı dəstəkləyir."],
  ["Fotoşəkillərdə itkilərlə sıxılma üçün geniş yayılmış format hansıdır?",["JPEG","SVG","TXT","WAV"],0,"JPEG fotoşəkillər üçün geniş istifadə olunan itkili sıxılma formatıdır."],
  ["100 × 100 piksel, 8 bit təsvirin xam həcmi neçə baytdır?",["1 000","8 000","10 000","80 000"],2,"100 × 100 × 8 / 8 = 10 000 bayt."],
- ["200 × 100 piksel, 24 bit təsvirin xam həcmi neçə baytdır?",["60 000","120 000","240 000","480 000"],1,"200 × 100 × 24 / 8 = 60 000 bayt. Doğru cavab A olmalıdır."],
+ ["200 × 100 piksel, 24 bit təsvirin xam həcmi neçə baytdır?",["60 000","120 000","240 000","480 000"],0,"200 × 100 × 24 / 8 = 60 000 bayt."],
  ["SVG formatı hansı təsvir növü ilə əlaqələndirilir?",["Vektor","Yalnız foto rastr","Səs","Video"],0,"SVG XML əsaslı vektor təsvir formatıdır."]
  ];
- // Correct the keyed option for the 14th calculation question.
- qs[13][1]=["60 000","120 000","240 000","480 000"];qs[13][2]=0;qs[13][3]="200 × 100 × 24 / 8 = 60 000 bayt.";
  let qi=0,score=0,done=false;
  function render(){done=false;$("gfx-quiz-count").textContent="Sual "+(qi+1)+" / "+qs.length;$("gfx-quiz-progress").style.width=(qi/qs.length*100)+"%";$("gfx-quiz-question").textContent=qs[qi][0];$("gfx-quiz-options").innerHTML="";qs[qi][1].forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.textContent=String.fromCharCode(65+i)+") "+v;b.addEventListener("click",()=>answer(i));$("gfx-quiz-options").appendChild(b);});$("gfx-quiz-feedback").textContent="";$("gfx-quiz-next").disabled=true;$("gfx-quiz-next").hidden=false;$("gfx-quiz-restart").hidden=true;$("gfx-quiz-score").textContent="";}
  function answer(n){if(done)return;done=true;const q=qs[qi],ok=n===q[2];if(ok)score++;Array.from($("gfx-quiz-options").children).forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");if(i===n&&!ok)b.classList.add("wrong");});$("gfx-quiz-feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];$("gfx-quiz-next").disabled=false;if(qi===qs.length-1)$("gfx-quiz-next").textContent="Nəticəni göstər";}
