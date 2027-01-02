@@ -950,3 +950,36 @@
   color:#172033;
   background:#ffffff;
 }
+
+/* Strong scoped contrast override for Office DİM tasks nested in dark lesson themes.
+   Some parent lesson selectors set pale text on these deliberately white cards. */
+.office-recognition-suite .office-recognition-head .dim-tag,
+.office-command-suite .office-recognition-head .dim-tag,
+.office-simulation-suite .office-recognition-head .dim-tag{
+  color:#075985 !important;
+}
+.office-recognition-suite .office-recognition-head h3,
+.office-command-suite .office-recognition-head h3,
+.office-simulation-suite .office-recognition-head h3,
+.office-recognition-suite .office-recognition-head p,
+.office-command-suite .office-recognition-head p,
+.office-simulation-suite .office-recognition-head p,
+.office-recognition-suite .office-recognition-card h4,
+.office-recognition-suite .office-recognition-card label,
+.office-recognition-suite .office-recognition-card p,
+.office-command-suite .office-command-card h4,
+.office-command-suite .office-command-card label,
+.office-command-suite .office-command-card p,
+.office-simulation-suite .office-simulation-card h4,
+.office-simulation-suite .office-simulation-card label,
+.office-simulation-suite .office-simulation-card p{
+  color:#172033 !important;
+}
+.office-recognition-suite .office-recognition-feedback.good,
+.office-command-suite .office-recognition-feedback.good{
+  color:#15803d !important;
+}
+.office-recognition-suite .office-recognition-feedback.bad,
+.office-command-suite .office-recognition-feedback.bad{
+  color:#b91c1c !important;
+}
