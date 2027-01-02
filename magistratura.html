@@ -127,7 +127,7 @@
 <section class="word-course-lesson"><span class="word-course-kicker">DİM formatında mövzu yoxlaması</span><h4>Word 2019 — 10 suallıq test</h4><p>Sualları cavablandır; hər seçimdən sonra izah göstəriləcək.</p><div class="word-quiz-progress"><span id="word-quiz-progress"></span></div><p id="word-quiz-count">Sual 1 / 10</p><div id="word-quiz-question"></div><div id="word-quiz-options" class="word-quiz-options"></div><p id="word-quiz-feedback" aria-live="polite"></p><div class="word-quiz-controls"><button type="button" id="word-quiz-next" disabled>Növbəti sual</button><button type="button" id="word-quiz-restart" hidden>Yenidən başla</button></div><p id="word-quiz-score"></p>
 </section>
 </div></details>
-<details id="master-topic-02-plan" class="dim-topic master-topic master-featured"><summary>02 · Microsoft Excel 2019 cədvəl prosessoru <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Ribbon tabları və qruplar; Home, Insert, Page Layout, Formulas, Data, Review, View.</li><li>Xanalar, diapazonlar, verilən tipləri və formatlaşdırma.</li><li>Düsturlar, operatorların prioriteti, nisbi/mütləq/qarışıq istinadlar.</li><li>Funksiyalar, xəta kodları, diaqramlar, səhifə parametrləri və çap.</li></ul>
+<details id="master-topic-02-plan" class="dim-topic master-topic master-featured"><summary>02 · Microsoft Excel 2019 cədvəl prosessoru <span class="lesson-ready status-ready">4 dərs · praktika · 12 test</span></summary><ul><li>Ribbon tabları və qruplar; Home, Insert, Page Layout, Formulas, Data, Review, View.</li><li>Xanalar, diapazonlar, verilən tipləri və formatlaşdırma.</li><li>Düsturlar, operatorların prioriteti, nisbi/mütləq/qarışıq istinadlar.</li><li>Funksiyalar, xəta kodları, diaqramlar, səhifə parametrləri və çap.</li></ul>
 <div class="office-visual-demo" id="excel-grid-demo">
  <div class="office-demo-head"><span class="dim-tag">Vizual tanıma · Excel 2019</span><h4>Xananı seç və ünvanını tanı</h4><p>Excel-də sütun hərfi və sətir nömrəsi birlikdə xana ünvanını yaradır. Cədvəldə xanaya kliklə.</p></div>
  <div class="excel-workspace">
@@ -140,6 +140,27 @@
   </tbody></table></div>
  </div>
  <div class="office-check"><label for="excelCellQuestion">Cədvəldə “92” qiyməti hansı xanadadır?</label><div class="office-answer-row"><select id="excelCellQuestion"><option value="">Xana ünvanı</option><option>A2</option><option>B2</option><option>B3</option><option>C3</option></select><button type="button" class="lab-btn" id="checkExcelCell">Yoxla</button></div><p id="excelCellFeedback" class="office-feedback" aria-live="polite">Cədvəldə 92 qiymətini tap.</p></div>
+</div>
+<div class="excel-course">
+<div class="excel-course-intro"><b>Excel 2019: cədvəl, düstur və verilənlərin təhlili</b><p>Bu mövzuda iş kitabı və iş vərəqi, xana və diapazon, verilən tipləri, düsturlar, istinadlar, funksiyalar, xəta kodları, çeşidləmə, filtrləmə, diaqram və çap parametrlərini öyrənəcəksən.</p></div>
+<section class="excel-course-lesson"><span class="excel-course-kicker">Dərs 01 · İş kitabı və xana quruluşu</span><h4>Excel-in əsas anlayışları</h4>
+<div class="excel-course-grid"><article><b>Workbook</b><p>Bir və ya bir neçə iş vərəqini saxlayan Excel faylı.</p></article><article><b>Worksheet</b><p>Sətir və sütunlardan ibarət iş vərəqi.</p></article><article><b>Cell</b><p>Sətir və sütunun kəsişməsi; məsələn, C4.</p></article><article><b>Range</b><p>Xanalar diapazonu; məsələn, A1:C5.</p></article><article><b>Formula Bar</b><p>Aktiv xananın məzmununu və düsturunu göstərir.</p></article><article><b>Name Box</b><p>Aktiv xananın ünvanını göstərir və diapazona keçməyə imkan verir.</p></article></div>
+<p>Xana mətn, ədəd, tarix, məntiqi qiymət və ya düstur saxlaya bilər. Düsturlar adətən <b>=</b> işarəsi ilə başlayır. Diapazonun ölçüsünü tapmaq üçün sətir və sütun saylarını ayrıca hesabla: xana sayı = sətir sayı × sütun sayı.</p></section>
+<section class="excel-course-lesson"><span class="excel-course-kicker">Dərs 02 · Düsturlar və istinadlar</span><h4>Hesablamalar və xana ünvanlarının köçürülməsi</h4>
+<p>Excel-də riyazi operatorlara +, −, *, /, ^ və faiz daxildir. Mötərizələr əməliyyat ardıcıllığını dəyişir. Düstur başqa xanaya köçürüldükdə nisbi istinadlar yeni mövqeyə uyğun dəyişir.</p>
+<div class="excel-ref-grid"><article><b>Nisbi istinad</b><code>A1</code><p>Köçürüləndə sətir və sütun mövqeyinə uyğun dəyişir.</p></article><article><b>Mütləq istinad</b><code>$A$1</code><p>Sətir və sütun sabit qalır.</p></article><article><b>Qarışıq istinad</b><code>$A1 / A$1</code><p>Sütun və ya sətirdən yalnız biri sabit saxlanılır.</p></article></div>
+<div class="excel-copy-lab"><h5>Düsturun köçürülməsini sına</h5><p>D2 xanasındakı <code>=$B$1*C2</code> düsturu bir sətir aşağı köçürülür. Hansı hissə dəyişir?</p><div class="excel-copy-cells"><div><small>B1</small><b>10</b></div><div><small>C2</small><b>4</b></div><div><small>D2</small><b>=$B$1*C2</b></div><span>↓</span><div><small>C3</small><b>6</b></div><div><small>D3</small><b id="excel-copy-result">?</b></div></div><button type="button" id="excel-copy-run">Düsturu D3-ə köçür</button><p id="excel-copy-explain" aria-live="polite">Köçürməni başladaraq nisbi və mütləq istinadları müqayisə et.</p></div></section>
+<section class="excel-course-lesson"><span class="excel-course-kicker">Dərs 03 · Funksiyalar və xətalar</span><h4>Əsas funksiyaları tanı</h4>
+<div class="excel-function-grid"><article><b>SUM</b><code>=SUM(A1:A5)</code><p>Ədədləri toplayır.</p></article><article><b>AVERAGE</b><code>=AVERAGE(B2:B8)</code><p>Ədədi qiymətlərin orta qiymətini hesablayır.</p></article><article><b>MIN / MAX</b><code>=MIN(A1:A5)</code><p>Ən kiçik və ən böyük qiyməti tapır.</p></article><article><b>COUNT / COUNTA</b><code>=COUNT(A1:A5)</code><p>COUNT ədədi xanaları, COUNTA boş olmayan xanaları sayır.</p></article><article><b>IF</b><code>=IF(A1&gt;=51,"Keçdi","Kəsildi")</code><p>Şərtdən asılı nəticə qaytarır.</p></article><article><b>COUNTIF</b><code>=COUNTIF(A1:A10,"&gt;50")</code><p>Şərtə uyğun xanaları sayır.</p></article><article><b>LEN / LEFT / RIGHT</b><code>=RIGHT(A1,2)</code><p>Mətnin uzunluğunu və sol/sağ hissəsini qaytarır.</p></article><article><b>POWER / ROUND</b><code>=POWER(3,2)</code><p>Qüvvətə yüksəltmə və yuvarlaqlaşdırma.</p></article></div>
+<h5>Tez-tez rast gəlinən xəta kodları</h5><div class="excel-error-grid"><div><b>#DIV/0!</b><span>Sıfıra bölmə.</span></div><div><b>#VALUE!</b><span>Yanlış verilən tipi və ya arqument.</span></div><div><b>#NAME?</b><span>Tanımadığı funksiya və ya ad.</span></div><div><b>#REF!</b><span>Etibarsız xana istinadı.</span></div><div><b>#NUM!</b><span>Yanlış ədədi qiymət və ya hesablama.</span></div><div><b>#N/A</b><span>Qiymət mövcud deyil / tapılmadı.</span></div></div>
+</section>
+<section class="excel-course-lesson"><span class="excel-course-kicker">Dərs 04 · Verilənlərin təhlili və çap</span><h4>Cədvəli idarə et və nəticəni təqdim et</h4>
+<div class="excel-course-grid"><article><b>Sort</b><p>Verilənləri artan/azalan və ya bir neçə meyar üzrə sıralayır.</p></article><article><b>Filter</b><p>Meyara uyğun sətirləri göstərir, digərlərini müvəqqəti gizlədir.</p></article><article><b>Conditional Formatting</b><p>Şərtə əsasən xanaların görünüşünü dəyişir.</p></article><article><b>Data Validation</b><p>Xanaya daxil edilə bilən verilənlərə qayda qoyur.</p></article><article><b>Charts</b><p>Verilənləri sütun, xətt, dairə və digər diaqramlarla göstərir.</p></article><article><b>Print</b><p>Print Area, Orientation, Margins və miqyas parametrlərini idarə edir.</p></article></div>
+<p><b>Freeze Panes</b> seçilmiş sətir və sütunları sürüşdürmə zamanı görünən saxlayır. <b>Merge & Center</b> xanaları birləşdirir. <b>Wrap Text</b> uzun mətni xanada bir neçə sətirdə göstərir.</p></section>
+<section class="excel-course-lesson"><span class="excel-course-kicker">İnteraktiv praktika</span><h4>Diapazonun ölçüsünü hesabla</h4><p>DİM tipli tapşırıqda verilmiş diapazonun sətir, sütun və xana sayını müəyyən et.</p>
+<div class="excel-range-lab"><label for="excel-range-input">Diapazon</label><input id="excel-range-input" value="A4:D10" spellcheck="false"><button type="button" id="excel-range-calc">Hesabla</button><div id="excel-range-result" aria-live="polite">A4:D10 üçün ölçünü hesabla: 7 sətir × 4 sütun = 28 xana.</div></div>
+</section>
+<section class="excel-course-lesson"><span class="excel-course-kicker">DİM formatında mövzu yoxlaması</span><h4>Excel 2019 — 12 suallıq test</h4><p>Hər sualdan sonra düzgün cavabın izahı göstərilir.</p><div class="excel-quiz-progress"><span id="excel-quiz-progress"></span></div><p id="excel-quiz-count">Sual 1 / 12</p><div id="excel-quiz-question"></div><div id="excel-quiz-options" class="excel-quiz-options"></div><p id="excel-quiz-feedback" aria-live="polite"></p><div class="excel-quiz-controls"><button type="button" id="excel-quiz-next" disabled>Növbəti sual</button><button type="button" id="excel-quiz-restart" hidden>Yenidən başla</button></div><p id="excel-quiz-score"></p></section>
 </div></details>
 <details id="master-topic-03-plan" class="dim-topic master-topic master-featured"><summary>03 · Microsoft PowerPoint 2019 təqdimat proqramı <span class="lesson-ready status-planned">Planlaşdırılıb</span></summary><ul><li>Tablar, qruplar, əmrlər və təqdimat rejimləri.</li><li>Slayd, maket, mövzu, şablon, master slayd və obyektlər.</li><li>Transitions, Animations, Slide Show, Notes Page və Slide Sorter.</li></ul>
 <div class="office-visual-demo" id="powerpoint-visual-demo">
@@ -1907,6 +1928,41 @@ function render(){answered=false;$("word-quiz-count").textContent="Sual "+(qi+1)
 function answer(n){if(answered)return;answered=true;const q=qs[qi],ok=n===q[2];if(ok)score++;[...$("word-quiz-options").children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");if(i===n&&!ok)b.classList.add("wrong");});$("word-quiz-feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];$("word-quiz-next").disabled=false;if(qi===qs.length-1)$("word-quiz-next").textContent="Nəticəni göstər";}
 $("word-quiz-next").addEventListener("click",()=>{if(!answered)return;if(qi<qs.length-1){qi++;$("word-quiz-next").textContent="Növbəti sual";render();}else{$("word-quiz-progress").style.width="100%";$("word-quiz-count").textContent="Test tamamlandı";$("word-quiz-question").textContent="Yekun nəticə";$("word-quiz-options").innerHTML="";$("word-quiz-feedback").textContent="";$("word-quiz-next").hidden=true;$("word-quiz-restart").hidden=false;$("word-quiz-score").textContent="Nəticə: "+score+" / "+qs.length+" ("+Math.round(score/qs.length*100)+"%).";}});
 $("word-quiz-restart").addEventListener("click",()=>{qi=0;score=0;$("word-quiz-next").textContent="Növbəti sual";render();});render();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+$("excel-copy-run")?.addEventListener("click",()=>{$("excel-copy-result").textContent="=$B$1*C3";$("excel-copy-explain").textContent="D3-də düstur =$B$1*C3 olur: mütləq istinad $B$1 dəyişmir, nisbi istinad C2 isə bir sətir aşağı köçərək C3 olur. Nəticə: 10 × 6 = 60.";});
+$("excel-range-calc")?.addEventListener("click",()=>{
+ const v=$("excel-range-input").value.trim().toUpperCase().replace(/\$/g,"");
+ const m=v.match(/^([A-Z]+)([1-9][0-9]*):([A-Z]+)([1-9][0-9]*)$/);
+ if(!m){$("excel-range-result").textContent="Diapazonu A1:B5 formatında daxil et.";return;}
+ const col=x=>[...x].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0);
+ const c1=col(m[1]),r1=Number(m[2]),c2=col(m[3]),r2=Number(m[4]);
+ if(c2<c1||r2<r1){$("excel-range-result").textContent="Diapazonun son xanası başlanğıc xanadan əvvəl ola bilməz.";return;}
+ const rows=r2-r1+1,cols=c2-c1+1;
+ $("excel-range-result").textContent=rows+" sətir × "+cols+" sütun = "+(rows*cols)+" xana.";
+});
+const qs=[
+["Excel faylının bütövünə nə deyilir?",["Worksheet","Workbook","Cell","Range"],1,"Workbook bir və ya bir neçə iş vərəqini saxlayan iş kitabıdır."],
+["C sütunu ilə 4-cü sətrin kəsişməsindəki xananın ünvanı hansıdır?",["4C","C4","C:4","C(4)"],1,"Xana ünvanında əvvəl sütun hərfi, sonra sətir nömrəsi yazılır: C4."],
+["A4:D10 diapazonunda neçə xana var?",["24","26","28","30"],2,"Sətir sayı 10−4+1=7, sütun sayı 4-dür. 7×4=28 xana."],
+["Düsturda A1 istinadı başqa xanaya köçürüldükdə dəyişirsə, bu hansı istinaddır?",["Mütləq","Nisbi","Sabit mətn","Xarici"],1,"A1 nisbi istinaddır və köçürülən mövqeyə uyğun dəyişir."],
+["Hansı istinad tam mütləqdir?",["A1","$A1","A$1","$A$1"],3,"$A$1 həm sütunu, həm də sətri sabit saxlayır."],
+["=SUM(A1:A5) funksiyası nə edir?",["Orta qiyməti tapır","Ədədləri toplayır","Mətn uzunluğunu tapır","Şərti yoxlayır"],1,"SUM göstərilən diapazondakı ədədi qiymətləri toplayır."],
+["COUNT və COUNTA funksiyalarının əsas fərqi hansıdır?",["COUNT boş olmayan bütün xanaları sayır","COUNTA yalnız ədədləri sayır","COUNT ədədi xanaları, COUNTA boş olmayan xanaları sayır","Hər ikisi yalnız mətn sayır"],2,"COUNT ədədi qiymətləri; COUNTA isə boş olmayan xanaları sayır."],
+["=IF(A1>=51,"Keçdi","Kəsildi") düsturu nə edir?",["A1 xanasını silir","Şərtə əsasən iki nəticədən birini qaytarır","A1-i sıralayır","Mətnin uzunluğunu hesablayır"],1,"IF şərt doğrudursa birinci, əks halda ikinci nəticəni qaytarır."],
+["=RIGHT("Excel",2) nəticəsi nədir?",["Ex","ce","el","Excel"],2,"RIGHT mətnin sağından göstərilən sayda simvol qaytarır: el."],
+["Mətn tipli arqumentin ədəd tələb edən hesablamada istifadəsi hansı xətaya səbəb ola bilər?",["#VALUE!","#REF!","#NAME?","#DIV/0!"],0,"Uyğun olmayan verilən tipi və ya arqument #VALUE! xətasına səbəb ola bilər."],
+["=COUNTIF(A1:A10,">50") funksiyası nəyi hesablayır?",["50-dən kiçik qiymətləri","50-dən böyük qiymətə uyğun xanaların sayını","Boş xanaları","Mətn simvollarını"],1,"COUNTIF verilən şərtə uyğun gələn xanaların sayını hesablayır."],
+["=POWER(3,2) funksiyasının nəticəsi neçədir?",["6","8","9","12"],2,"POWER(3,2) = 3² = 9."]
+];
+let qi=0,score=0,answered=false;
+function render(){answered=false;$("excel-quiz-count").textContent="Sual "+(qi+1)+" / "+qs.length;$("excel-quiz-progress").style.width=(qi/qs.length*100)+"%";$("excel-quiz-question").textContent=qs[qi][0];$("excel-quiz-options").innerHTML="";qs[qi][1].forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.textContent=String.fromCharCode(65+i)+") "+v;b.addEventListener("click",()=>answer(i));$("excel-quiz-options").appendChild(b);});$("excel-quiz-feedback").textContent="";$("excel-quiz-next").disabled=true;$("excel-quiz-next").hidden=false;$("excel-quiz-restart").hidden=true;$("excel-quiz-score").textContent="";}
+function answer(n){if(answered)return;answered=true;const q=qs[qi],ok=n===q[2];if(ok)score++;[...$("excel-quiz-options").children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");if(i===n&&!ok)b.classList.add("wrong");});$("excel-quiz-feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];$("excel-quiz-next").disabled=false;if(qi===qs.length-1)$("excel-quiz-next").textContent="Nəticəni göstər";}
+$("excel-quiz-next").addEventListener("click",()=>{if(!answered)return;if(qi<qs.length-1){qi++;$("excel-quiz-next").textContent="Növbəti sual";render();}else{$("excel-quiz-progress").style.width="100%";$("excel-quiz-count").textContent="Test tamamlandı";$("excel-quiz-question").textContent="Yekun nəticə";$("excel-quiz-options").innerHTML="";$("excel-quiz-feedback").textContent="";$("excel-quiz-next").hidden=true;$("excel-quiz-restart").hidden=false;$("excel-quiz-score").textContent="Nəticə: "+score+" / "+qs.length+" ("+Math.round(score/qs.length*100)+"%).";}});
+$("excel-quiz-restart").addEventListener("click",()=>{qi=0;score=0;$("excel-quiz-next").textContent="Növbəti sual";render();});render();
 })();
 </script>
 </body></html>
