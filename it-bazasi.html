@@ -734,6 +734,43 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 </div>
 <div class="lab-warning">Yalnız təlim datasıdır. Bu laboratoriya heç bir hesabı bloklamır, cihazı izolyasiya etmir və real loglara çıxış etmir. Real insidentdə təşkilatın IR proseduruna və sübutların qorunması qaydalarına əməl et.</div>
 </div></div></section>
+
+<section id="fileServerLab" class="container" style="padding:28px 0 34px">
+<div class="section-head"><div class="section-kicker">InfoTech Lab · Windows Server</div><h2>File Server, NTFS və Share Permissions</h2><p class="section-desc">Şəbəkə paylaşımı və NTFS icazələrini ayrı yoxla, effektiv giriş hüququnu müəyyən et və audit sübutlarını tap.</p></div>
+<div class="topic-card">
+<div class="lab-warning"><strong>Təhlükəsiz praktika:</strong> yalnız DC01-dən ayrı test Windows klientində və test qovluğunda işlə. Mövcud paylaşım və ACL-ləri dəyişməzdən əvvəl icazələri qeydə al, backup/rollback planı hazırla. Aşağıdakı əmrlər nümunədir; sayt onları icra etmir.</div>
+<h3>1. İcazə modelini anla</h3>
+<p><strong>Share permissions</strong> şəbəkə paylaşımı üzərindən çıxışa, <strong>NTFS permissions</strong> isə fayl/qovluq obyektinə girişə nəzarət edir. Şəbəkə üzərindən daxil olduqda hər iki qat tətbiq olunur; adətən daha məhdud nəticə qüvvədə qalır. Lokal girişdə Share icazəsi tətbiq edilmir.</p>
+<ol><li>İstifadəçi → AD Security Group → paylaşım icazəsi.</li><li>NTFS ACL-də ayrıca qrup hüquqları təyin edilir.</li><li>Effective access istifadəçinin bütün qrup üzvlükləri və Allow/Deny qaydaları nəzərə alınaraq yoxlanır.</li></ol>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
+<div class="lab-task-card"><h4>Share: Change</h4><p>Şəbəkə üzərindən oxuma, yaratma, dəyişmə və silmə kimi əməliyyatlara imkan verə bilər.</p></div>
+<div class="lab-task-card"><h4>NTFS: Modify</h4><p>Faylı oxuma/yazma, dəyişmə və silmə hüquqlarını əhatə edir; icazələri idarə etmək hüququ ilə eyni deyil.</p></div>
+<div class="lab-task-card"><h4>Full Control</h4><p>İcazələri dəyişmək və sahibliklə bağlı daha geniş hüquqlar verə bilər. Minimum zəruri səlahiyyət prinsipini tətbiq et.</p></div>
+</div>
+<h3>2. Yoxlama mərhələsi</h3>
+<label for="fileServerStage">Mərhələni seç</label>
+<select id="fileServerStage" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="plan">1 · Qovluq və qrup dizaynı</option><option value="share">2 · Share icazələrini yoxla</option><option value="ntfs">3 · NTFS ACL-i yoxla</option><option value="effective">4 · Effective Access və test</option><option value="audit">5 · Audit və sübut</option><option value="rollback">6 · Dəyişiklik və rollback</option>
+</select>
+<div class="lab-status" id="fileServerGuide" aria-live="polite"></div>
+<h4 style="margin-top:14px">PowerShell / CMD nümunələri</h4>
+<pre class="lab-output" id="fileServerCommands"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyFileServerCommands" type="button">Əmrləri kopyala</button></div>
+<div class="lab-status" id="fileServerCopyStatus" aria-live="polite">Server, paylaşım yolu və qrup adlarını öz test mühitinə uyğunlaşdır.</div>
+<h3 style="margin-top:22px">3. Effektiv icazəni müəyyən et</h3>
+<p class="lab-help">Təlim ssenarisi: istifadəçi həm <code>GG-Finance-Read</code>, həm də <code>GG-Project-Modify</code> qrupunun üzvüdür. Paylaşım icazəsi Change, NTFS icazəsi isə yalnız Read olarsa, şəbəkə üzərindən nəticə nədir?</p>
+<label for="fileServerDecision">Cavab</label>
+<select id="fileServerDecision" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Cavab seç...</option><option value="change">Change — Share daha genişdir</option><option value="read">Read — NTFS qatı daha məhduddur</option><option value="full">Full Control — qrup üzvlüyü hüquqları birləşdirir</option></select>
+<button class="lab-btn" id="checkFileServerDecision" type="button">Cavabı yoxla</button>
+<div class="lab-status" id="fileServerDecisionFeedback" aria-live="polite">Hər iki icazə qatını birlikdə qiymətləndir.</div>
+<h3 style="margin-top:22px">4. Audit qeydi</h3>
+<label for="fileServerEvidence">Ticket, paylaşım, hesab/qruplar, Share icazəsi, NTFS icazəsi, test nəticəsi və Event ID-ni qeyd et</label>
+<textarea id="fileServerEvidence" class="lab-editor" style="min-height:100px" placeholder="Ticket: HD-...&#10;Share: \\FS01\Finance&#10;İstifadəçi/qruplar: ...&#10;Share + NTFS: ...&#10;Test: ...&#10;Audit sübutu: ..."></textarea>
+<button class="lab-btn" id="checkFileServerEvidence" type="button">Qeydi yoxla</button>
+<div class="lab-status" id="fileServerEvidenceFeedback" aria-live="polite">Həssas məlumat daxil etmə.</div>
+<div class="lab-warning" style="margin-top:16px">Audit qeydləri: 5140 — şəbəkə paylaşımına giriş; 5145 — paylaşım obyektinə girişin yoxlanması (Detailed File Share audit aktivdirsə); 4663 — obyektə giriş cəhdi, uyğun Object Access/File System audit və SACL tələb edə bilər. Hadisələrin yaranması audit siyasəti, SACL, OS versiyası və əməliyyat növündən asılıdır.</div>
+</div>
+</section>
 <section id="final-assessment" class="container" style="padding:32px 0 56px">
 <div class="section-head"><div class="section-kicker">InfoTech · Yekun qiymətləndirmə</div><h2>IT Bazasının bilik yoxlaması</h2><p class="section-desc">10 dərs üzrə 15 suallıq qarışıq sınaq. Cavablarını seç, nəticəni hesabla və izahlarla səhvlərini təhlil et. Bu, tədris yoxlamasıdır, rəsmi sertifikasiya imtahanı deyil.</p></div>
 <div class="topic-card" id="itFinalQuiz"><div id="itQuizQuestions" class="lab-task-grid"></div><div class="lab-actions"><button class="lab-btn" id="gradeItQuiz" type="button">Cavabları yoxla</button><button class="lab-btn secondary" id="resetItQuiz" type="button">Yenidən başla</button></div><div class="lab-status" id="itQuizResult" aria-live="polite">15 sual · Hər sual 1 bal.</div></div>
