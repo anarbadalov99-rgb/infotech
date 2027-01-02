@@ -185,6 +185,33 @@
     .master-note { margin:13px 0 0; color:var(--muted); font-size:.8rem; }
     @media(max-width:850px){.master-priority,.master-grid,.master-method{grid-template-columns:1fr}}
 
+    .master-lesson { margin:28px 0; padding:24px; border:1px solid rgba(56,213,232,.24); border-radius:22px; background:linear-gradient(145deg,rgba(16,39,63,.94),rgba(9,25,43,.94)); }
+    .master-lesson-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap; margin-bottom:18px; }
+    .master-lesson-head h3 { margin:0 0 7px; font-size:1.35rem; }
+    .master-lesson-head p { margin:0; color:var(--muted); font-size:.9rem; max-width:760px; }
+    .master-lesson-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .master-lesson details { border:1px solid var(--line); border-radius:13px; padding:15px 17px; background:rgba(255,255,255,.025); }
+    .master-lesson summary { cursor:pointer; font-weight:800; color:#e7f7ff; }
+    .master-lesson details p,.master-lesson details li { color:var(--muted); font-size:.88rem; line-height:1.65; }
+    .master-lesson details ul { padding-left:19px; }
+    .master-example { margin:12px 0; padding:12px 14px; border-left:3px solid var(--cyan); border-radius:0 9px 9px 0; background:rgba(56,213,232,.055); color:#d8f3f7; font-size:.88rem; }
+    .master-practice { margin-top:23px; }
+    .master-practice h4 { margin:0 0 12px; font-size:1.08rem; }
+    .master-task { margin:9px 0; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.02); }
+    .master-task summary { padding:12px 15px; cursor:pointer; color:#e8f5ff; font-weight:700; font-size:.9rem; }
+    .master-task p { margin:0; padding:0 15px 14px; color:var(--muted); font-size:.87rem; }
+    .master-quiz { margin-top:24px; padding:20px; border:1px solid rgba(56,213,232,.25); border-radius:17px; background:rgba(4,17,31,.48); }
+    .master-quiz-top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.83rem; font-weight:750; }
+    .master-quiz h4 { margin:18px 0 14px; font-size:1.08rem; }
+    .master-quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .master-quiz-feedback { min-height:28px; margin:13px 0 8px; color:var(--muted); font-size:.88rem; }
+    .master-quiz-actions { display:flex; flex-wrap:wrap; gap:9px; }
+    .master-quiz-actions button { border:1px solid var(--line); border-radius:10px; padding:9px 14px; color:var(--text); background:rgba(255,255,255,.06); cursor:pointer; font-weight:750; }
+    .master-quiz-actions button:disabled { opacity:.45; cursor:default; }
+    .master-quiz-result { margin-top:14px; color:var(--muted); font-size:.9rem; }
+    @media(max-width:850px){.master-lesson-grid,.master-quiz-options{grid-template-columns:1fr}}
+
+
     /* InfoTech Academy — structured learning paths */
     .academy-intro { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 25px; }
     .academy-point { padding:17px 18px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
@@ -1674,6 +1701,119 @@ h1 { color: navy; }
       <details class="dim-topic"><summary>13 · İnternet qlobal şəbəkəsi</summary><ul><li>İnternet xidmətləri, WWW, brauzer və axtarış sistemləri.</li><li>URL, domen, DNS, elektron poçt və fayl ötürülməsi.</li><li>İnternetə qoşulma növləri və əsas protokollar.</li></ul></details>
     </div>
 
+    <section class="master-lesson" id="master-lesson-01">
+      <div class="master-lesson-head">
+        <div>
+          <span class="dim-tag">Dərs 01 · İnformatikanın əsasları</span>
+          <h3>İnformatika və onun əsas anlayışları</h3>
+          <p>İnformasiya, verilən və bilik anlayışları; informasiya xassələri və prosesləri; təqdimetmə formaları; ölçü vahidləri və sadə kodlaşdırma məsələləri. Mövzu magistratura imtahanlarında rast gəlinən anlayış fərqləndirmə və hesablama tipli tapşırıqlara uyğun qurulub.</p>
+        </div>
+        <span class="course-level">Dərs 01 / 13</span>
+      </div>
+      <div class="master-lesson-grid">
+        <details open>
+          <summary>1. İnformatika nəyi öyrənir?</summary>
+          <p><strong>İnformatika</strong> informasiyanın alınması, saxlanması, emalı, ötürülməsi və istifadəsinin üsul və vasitələrini öyrənən sahədir. Kompüter elmləri ilə sıx bağlı olsa da, yalnız kompüter qurğularının öyrənilməsi ilə məhdudlaşmır.</p>
+          <p>Əsas anlayışlar: informasiya, informasiya prosesi, verilən, alqoritm, informasiya sistemi, texniki və proqram vasitələri.</p>
+          <div class="master-example">Yadda saxla: kompüter informasiyanın emalı üçün istifadə olunan vasitələrdən biridir; informatika isə daha geniş sahəni əhatə edir.</div>
+        </details>
+        <details>
+          <summary>2. İnformasiya, verilən və bilik</summary>
+          <p><strong>İnformasiya</strong> obyekt, hadisə və proseslər haqqında qəbul edən üçün məna daşıyan məlumatdır. <strong>Verilən</strong> informasiyanın saxlanma, emal və ötürülmə üçün müəyyən formada təqdim olunmuş ifadəsidir. <strong>Bilik</strong> isə mənimsənilmiş və qərarvermədə istifadə edilə bilən informasiyadır.</p>
+          <p>Məsələn, “otaqda temperatur 22°C-dir” verilən kimi yazıla bilər; bu göstəricinin normal otaq temperaturu olduğunu anlamaq informasiya, ona əsasən istilik sistemini tənzimləmək isə bilikdən istifadədir.</p>
+        </details>
+        <details>
+          <summary>3. İnformasiyanın əsas xassələri</summary>
+          <ul>
+            <li><strong>Doğruluq:</strong> real vəziyyəti düzgün əks etdirməsi.</li>
+            <li><strong>Etibarlılıq:</strong> mənbəyə və təqdimata güvənmək mümkün olması.</li>
+            <li><strong>Dolğunluq:</strong> qərar vermək üçün kifayət qədər məlumatın olması.</li>
+            <li><strong>Aktuallıq:</strong> cari vaxt üçün əhəmiyyətini saxlaması.</li>
+            <li><strong>Aydınlıq:</strong> qəbul edən tərəfindən başa düşülməsi.</li>
+            <li><strong>Əlçatanlıq:</strong> lazım olan vaxt əldə edilə bilməsi.</li>
+          </ul>
+          <p>Bir məlumat eyni zamanda doğru, lakin köhnə olduğuna görə aktual olmaya bilər.</p>
+        </details>
+        <details>
+          <summary>4. İnformasiya prosesləri</summary>
+          <ul>
+            <li><strong>Toplanma:</strong> müşahidə, ölçmə, sorğu və digər üsullarla məlumat əldə etmək.</li>
+            <li><strong>Saxlanma:</strong> yaddaşda və ya daşıyıcıda qorumaq.</li>
+            <li><strong>Emal:</strong> hesablama, çeşidləmə, axtarış, müqayisə və dəyişdirmə.</li>
+            <li><strong>Ötürülmə:</strong> mənbədən qəbulediciyə rabitə kanalı ilə çatdırmaq.</li>
+            <li><strong>Axtarış və istifadə:</strong> lazım olan məlumatı tapıb tətbiq etmək.</li>
+            <li><strong>Mühafizə:</strong> icazəsiz giriş, dəyişiklik və itkidən qorumaq.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>5. İnformasiyanın təqdimetmə formaları</summary>
+          <p>İnformasiya mətn, ədədi verilən, qrafik təsvir, səs və video formasında təqdim edilə bilər. Kompüterdə bütün bu formalar rəqəmsal kodlarla ifadə olunur.</p>
+          <p><strong>Analoq siqnal</strong> zaman və ya qiymət üzrə fasiləsiz dəyişə bilər. <strong>Rəqəmsal siqnal</strong> diskret qiymətlərlə, kompüterdə isə ikilik kodlarla təqdim olunur.</p>
+        </details>
+        <details>
+          <summary>6. İnformasiyanın miqdarı və əlifba yanaşması</summary>
+          <p>Əgər əlifbada N sayda bərabər ehtimallı simvol varsa, bir simvolun informasiya miqdarı Hartli düsturu ilə hesablanır: <strong>I = log₂N bit</strong>. Mümkün simvolların sayı 2-nin qüvvəti deyilsə, sabit uzunluqlu ikilik kod üçün minimum bit sayı <strong>k = ⌈log₂N⌉</strong> olur.</p>
+          <div class="master-example">Məsələn, 32 simvolluq əlifba üçün log₂32 = 5 bit; 30 simvolluq əlifba üçün sabit uzunluqlu kodda ⌈log₂30⌉ = 5 bit lazımdır.</div>
+        </details>
+        <details>
+          <summary>7. Ölçü vahidləri</summary>
+          <ul>
+            <li>1 bit – ən kiçik informasiya vahidi.</li>
+            <li>1 bayt = 8 bit.</li>
+            <li>1 KB = 1024 bayt; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB (ənənəvi ikilik hesablamada).</li>
+          </ul>
+          <p>Diqqət: bəzi istehsalçı və sistemlərdə KB/MB onluq (1000 əsaslı) mənada da işlədilir. İmtahan məsələsində verilmiş vahid konvensiyasına əməl et.</p>
+        </details>
+        <details>
+          <summary>8. Mətnin informasiya həcmi</summary>
+          <p>Sabit uzunluqlu kodlaşdırmada mətnin həcmi simvolların sayı ilə bir simvola düşən bit sayının hasilidir: <strong>I = K × i</strong>. Burada K simvolların sayı, i isə bir simvolun kod uzunluğudur.</p>
+          <div class="master-example">120 simvol × 8 bit = 960 bit = 120 bayt. Boşluq və durğu işarələri də simvol sayılır.</div>
+        </details>
+        <details>
+          <summary>9. İkilik kodlaşdırmanın məntiqi</summary>
+          <p>Kompüterin rəqəmsal qurğuları iki sabit vəziyyətlə işləyə bildiyindən informasiyanın ikilik (0 və 1) kodla təqdim edilməsi geniş yayılmışdır. Bir bit 0 və ya 1 qiymətini alır; n bitlə 2ⁿ müxtəlif kombinasiya yaratmaq mümkündür.</p>
+          <p>8 bitlə 2⁸ = 256 fərqli kombinasiya kodlaşdırıla bilər.</p>
+        </details>
+        <details>
+          <summary>10. Say sistemlərinə qısa giriş</summary>
+          <p>Say sistemi ədədlərin yazılış qaydasıdır. Mövqeli sistemdə rəqəmin qiyməti onun mövqeyindən asılıdır. Əsaslar: ikilik (2), səkkizlik (8), onluq (10), onaltılıq (16).</p>
+          <p>Mövqeli yazılışın ümumi prinsipi: rəqəmlər uyğun əsasın qüvvətləri ilə vurulur və cəmlənir. Bu dərsdə anlayışa giriş verilir; çevirmə və hesab əməliyyatları ayrıca məşq blokunda möhkəmləndiriləcək.</p>
+        </details>
+      </div>
+      <div class="master-practice">
+        <h4>20 praktiki tapşırıq – həlli açmaq üçün üzərinə kliklə</h4>
+        <details class="master-task"><summary>1. “İnformatika yalnız kompüterin hissələrini öyrənir” fikrini qiymətləndir.</summary><p>Yanlışdır. İnformatika informasiyanın alınması, saxlanması, emalı, ötürülməsi və istifadəsi üsullarını da öyrənir.</p></details>
+        <details class="master-task"><summary>2. Verilən, informasiya və bilik anlayışlarını fərqləndir.</summary><p>Verilən – formal təqdim olunmuş qiymət; informasiya – məna daşıyan məlumat; bilik – mənimsənilmiş və qərarvermədə istifadə olunan informasiya.</p></details>
+        <details class="master-task"><summary>3. Hava proqnozu ötən həftəyə aiddir. Hansı informasiya xassəsi zəifləyib?</summary><p>Aktuallıq. Məlumat doğru ola bilər, lakin cari qərar üçün köhnəlmiş ola bilər.</p></details>
+        <details class="master-task"><summary>4. Ölçmə cihazından göstəricinin götürülməsi hansı prosesdir?</summary><p>İnformasiyanın toplanması (alınması).</p></details>
+        <details class="master-task"><summary>5. Faylın SSD-də yazılması hansı informasiya prosesidir?</summary><p>Saxlanma.</p></details>
+        <details class="master-task"><summary>6. Siyahının əlifba sırası ilə düzülməsi hansı prosesdir?</summary><p>Emal, daha dəqiq desək çeşidləmə.</p></details>
+        <details class="master-task"><summary>7. E-poçtun göndəricidən alıcıya çatdırılması hansı prosesdir?</summary><p>Ötürülmə.</p></details>
+        <details class="master-task"><summary>8. 64 simvolluq əlifbada bir simvolun informasiya miqdarını hesabla.</summary><p>I = log₂64 = 6 bit.</p></details>
+        <details class="master-task"><summary>9. 100 simvolluq əlifba üçün sabit uzunluqlu kodda minimum neçə bit lazımdır?</summary><p>k = ⌈log₂100⌉ = 7 bit, çünki 2⁶=64 kifayət etmir, 2⁷=128 isə 100 simvolu kodlaşdırır.</p></details>
+        <details class="master-task"><summary>10. 250 simvol 8 bitlə kodlaşdırılıb. Həcmi bitlə və baytla tap.</summary><p>250×8=2000 bit; 2000÷8=250 bayt.</p></details>
+        <details class="master-task"><summary>11. 3 KB neçə baytdır? (1 KB=1024 bayt)</summary><p>3×1024=3072 bayt.</p></details>
+        <details class="master-task"><summary>12. 4096 bit neçə baytdır?</summary><p>4096÷8=512 bayt.</p></details>
+        <details class="master-task"><summary>13. 2 MB neçə KB-dir? (1 MB=1024 KB)</summary><p>2×1024=2048 KB.</p></details>
+        <details class="master-task"><summary>14. 5 bayt neçə bitdir?</summary><p>5×8=40 bit.</p></details>
+        <details class="master-task"><summary>15. 8 bit neçə müxtəlif ikilik kombinasiya yarada bilər?</summary><p>2⁸=256 kombinasiya.</p></details>
+        <details class="master-task"><summary>16. 6 bitlə maksimum neçə fərqli kod yaratmaq olar?</summary><p>2⁶=64 fərqli kod.</p></details>
+        <details class="master-task"><summary>17. 80 simvolluq mətn 1 simvola 7 bit ayrılmaqla kodlanır. Həcmi tap.</summary><p>80×7=560 bit = 70 bayt.</p></details>
+        <details class="master-task"><summary>18. 1,5 KB neçə bitdir? (1 KB=1024 bayt)</summary><p>1,5×1024=1536 bayt; 1536×8=12288 bit.</p></details>
+        <details class="master-task"><summary>19. 16 simvolluq əlifbanın bir simvolu neçə bitlə kodlaşdırıla bilər?</summary><p>log₂16=4 bit.</p></details>
+        <details class="master-task"><summary>20. 1000 simvolluq mətn 1 simvola 2 bayt ayrılmaqla saxlanılır. Həcmi KB ilə tap.</summary><p>1000×2=2000 bayt; 2000÷1024≈1,953 KB.</p></details>
+      </div>
+      <div class="master-quiz" id="masterQuiz01">
+        <div class="master-quiz-top"><span id="masterQ01Level">Asan</span><span id="masterQ01Progress">1 / 30</span><span id="masterQ01Score">Bal: 0</span></div>
+        <div class="quiz-track"><span id="masterQ01Bar" style="width:3.33%"></span></div>
+        <h4 id="masterQ01Question">Sual yüklənir...</h4>
+        <div class="master-quiz-options" id="masterQ01Options"></div>
+        <div class="master-quiz-feedback" id="masterQ01Feedback" aria-live="polite"></div>
+        <div class="master-quiz-actions"><button type="button" id="masterQ01Next" disabled>Növbəti sual</button><button type="button" id="masterQ01Restart">Yenidən başla</button></div>
+        <div class="master-quiz-result" id="masterQ01Result" aria-live="polite"></div>
+      </div>
+    </section>
+
     <div class="section-head master-subhead">
       <div class="section-kicker">Hazırlıq strategiyası</div>
       <h3>Hansı mövzulara necə hazırlaşacağıq?</h3>
@@ -2650,5 +2790,48 @@ el("dimQ11Next").addEventListener("click",()=>{if(!answered)return;if(pos===data
 </script>
 <script>(function(){const data=[["Şəbəkənin məqsədi?",["Oyun","Məlumat və resurs paylaşmaq","Monitor","Fayl silmək"],1,"Şəbəkə məlumat və resurs paylaşımı üçündür."],["Məktəb binasındakı kompüter şəbəkəsi?",["WAN","MAN","LAN","PAN"],2,"LAN lokal şəbəkədir."],["Bluetooth qulaqlıq hansı şəbəkədir?",["WPAN","WAN","MAN","WLAN"],0,"Bluetooth şəxsi yaxınməsafəli WPAN texnologiyasıdır."],["Mərkəzi switch-ə qoşulma topologiyası?",["Halqa","Şin","Ulduz","Tor"],2,"Ulduz topologiyasında qurğular mərkəzi qurğuya qoşulur."],["Domen adını IP ilə əlaqələndirən xidmət?",["FTP","DNS","SMTP","Bluetooth"],1,"DNS domen adını IP ünvanı ilə əlaqələndirir."],["Veb-səhifələr üçün protokol?",["HTTP","SMTP","POP3","GPRS"],0,"HTTP veb-resurslarla mübadilə protokoludur."],["Elektron məktub göndərmə protokolu?",["IMAP","POP3","SMTP","DNS"],2,"SMTP məktubların göndərilməsi üçündür."],["MAC ünvanına əsasən kadrları ötürən qurğu?",["Modem","Switch","Router","Repeater"],1,"Switch MAC ünvanına əsasən uyğun porta ötürür."],["IPv4 okteti hansı aralıqdadır?",["1–100","0–255","0–999","10–500"],1,"IPv4 okteti 0–255 aralığındadır."],["WWW nədir?",["İnternetin özü","Yalnız e-poçt","İnternetdə veb-səhifələr sistemi","ƏS"],2,"WWW İnternet üzərindən işləyən veb-resurslar sistemidir."],["Şəhər miqyaslı şəbəkə?",["PAN","MAN","LAN","WPAN"],1,"MAN şəhər miqyaslı şəbəkədir."],["Ölkələrarası geniş ərazi şəbəkəsi?",["LAN","PAN","WAN","WLAN"],2,"WAN geniş coğrafi ərazini əhatə edir."],["Bir şəbəkədə ulduz və halqa topologiyalarının birləşdirilməsi necə adlanır?",["Şin topologiyası","Ulduz topologiyası","Halqa topologiyası","Qarışıq topologiya"],3,"Qarışıq topologiya iki və ya daha çox topologiyanın bir şəbəkədə birləşdirilməsidir."],["Router-in əsas funksiyası?",["Çap","Şəbəkələr arasında paket yönləndirmək","Görüntü","Fayl sıxmaq"],1,"Router IP şəbəkələri arasında paketləri marşrutlaşdırır."],["Məlumatı işıq impulsları ilə ötürən mühit?",["Koaksial","Burulmuş cüt","Optik lif","Bluetooth"],2,"Optik lif məlumatı işıq impulsları ilə ötürür."],["Wi-Fi hansı şəbəkə üçün istifadə olunur?",["WLAN","WAN","MAN","PAN"],0,"Wi-Fi simsiz lokal şəbəkə texnologiyasıdır."],["TCP-nin əsas xüsusiyyəti?",["Simsiz olması","Etibarlı, ardıcıllığı qorunan ötürmə","DNS çevirmə","Poçt göndərmə"],1,"TCP etibarlı ötürmə təmin edir."],["POP3 və IMAP nə üçündür?",["Poçtu almaq/idarə etmək","Veb dizayn","Router","Domen qeydiyyatı"],0,"POP3 və IMAP poçtun alınması və idarəsi üçündür."],["Server müştəri–server modelində nə edir?",["Sorğu göndərir","Xidmət və resurs təqdim edir","Kabel əvəz edir","Müştərini söndürür"],1,"Server müştərilərə xidmət təqdim edir."],["https://example.com/info URL-ində resurs yolu?",["https","example.com","/info","com"],2,"/info URL-in resurs yoludur."],["Switch və router fərqi?",["Eyni funksiyadır","Switch lokal, router şəbəkələrarası yönləndirir","Router printer qoşur","Switch DNS-dir"],1,"Switch lokal, router şəbəkələrarası yönləndirmə edir."],["192.168.1.300 niyə düzgün IPv4 deyil?",["Qısadır","300 oktet maksimumunu aşır","Nöqtə olmaz","Hərflə başlamalıdır"],1,"IPv4 okteti 0–255 aralığında olmalıdır."],["İnternet və WWW fərqi?",["WWW infrastruktur, İnternet səhifədir","İnternet qlobal şəbəkə, WWW onun xidmətidir","Eynidir","WWW yalnız poçtdur"],1,"WWW İnternetin xidmətlərindən biridir."],["GPRS hansı texnologiyadır?",["GSM-də paket məlumat ötürülməsi","Optik lif","Veb formatı","Poçt protokolu"],0,"GPRS GSM mobil şəbəkəsində paket məlumat xidmətidir."],["Li-Fi məlumatı hansı mühitlə ötürür?",["Səs","Görünən işıq","Mis kabel","Maqnit lent"],1,"Li-Fi görünən işıqla məlumat ötürmə konsepsiyasıdır."],["DNS işləməsə hansı problem yarana bilər?",["Domenin IP-yə çevrilməməsi","Monitor sönər","Klaviatura dayanır","RAM boşalar"],0,"DNS domen adını IP ilə əlaqələndirir."],["Telefonun Wi-Fi ilə router-ə qoşulmasını hansı funksiya təmin edir?",["Access Point","SMTP","DNS","Optik lif"],0,"Access point simsiz qurğuları lokal şəbəkəyə qoşur."],["Paketlərə bölmənin üstünlüyü?",["Hissələr üzrə yönləndirmə","Bir kabeldə qalma","IP ləğvi","Brauzer server olur"],0,"Paket kommutasiyası məlumatı hissələrə bölüb ötürməyə imkan verir."],["Hansı protokol-funksiya cütü yanlışdır?",["SMTP — göndərmə","DNS — domen-IP","HTTP — veb mübadilə","IMAP — əsas göndərmə"],3,"IMAP poçtu almaq və idarə etmək üçündür; göndərmə SMTP-dir."],["Mərkəzi serverdə fayllar saxlanır, kompüterlər sorğu ilə açır. Model?",["P2P","Müştəri–server","Şin","WPAN"],1,"Server resurs təqdim edir, kompüterlər müştəridir."]];const levels=["Asan","Orta","Çətin"];let order=[],pos=0,score=0,wrong=[],answered=false;const el=id=>document.getElementById(id);function start(){order=Array.from({length:data.length},(_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;score=0;wrong=[];answered=false;el("dimQ12Result").innerHTML="";show();}function show(){const q=data[order[pos]];answered=false;el("dimQ12Level").textContent=levels[Math.floor(order[pos]/10)];el("dimQ12Progress").textContent=(pos+1)+" / "+data.length;el("dimQ12ProgressBar").style.width=((pos+1)/data.length*100)+"%";el("dimQ12Question").textContent=(pos+1)+". "+q[0];el("dimQ12Feedback").textContent="";el("dimQ12Options").innerHTML="";el("dimQ12Next").disabled=true;el("dimQ12Next").textContent=pos===data.length-1?"Nəticəni göstər":"Növbəti sual";q[1].forEach((v,i)=>{const btn=document.createElement("button");btn.type="button";btn.className="quiz-option";btn.textContent=String.fromCharCode(65+i)+") "+v;btn.addEventListener("click",()=>choose(i));el("dimQ12Options").appendChild(btn);});}function choose(i){if(answered)return;answered=true;const q=data[order[pos]],buttons=[...el("dimQ12Options").querySelectorAll("button")],ok=i===q[2];buttons.forEach((btn,k)=>{btn.disabled=true;if(k===q[2])btn.classList.add("correct");if(k===i&&!ok)btn.classList.add("incorrect");});if(ok)score++;else wrong.push({q:q[0],chosen:q[1][i],answer:q[1][q[2]],explain:q[3]});el("dimQ12Feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];el("dimQ12Next").disabled=false;}function finish(){el("dimQ12Question").textContent="Test tamamlandı";el("dimQ12Options").innerHTML="";el("dimQ12Feedback").textContent="";el("dimQ12Next").disabled=true;el("dimQ12Result").innerHTML="";const h=document.createElement("h4");h.textContent="Nəticə: "+score+" / "+data.length;el("dimQ12Result").appendChild(h);const p=document.createElement("p");p.textContent="Düzgün cavab: "+score+"; səhv cavab: "+wrong.length+".";el("dimQ12Result").appendChild(p);if(wrong.length){const t=document.createElement("h4");t.textContent="Səhv cavabların təhlili";el("dimQ12Result").appendChild(t);wrong.forEach((w,i)=>{const d=document.createElement("p");d.textContent=(i+1)+". "+w.q+" | Sənin cavabın: "+w.chosen+" | Düzgün cavab: "+w.answer+". "+w.explain;el("dimQ12Result").appendChild(d);});}else{const p2=document.createElement("p");p2.textContent="Əla! Bütün suallar düzgündür.";el("dimQ12Result").appendChild(p2);}}el("dimQ12Next").addEventListener("click",()=>{if(!answered)return;if(pos===data.length-1)finish();else{pos++;show();}});el("dimQ12Restart").addEventListener("click",start);start();})();</script>
 <script>(function(){const data=[["HTML nədir?",["Proqramlaşdırma dili","İşarələmə dili","Əməliyyat sistemi","Verilənlər bazası"],1,"HTML veb-səhifənin strukturunu işarələyir."],["CSS nə üçün istifadə olunur?",["Məlumat bazası","Səhifənin görünüşü","IP ünvanı","Poçt göndərmək"],1,"CSS görünüş və tərtibatı müəyyən edir."],["Səhifənin görünən məzmunu harada yerləşir?",["head","title","body","meta"],2,"body görünən səhifə məzmununu saxlayır."],["Ən yüksək səviyyəli başlıq?",["h6","h1","head","title"],1,"h1 ən yüksək başlıq səviyyəsidir."],["Abzas yaradan teq?",["p","br","hr","img"],0,"p abzas yaradır."],["Nömrələnməmiş siyahı teqi?",["ol","li","ul","dl"],2,"ul işarələnmiş siyahı yaradır."],["Hiperistinad teqi?",["link","a","href","url"],1,"a teqi keçid yaradır."],["Keçidin ünvanını hansı atribut göstərir?",["src","alt","href","class"],2,"href keçidin hədəf ünvanıdır."],["Şəkil əlavə edən teq?",["picturefile","img","src","image"],1,"img teqi şəkil yerləşdirir."],["Şəkil faylının yolunu göstərən atribut?",["href","src","alt","title"],1,"src şəkil mənbəyinin yolunu göstərir."],["Cədvəldə sətir teqi?",["td","th","tr","tabledata"],2,"tr cədvəl sətridir."],["Adi cədvəl xanası?",["td","tr","th","tc"],0,"td məlumat xanasıdır."],["CSS-də mətn rəngi?",["font-color","text","color","background"],2,"color mətn rəngini təyin edir."],["CSS-də fon rəngi?",["background-color","font-style","border","align"],0,"background-color elementin fonunu təyin edir."],["Class selektoru hansı işarə ilə başlayır?",["#",".","@","&"],1,"Class selektoru nöqtə ilə yazılır."],["ID selektoru hansı işarə ilə başlayır?",[".","#","!","*"],1,"ID selektoru # işarəsi ilə yazılır."],["HTML sənədinin başlığını göstərən teq?",["h1","title","header","caption"],1,"title brauzer vərəqinin başlığını təyin edir."],["HTML5 sənəd bəyannaməsi?",["<html5>","<!DOCTYPE html>","<doctype>","<head5>"],1,"DOCTYPE HTML sənəd növünü bildirir."],["Bir xananı iki sütun birləşdirən atribut?",["rowspan","colspan","merge","spanrow"],1,"colspan sütunlar üzrə birləşmə yaradır."],["CSS faylının uzantısı?",[".html",".js",".css",".txt"],2,"CSS kodu .css faylında saxlanır."],["<strong> teqinin semantik mənası?",["Sətirsonu","Vacib mətn","Şəkil","Cədvəl"],1,"strong mətnin vacibliyini bildirir."],["Veb-səhifənin HTML və CSS ilə qurulmasından sonra hansı mərhələ vacibdir?",["Brauzerdə sınaqdan keçirmək və səhvləri düzəltmək","Bütün faylların uzantısını dəyişmək","Kompüteri söndürmək","Şəkilləri təsadüfi silmək"],0,"Hazırlanmış səhifə brauzerdə yoxlanmalı, keçidlər və fayl yolları sınaqdan keçirilməli, tapılan səhvlər düzəldilməlidir."],["HTML-də şərh necə yazılır?",["// şərh","/* şərh */","<!-- şərh -->","## şərh"],2,"HTML şərhi bu sintaksislə yazılır."],["Xarici CSS faylını HTML-ə qoşan element?",["script","style","link","meta"],2,"link elementi xarici stil cədvəlini qoşur."],["CSS-də elementin xaricindəki boşluq?",["padding","margin","border","font-size"],1,"margin elementin xarici boşluğudur."],["CSS-də elementin daxilindəki boşluq?",["padding","margin","outline","color"],0,"padding məzmunla sərhəd arasındakı daxili boşluqdur."],["HTML-də alternativ şəkil mətni atributu?",["title","href","alt","name"],2,"alt şəkil yüklənmədikdə və ekran oxuyucularında alternativ mətn verir."],["Veb-səhifənin strukturunu və görünüşünü uyğunlaşdırın.",["HTML—görünüş, CSS—struktur","HTML—struktur, CSS—görünüş","Hər ikisi yalnız verilənlər bazası","CSS—poçt"],1,"HTML struktur, CSS təqdimat və görünüş üçündür."],["Hansı teq cütü düzgün siyahı yaradır?",["<ol><li>Mətn</li></ol>","<li><ol>Mətn</li>","<ul><p>Mətn</ul>","<list><item>Mətn</item>"],0,"ol/ul siyahı konteyneridir, li isə siyahı elementidir."],["Veb-sayt şablonu nədir?",["HTML sənədinin kodlaşdırma formatı","Əvvəlcədən hazırlanmış səhifə quruluşu və dizayn nümunəsi","Yalnız şəkil faylı","Server protokolu"],1,"Şablon səhifənin quruluş və dizaynını əvvəlcədən təqdim edir; məzmun və görünüş sonradan məqsədə uyğunlaşdırılır."]];const levels=["Asan","Orta","Çətin"];let order=[],pos=0,score=0,wrong=[],answered=false;const el=id=>document.getElementById(id);function start(){order=Array.from({length:data.length},(_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;score=0;wrong=[];el("dimQ13Result").innerHTML="";show();}function show(){const q=data[order[pos]];answered=false;el("dimQ13Level").textContent=levels[Math.floor(order[pos]/10)];el("dimQ13Progress").textContent=(pos+1)+" / "+data.length;el("dimQ13ProgressBar").style.width=((pos+1)/data.length*100)+"%";el("dimQ13Question").textContent=(pos+1)+". "+q[0];el("dimQ13Feedback").textContent="";el("dimQ13Options").innerHTML="";el("dimQ13Next").disabled=true;el("dimQ13Next").textContent=pos===data.length-1?"Nəticəni göstər":"Növbəti sual";q[1].forEach((v,i)=>{const btn=document.createElement("button");btn.type="button";btn.className="quiz-option";btn.textContent=String.fromCharCode(65+i)+") "+v;btn.addEventListener("click",()=>choose(i));el("dimQ13Options").appendChild(btn);});}function choose(i){if(answered)return;answered=true;const q=data[order[pos]],buttons=[...el("dimQ13Options").querySelectorAll("button")],ok=i===q[2];buttons.forEach((btn,k)=>{btn.disabled=true;if(k===q[2])btn.classList.add("correct");if(k===i&&!ok)btn.classList.add("incorrect");});if(ok)score++;else wrong.push({q:q[0],chosen:q[1][i],answer:q[1][q[2]],explain:q[3]});el("dimQ13Feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];el("dimQ13Next").disabled=false;}function finish(){el("dimQ13Question").textContent="Test tamamlandı";el("dimQ13Options").innerHTML="";el("dimQ13Feedback").textContent="";el("dimQ13Next").disabled=true;el("dimQ13Result").innerHTML="";const h=document.createElement("h4");h.textContent="Nəticə: "+score+" / "+data.length;el("dimQ13Result").appendChild(h);const p=document.createElement("p");p.textContent="Düzgün cavab: "+score+"; səhv cavab: "+wrong.length+".";el("dimQ13Result").appendChild(p);if(wrong.length){const t=document.createElement("h4");t.textContent="Səhv cavabların təhlili";el("dimQ13Result").appendChild(t);wrong.forEach((w,i)=>{const d=document.createElement("p");d.textContent=(i+1)+". "+w.q+" | Sənin cavabın: "+w.chosen+" | Düzgün cavab: "+w.answer+". "+w.explain;el("dimQ13Result").appendChild(d);});}else{const p2=document.createElement("p");p2.textContent="Əla! Bütün suallar düzgündür.";el("dimQ13Result").appendChild(p2);}}el("dimQ13Next").addEventListener("click",()=>{if(!answered)return;if(pos===data.length-1)finish();else{pos++;show();}});el("dimQ13Restart").addEventListener("click",start);start();})();</script>
+<script>
+(function(){
+ const data=[
+ ["İnformatika elmi əsasən nəyi öyrənir?",["Yalnız kompüterin xarici qurğularını","İnformasiyanın alınması, saxlanması, emalı və ötürülməsini","Yalnız proqramlaşdırma dillərini","Yalnız internet səhifələrinin hazırlanmasını"],1,"İnformatika informasiya proseslərinin üsul və vasitələrini öyrənir."],
+ ["İnformasiyanın formal təqdim olunmuş, saxlanma və emal üçün istifadə edilən forması necə adlanır?",["Bilik","Verilən","Alqoritm","Protokol"],1,"Verilən informasiyanın formal təqdim olunmuş formasıdır."],
+ ["Aşağıdakılardan hansı informasiya xassəsidir?",["Prosessor","Aktuallıq","Monitor","Alqoritm"],1,"Aktuallıq informasiyanın cari vaxt üçün əhəmiyyətini bildirir."],
+ ["Köhnəlmiş hava proqnozu hansı xassəyə görə yararsız ola bilər?",["Aktuallıq","Rəng dərinliyi","Miqyas","Kod uzunluğu"],0,"Məlumat doğru olsa da, vaxtı keçibsə aktual olmaya bilər."],
+ ["Faylın diskdə saxlanılması hansı informasiya prosesidir?",["Ötürülmə","Saxlanma","Kodlaşdırma","Axtarış"],1,"Faylın diskə yazılması informasiyanın saxlanmasıdır."],
+ ["Məlumatların artan sıra ilə düzülməsi hansı prosesdir?",["Çeşidləmə/emal","Ötürülmə","Qəbul etmə","Mühafizə"],0,"Çeşidləmə informasiyanın emal üsullarından biridir."],
+ ["1 bayt neçə bitdir?",["2","4","8","16"],2,"1 bayt = 8 bit."],
+ ["1 KB neçə baytdır (ikilik hesablamada)?",["1000","1024","2048","8000"],1,"Ənənəvi ikilik hesablamada 1 KB = 1024 bayt."],
+ ["64 simvolluq əlifbada bir simvolun informasiya miqdarı neçə bitdir?",["4","5","6","8"],2,"log₂64 = 6 bit."],
+ ["32 simvolluq əlifba üçün bir simvolun kod uzunluğu neçə bitdir?",["4","5","6","32"],1,"2⁵=32 olduğuna görə 5 bit kifayətdir."],
+ ["100 simvolluq əlifba üçün sabit uzunluqlu ikilik kodda minimum neçə bit lazımdır?",["6","7","8","10"],1,"2⁶=64 azdır; 2⁷=128 olduğuna görə 7 bit lazımdır."],
+ ["8 bitlə neçə müxtəlif kombinasiya yaratmaq mümkündür?",["8","64","128","256"],3,"2⁸=256 kombinasiya."],
+ ["200 simvol 8 bitlə kodlaşdırılıb. İnformasiya həcmi neçə baytdır?",["100","200","400","1600"],1,"200×8=1600 bit; 1600÷8=200 bayt."],
+ ["4096 bit neçə baytdır?",["256","512","1024","2048"],1,"4096÷8=512 bayt."],
+ ["2 MB neçə KB-dir (1 MB=1024 KB)?",["512","1000","1024","2048"],3,"2×1024=2048 KB."],
+ ["Hansı təqdimetmə forması deyil?",["Mətn","Səs","Qrafik","Prosessor"],3,"Prosessor informasiya təqdimetmə forması deyil, aparat qurğusudur."],
+ ["Rəqəmsal informasiyanın kompüterdə ikilik kodla təqdim olunmasının əsas səbəbi nədir?",["İki sabit vəziyyətin elektron qurğularda etibarlı fərqləndirilməsi","Mətnlərin yalnız iki hərfdən ibarət olması","Yaddaşın yalnız iki bayt saxlaması","İnternetin iki protokoldan ibarət olması"],0,"Elektron sxemlərdə iki sabit vəziyyətin kodlaşdırılması praktik və etibarlıdır."],
+ ["Aşağıdakılardan hansı informasiya prosesinə nümunədir?",["Prosessorun fiziki ölçüsü","Məlumatın axtarılıb tapılması","Monitorun diaqonalı","Klaviaturanın rəngi"],1,"Axtarış informasiya prosesidir."],
+ ["Doğru, lakin qərar vermək üçün kifayət etməyən məlumatın hansı xassəsi zəifdir?",["Dolğunluq","Doğruluq","Əlçatanlıq","Məxfilik"],0,"Dolğunluq qərar üçün lazım olan məlumatın kifayət etməsidir."],
+ ["Bir simvol 7 bitlə kodlanırsa, 120 simvol neçə bit tutar?",["840","720","960","1024"],0,"120×7=840 bit."],
+ ["5 bayt neçə bitdir?",["13","32","40","80"],2,"5×8=40 bit."],
+ ["16 simvolluq əlifbanın bir simvolu neçə bitlə kodlana bilər?",["2","4","8","16"],1,"log₂16=4 bit."],
+ ["1,5 KB neçə bitdir? (1 KB=1024 bayt)",["6144","8192","12288","15360"],2,"1,5×1024×8=12288 bit."],
+ ["1000 simvol, hər simvola 2 bayt ayrılmaqla, neçə bayt tutur?",["1000","1024","2000","4000"],2,"1000×2=2000 bayt."],
+ ["Məlumatın mənbədən qəbulediciyə rabitə kanalı ilə çatdırılması nədir?",["Emal","Ötürülmə","Saxlanma","Çeşidləmə"],1,"Bu, informasiyanın ötürülməsidir."],
+ ["İnformasiyanın etibarlılığı nəyi ifadə edir?",["Məlumatın yalnız qısa olması","Mənbəyə və təqdimata güvənmək mümkün olmasını","Məlumatın rəngli olmasını","Faylın kiçik həcmli olmasını"],1,"Etibarlılıq informasiyanın güvənilir olmasını bildirir."],
+ ["n bitlə neçə müxtəlif kod kombinasiyası mümkündür?",["n²","2n","2ⁿ","n/2"],2,"Hər bit 0 və ya 1 olduğundan n bit üçün 2ⁿ kombinasiya var."],
+ ["512 bayt neçə bitdir?",["4096","2048","512","8192"],0,"512×8=4096 bit."],
+ ["Bir mətn faylının həcmi 3 KB-dır. İkilik hesablamada neçə baytdır?",["3000","3072","4096","2048"],1,"3×1024=3072 bayt."],
+ ["Aşağıdakılardan hansı informasiya emalına aiddir?",["Məlumatı USB-yə yazmaq","Məlumatı şəbəkə ilə göndərmək","Cədvəldə orta qiyməti hesablamaq","Məlumatı kağızda saxlamaq"],2,"Orta qiymətin hesablanması verilənlərin emalıdır."]
+ ];
+ const root=document.getElementById("masterQuiz01"); if(!root)return;
+ const $=id=>document.getElementById(id); let pos=0,score=0,wrong=[],answered=false;
+ function render(){answered=false;const q=data[pos];$("masterQ01Level").textContent=pos<10?"Asan":pos<20?"Orta":"Çətin";$("masterQ01Progress").textContent=(pos+1)+" / "+data.length;$("masterQ01Score").textContent="Bal: "+score;$("masterQ01Bar").style.width=((pos+1)/data.length*100)+"%";$("masterQ01Question").textContent=(pos+1)+". "+q[0];$("masterQ01Feedback").textContent="";$("masterQ01Options").innerHTML="";$("masterQ01Next").disabled=true;$("masterQ01Next").textContent=pos===data.length-1?"Nəticəni göstər":"Növbəti sual";q[1].forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+") "+v;b.addEventListener("click",()=>choose(i));$("masterQ01Options").appendChild(b);});}
+ function choose(i){if(answered)return;answered=true;const q=data[pos],buttons=[...$("masterQ01Options").querySelectorAll("button")],ok=i===q[2];buttons.forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add("correct");if(k===i&&!ok)b.classList.add("incorrect");});if(ok)score++;else wrong.push({n:pos+1,q:q[0],given:q[1][i],right:q[1][q[2]],why:q[3]});$("masterQ01Score").textContent="Bal: "+score;$("masterQ01Feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];$("masterQ01Next").disabled=false;}
+ function finish(){$("masterQ01Question").textContent="Dərs 01 testi tamamlandı";$("masterQ01Options").innerHTML="";$("masterQ01Feedback").textContent="";$("masterQ01Next").disabled=true;$("masterQ01Result").innerHTML="";const h=document.createElement("h4");h.textContent="Yekun nəticə: "+score+" / 30";$("masterQ01Result").appendChild(h);const p=document.createElement("p");p.textContent="Düzgün cavab: "+score+"; səhv cavab: "+wrong.length+"."; $("masterQ01Result").appendChild(p);if(wrong.length){const title=document.createElement("h4");title.textContent="Səhvlərin izahı";$("masterQ01Result").appendChild(title);wrong.forEach(w=>{const d=document.createElement("p");d.textContent=w.n+". "+w.q+" | Sənin cavabın: "+w.given+" | Düzgün cavab: "+w.right+". "+w.why;$("masterQ01Result").appendChild(d);});}else{const good=document.createElement("p");good.textContent="Əla! Bütün suallara düzgün cavab verdin.";$("masterQ01Result").appendChild(good);}}
+ $("masterQ01Next").addEventListener("click",()=>{if(!answered)return;if(pos===data.length-1)finish();else{pos++;render();}});
+ $("masterQ01Restart").addEventListener("click",()=>{pos=0;score=0;wrong=[];$("masterQ01Result").innerHTML="";render();});render();
+})();
+</script>
 </body>
 </html>
