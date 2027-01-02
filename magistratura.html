@@ -1211,6 +1211,30 @@ b ← temp</code></pre>
 <p>Eyni disk daxilində sürükləmə çox vaxt köçürmə, müxtəlif disklər arasında sürükləmə isə surətçıxarma kimi işləyir; Ctrl, Shift və Alt düymələri davranışı dəyişə bilər. Ən etibarlı üsul əməliyyatın nəticəsini yoxlamaq və lazım olduqda kontekst menyusundan uyğun əmri seçməkdir.</p>
 <h4>3. Uzantılar, gizli fayllar və silinmə</h4><p>Fayl uzantısı fayl adının sonundakı növ göstəricisidir: <code>.docx</code>, <code>.xlsx</code>, <code>.jpg</code>, <code>.txt</code> və s. Uzantının dəyişdirilməsi faylın daxili formatını avtomatik çevirmir. File Explorer-in View / Show seçimlərindən <strong>File name extensions</strong> və <strong>Hidden items</strong> görünüşünü idarə etmək mümkündür.</p>
 <p><strong>Delete</strong> adətən faylı Recycle Bin-ə göndərir. <strong>Shift + Delete</strong> faylı Recycle Bin-dən yan keçərək silə bilər. Recycle Bin-dən Restore əmri obyektin əvvəlki yerinə qaytarılmasına imkan verir. Şəbəkə və çıxarıla bilən daşıyıcılarda davranış fərqlənə bilər.</p>
+<div class="win-visual" id="win11-explorer-map">
+ <div class="win-kicker">DİM vizual hazırlığı · Windows 11</div><h4>File Explorer pəncərəsinin hissələrini tanı</h4>
+ <p>İnterfeys sxemində nömrələnmiş sahəni seç. Həmin hissənin adını və funksiyasını müəyyən et.</p>
+ <div class="win-explorer-window">
+  <div class="win-explorer-title"><b>📁 File Explorer</b><span>—　□　×</span></div>
+  <div class="win-explorer-tabs"><span>File</span><b>Home</b><span>Share</span><span>View</span></div>
+  <div class="win-explorer-command"><span>＋ New</span><span>✂　Copy　Paste</span><span>↗　Sort</span><span>☷　View</span></div>
+  <div class="win-explorer-address"><span>←　→　↑</span><b>This PC　›　Documents　›　Reports</b><span>⌕ Search Reports</span></div>
+  <div class="win-explorer-main">
+   <aside><b>Home</b><span>Quick access</span><span>Desktop</span><span>Downloads</span><span>Documents</span><span>This PC</span><span>Network</span></aside>
+   <div class="win-explorer-files"><div class="win-explorer-columns"><b>Name</b><b>Date modified</b><b>Type</b></div><div>📄 <span>hesabat.docx</span><small>Today</small><small>Word document</small></div><div>📊 <span>neticeler.xlsx</span><small>Yesterday</small><small>Excel workbook</small></div><div>📁 <span>Arxiv</span><small>Last week</small><small>File folder</small></div></div>
+  </div>
+  <div class="win-explorer-status">3 items　　Selected: 0 items</div>
+ </div>
+ <div class="win-explorer-parts">
+  <button type="button" data-explorer-part="nav"><b>1</b> Naviqasiya paneli</button>
+  <button type="button" data-explorer-part="address"><b>2</b> Ünvan sətri</button>
+  <button type="button" data-explorer-part="command"><b>3</b> Əmr paneli</button>
+  <button type="button" data-explorer-part="content"><b>4</b> Fayl və qovluqlar sahəsi</button>
+  <button type="button" data-explorer-part="status"><b>5</b> Status sətri</button>
+ </div>
+ <div class="win-detail" id="win-explorer-detail" aria-live="polite"><b>Hissə seç</b><p>Nömrələnmiş elementlərdən birini seçərək funksiyasını öyrən.</p></div>
+ <p class="win-explorer-note">Bu, Windows 11 File Explorer-in tədris məqsədli sxemidir; real ekran görüntüsü deyil. Windows versiyası və pəncərə ölçüsünə görə görünüş dəyişə bilər.</p>
+</div>
 <div class="win-visual" id="win11-file-visual"><div class="win-kicker">Fayl əməliyyatları laboratoriyası</div><h4>Faylın əməliyyatını seç və nəticəni müşahidə et</h4><div class="win-file-lab"><div class="win-file-card"><b>📄 hesabat.docx</b><small>C:\Users\Ali\Documents</small><span id="win-file-state">İlkin qovluqda mövcuddur</span></div><div class="win-file-actions"><button type="button" data-win-file="copy">Copy + Paste</button><button type="button" data-win-file="move">Cut + Paste</button><button type="button" data-win-file="rename">Rename</button><button type="button" data-win-file="delete">Delete</button><button type="button" data-win-file="restore">Restore</button></div></div><div class="win-detail" id="win-file-detail" aria-live="polite"><b>Əməliyyat seçilməyib</b><p>Düymələrdən birini seçərək faylın vəziyyətinin necə dəyişdiyini yoxla.</p></div></div>
 <div class="win-visual"><div class="win-kicker">Fayl yolunu oxu</div><h4>Kataloq ağacında ünvanı müəyyən et</h4><div class="win-path-tree"><span>📁 C:\</span><span>　📁 Users</span><span>　　📁 Ali</span><span>　　　📁 Documents</span><button type="button" id="win-path-file">　　　　📄 imtahan.docx</button></div><div class="win-detail" id="win-path-detail"><b>Faylı seç</b><p>Mütləq yol göstəriləcək.</p></div></div>
 <h4>Yoxlama sualları</h4>
@@ -2208,6 +2232,23 @@ b.addEventListener("click",()=>{r.textContent=map[s.value]?s.options[s.selectedI
    });
   });
  });
+})();
+</script>
+<script>
+(function(){
+ const info={
+  nav:["Naviqasiya paneli","Tez-tez istifadə olunan qovluqlara, disklərə və şəbəkə yerlərinə keçid verir."],
+  address:["Ünvan sətri","Cari qovluğun yolunu göstərir; buradan yuxarı qovluğa və ya başqa ünvana keçmək mümkündür."],
+  command:["Əmr paneli","Yeni qovluq yaratmaq, kopyalamaq, yapışdırmaq, çeşidləmək və görünüşü dəyişmək kimi əmrləri təqdim edir."],
+  content:["Fayl və qovluqlar sahəsi","Seçilmiş qovluğun məzmununu — fayl və alt qovluqları — göstərir."],
+  status:["Status sətri","Cari qovluqdakı obyektlərin sayı və seçilmiş elementlər barədə məlumat verə bilər."]
+ };
+ const root=document.getElementById("win11-explorer-map");if(!root)return;
+ const detail=document.getElementById("win-explorer-detail");
+ root.querySelectorAll("[data-explorer-part]").forEach(btn=>btn.addEventListener("click",()=>{
+  const d=info[btn.dataset.explorerPart];root.querySelectorAll("[data-explorer-part]").forEach(x=>x.classList.toggle("active",x===btn));
+  detail.innerHTML="<b>"+d[0]+"</b><p>"+d[1]+"</p>";
+ }));
 })();
 </script>
 </body></html>
