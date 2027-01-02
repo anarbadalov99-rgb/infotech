@@ -553,6 +553,32 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <button class="lab-btn" id="checkHardeningDecision" type="button">Cavabı yoxla</button>
 <div class="lab-status" id="hardeningFeedback" aria-live="polite">Nəzarətin təsirini nəzərə alaraq cavab seç.</div>
 </div>
+<div class="net-card" id="gpoDeploymentLab" style="margin:18px 0">
+<h3>Praktiki GPO tətbiqi — test kompüterində təhlükəsiz sınaq</h3>
+<p class="lab-help">Bu ssenari <strong>DC01 (techcompany.local)</strong> üzərində GPO-nu hazırlamaq, ayrıca test kompüterinə tətbiq etmək və nəticəni sübutlarla yoxlamaq üçündür. Domain Controller obyektini test OU-ya köçürmə və Default Domain Controllers Policy-ni təcrübə üçün dəyişmə.</p>
+<div class="lab-warning">Bu təlimat üçün ayrıca Windows test VM/kompüteri və onun domenə qoşulması lazımdır. Yalnız DC01 varsa, addımları oxu və test kompüterin hazır olana qədər GPO-nu link etmə. İstehsal domenində dəyişiklik etmə.</div>
+<label for="gpoDeployStage" style="display:block;margin-top:12px">Tətbiq mərhələsi</label>
+<select id="gpoDeployStage" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="prepare">1 · Hazırlıq və OU strukturu</option>
+<option value="create">2 · GPO yarat və konfiqurasiya et</option>
+<option value="link">3 · GPO-nu test OU-ya link et</option>
+<option value="apply">4 · Test kompüterində tətbiq et</option>
+<option value="verify">5 · Nəticəni sübut et</option>
+<option value="rollback">6 · Geri qaytarma</option>
+</select>
+<div id="gpoDeployGuide" class="lab-status" aria-live="polite"></div>
+<h4 style="margin-top:14px">PowerShell / yoxlama əmrləri</h4>
+<pre class="lab-output" id="gpoDeployCommand"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyGpoDeployCommand" type="button">Əmrləri kopyala</button></div>
+<div class="lab-status" id="gpoDeployCopyStatus" aria-live="polite">Əmrlər təlim nümunələridir. Dəyişiklik etməzdən əvvəl DN və hədəf kompüteri yoxla.</div>
+<h4 style="margin-top:14px">Mərhələni tamamladıqda işarələ</h4>
+<div id="gpoDeployChecklist" class="lab-status"></div>
+<label for="gpoDeployEvidence" style="display:block;margin-top:12px">Sübut / müşahidə qeydi</label>
+<textarea id="gpoDeployEvidence" class="lab-editor" style="min-height:80px" placeholder="Məs: gpresult-də GPO adı görünür; tətbiq olunan parametrlər..."></textarea>
+<div class="lab-actions"><button class="lab-btn" id="saveGpoDeployNote" type="button">Qeydi yoxla</button></div>
+<div id="gpoDeployFeedback" class="lab-status" aria-live="polite">Hər mərhələ üçün yoxlama sübutunu qeyd et. Məlumat bu səhifədə serverə göndərilmir.</div>
+<div class="lab-warning">Audit siyasətini test kompüterində tətbiq etdikdən sonra gpresult /h və auditpol /get nəticələrini müqayisə et. GPO linkinin mövcudluğu siyasətin mütləq tətbiq edildiyini sübut etmir: security filtering, WMI filter, inheritance, link status və kompüterin OU yeri də yoxlanmalıdır.</div>
+</div>
 <div class="net-card" style="margin:18px 0">
 <h3>Linux auth.log analizi</h3>
 <p class="lab-help">Aşağıdakı sətirlər sintetik Ubuntu/Debian tipli auth.log nümunələridir. Onları zaman ardıcıllığı və istifadəçi kontekstində təhlil et.</p>
