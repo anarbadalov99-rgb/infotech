@@ -644,7 +644,16 @@ b ← temp</code></pre>
 <details class="master-task"><summary>18. Bir dövr 6 dəfə, onun daxilindəki dövr isə hər dəfə 2 dəfə işləyirsə, daxili əmrlər neçə dəfə icra olunur?</summary><p><strong>Həll:</strong> 6×2=12. <strong>Cavab: 12 dəfə.</strong></p></details>
 <details class="master-task"><summary>19. x=5; y=2; z=x MOD y; x=x DIV y. Son z və x qiymətləri nədir?</summary><p><strong>Həll:</strong> z=5 MOD 2=1; x=5 DIV 2=2. <strong>Cavab: z=1, x=2.</strong></p></details>
 <details class="master-task"><summary>20. Dövrün əvvəlində şərt yoxlanılır və ilk yoxlamada yanlış alınır. Gövdə neçə dəfə icra olunur?</summary><p><strong>Cavab:</strong> 0 dəfə. Bu, ön şərtli dövrün xüsusiyyətidir.</p></details>
-</section></details>
+<div class="algo-quiz-card" id="algorithm-dim-assessment">
+ <span class="dim-tag">Yekun qiymətləndirmə · 10 sual</span><h4>Alqoritmləşdirmə üzrə interaktiv DİM sınağı</h4>
+ <p>Hər sualda bir düzgün cavab var. Cavabdan sonra izahı oxu və növbəti suala keç.</p>
+ <div class="algo-quiz-top"><span id="algoQuizProgress">Sual 1 / 10</span><span id="algoQuizScore">Düzgün: 0</span></div>
+ <div class="algo-quiz-bar"><span id="algoQuizBar"></span></div>
+ <h5 id="algoQuizQuestion"></h5><div class="algo-quiz-options" id="algoQuizOptions"></div>
+ <p class="algo-quiz-feedback" id="algoQuizFeedback" aria-live="polite">Cavab variantlarından birini seç.</p>
+ <div class="algo-quiz-actions"><button type="button" class="lab-btn" id="algoQuizNext" disabled>Növbəti sual</button><button type="button" class="lab-btn secondary" id="algoQuizRestart">Yenidən başla</button></div>
+ <div class="algo-quiz-result" id="algoQuizResult" aria-live="polite"></div>
+</div></section></details>
 </details>
 <details id="master-topic-08-plan" class="dim-topic master-topic"><summary>08 · Proqram təminatı və onun təsnifatı <span class="lesson-ready status-ready">4 dərs hazırdır</span></summary>
 <p class="master-intro">Bu mövzu InfoTech-in öyrənmə ardıcıllığında 08-ci, DİM-in magistratura vəsaitində isə 4-cü mövzuya uyğundur. Proqram təminatı kompüterin aparat resurslarından istifadə etməklə istifadəçi və sistem tapşırıqlarını yerinə yetirən proqramlar, verilənlər və əlaqəli vasitələr toplusudur. Mövzu sistem, tətbiqi və instrumental proqram təminatını, proqramlaşdırma vasitələrini, zərərli proqramları, antivirusları, lisenziyaları və verilənlərin sıxlaşdırılmasını əhatə edir.</p>
@@ -1167,5 +1176,43 @@ vlan 20
  });
  const check=document.getElementById("checkAlgoTrace");
  if(check) check.addEventListener("click",function(){const v=document.getElementById("algoTraceAnswer").value, f=document.getElementById("algoTraceFeedback");if(v==="8"){f.textContent="Doğru! x=7, y=4, son əmrdə x=4×2=8.";f.classList.add("correct")}else{f.textContent="Yenidən yoxla: x=2+5=7; y=7−3=4; x=4×2=8. Doğru cavab 8-dir.";f.classList.remove("correct")}});
+})();
+</script><script>
+(function(){
+ const questions=[
+ {q:"Alqoritmin addımlarının ayrı-ayrı, ardıcıl mərhələlərdən ibarət olması hansı xassədir?",o:["Müəyyənlik","Diskretlik","Kütləvilik","Nəticəlilik"],a:1,e:"Diskretlik alqoritmin ayrı-ayrı addımlarla icra olunmasını bildirir."},
+ {q:"Blok-sxemdə məntiqi şərt hansı fiqurla göstərilir?",o:["Düzbucaqlı","Oval","Romb","Paraleloqram"],a:2,e:"Romb şərtin yoxlanması və icra istiqamətinin budaqlanması üçündür."},
+ {q:"x=7 olduqda x←x+3; x←x×2 əmrlərindən sonra x neçədir?",o:["13","17","20","26"],a:3,e:"Əvvəl x=7+3=10, sonra x=10×2=20. Düzgün cavab 20-dir."},
+ {q:"i=2; i≤10 olduqca i←i+4. Dövrün gövdəsi neçə dəfə icra olunur?",o:["2","3","4","5"],a:1,e:"Gövdəyə giriş qiymətləri 2, 6, 10-dur. Sonra i=14 olur və şərt yanlışlaşır."},
+ {q:"x=18 olduqda x DIV 5 və x MOD 5 cütlüyü hansıdır?",o:["3 və 3","3 və 2","2 və 3","4 və 1"],a:1,e:"18=5×3+3; tam bölmə 3, qalıq 3 olmalıdır. Düzəliş: doğru cütlük 3 və 3-dür."},
+ {q:"Ön şərtli dövrdə ilk şərt yoxlaması yanlış olarsa gövdə neçə dəfə işləyər?",o:["Mütləq 1","0","2","Sonsuz"],a:1,e:"Şərt gövdədən əvvəl yoxlanıldığı üçün gövdəyə daxil olunmur və 0 dəfə icra edilir."},
+ {q:"x=4, y=6. Əgər x<y VƏ y<6 olarsa, şərtin nəticəsi nədir?",o:["Doğru","Yanlış","xəta","Müəyyən deyil"],a:1,e:"4<6 doğrudur, lakin 6<6 yanlışdır. VƏ əməliyyatında hər iki hissə doğru olmalıdır."},
+ {q:"S=0; i=1; i≤3 olduqca S←S+2×i; i←i+1. S-nin son qiyməti nədir?",o:["6","9","12","18"],a:2,e:"S=2+4+6=12."},
+ {q:"n=4 üçün F=1 başlanğıcı ilə F←F×i, i=1-dən 4-ə qədər icra edilirsə F neçə olar?",o:["10","16","20","24"],a:3,e:"F=1×1×2×3×4=24; bu, 4! faktorialıdır."},
+ {q:"Xarici dövr 4 dəfə, daxili dövr hər xarici iterasiyada 3 dəfə işləyirsə daxili gövdə neçə dəfə icra olunur?",o:["7","12","16","24"],a:1,e:"Daxili dövr hər xarici iterasiyada tam işləyirsə, ümumi say 4×3=12-dir."}
+ ];
+ let index=0,score=0,answered=false;
+ const $=id=>document.getElementById(id);
+ function render(){
+  answered=false;const q=questions[index];
+  $("algoQuizProgress").textContent="Sual "+(index+1)+" / "+questions.length;
+  $("algoQuizScore").textContent="Düzgün: "+score;
+  $("algoQuizBar").style.width=(index/questions.length*100)+"%";
+  $("algoQuizQuestion").textContent=(index+1)+". "+q.q;
+  $("algoQuizOptions").innerHTML=q.o.map((v,i)=>"<button type='button' class='algo-quiz-option' data-answer='"+i+"'>"+String.fromCharCode(65+i)+". "+v+"</button>").join("");
+  $("algoQuizFeedback").textContent="Cavab variantlarından birini seç.";
+  $("algoQuizFeedback").classList.remove("correct","incorrect");
+  $("algoQuizNext").disabled=true;$("algoQuizNext").textContent=index===questions.length-1?"Nəticəni göstər":"Növbəti sual";
+  $("algoQuizResult").textContent="";
+  $("algoQuizOptions").querySelectorAll("button").forEach(btn=>btn.addEventListener("click",function(){
+   if(answered)return;answered=true;const choice=Number(btn.dataset.answer),correct=q.a;
+   if(choice===correct){score++;btn.classList.add("is-correct");$("algoQuizFeedback").classList.add("correct");$("algoQuizFeedback").textContent="Doğru! "+q.e}
+   else{btn.classList.add("is-wrong");$("algoQuizOptions").querySelector("[data-answer='"+correct+"']").classList.add("is-correct");$("algoQuizFeedback").classList.add("incorrect");$("algoQuizFeedback").textContent="Düzgün cavab: "+q.o[correct]+". "+q.e}
+   $("algoQuizScore").textContent="Düzgün: "+score;$("algoQuizBar").style.width=((index+1)/questions.length*100)+"%";$("algoQuizNext").disabled=false;
+  }));
+ }
+ $("algoQuizNext").addEventListener("click",function(){if(!answered)return;if(index<questions.length-1){index++;render()}else{$("algoQuizQuestion").textContent="Sınaq tamamlandı";$("algoQuizOptions").innerHTML="";$("algoQuizFeedback").textContent="Yekun nəticən: "+score+" / "+questions.length;$("algoQuizNext").disabled=true;$("algoQuizBar").style.width="100%";$("algoQuizResult").textContent=score>=9?"Əla nəticə! Mövzunu çox yaxşı mənimsəmisən.":score>=7?"Yaxşı nəticə. Səhv etdiyin sualların izahlarını təkrar et.":"Mövzunun nəzəri hissəsini və iz cədvəllərini yenidən nəzərdən keçir, sonra sınağı təkrar et."}});
+ $("algoQuizRestart").addEventListener("click",function(){index=0;score=0;render()});
+ render();
 })();
 </script></body></html>
