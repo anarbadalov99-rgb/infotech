@@ -159,7 +159,11 @@
 <div class="excel-function-grid"><article><b>SUM</b><code>=SUM(A1:A5)</code><p>Ədədləri toplayır.</p></article><article><b>AVERAGE</b><code>=AVERAGE(B2:B8)</code><p>Ədədi qiymətlərin orta qiymətini hesablayır.</p></article><article><b>MIN / MAX</b><code>=MIN(A1:A5)</code><p>Ən kiçik və ən böyük qiyməti tapır.</p></article><article><b>COUNT / COUNTA</b><code>=COUNT(A1:A5)</code><p>COUNT ədədi xanaları, COUNTA boş olmayan xanaları sayır.</p></article><article><b>IF</b><code>=IF(A1&gt;=51,"Keçdi","Kəsildi")</code><p>Şərtdən asılı nəticə qaytarır.</p></article><article><b>COUNTIF</b><code>=COUNTIF(A1:A10,"&gt;50")</code><p>Şərtə uyğun xanaları sayır.</p></article><article><b>LEN / LEFT / RIGHT</b><code>=RIGHT(A1,2)</code><p>Mətnin uzunluğunu və sol/sağ hissəsini qaytarır.</p></article><article><b>POWER / ROUND</b><code>=POWER(3,2)</code><p>Qüvvətə yüksəltmə və yuvarlaqlaşdırma.</p></article></div>
 <h5>Tez-tez rast gəlinən xəta kodları</h5><div class="excel-error-grid"><div><b>#DIV/0!</b><span>Sıfıra bölmə.</span></div><div><b>#VALUE!</b><span>Yanlış verilən tipi və ya arqument.</span></div><div><b>#NAME?</b><span>Tanımadığı funksiya və ya ad.</span></div><div><b>#REF!</b><span>Etibarsız xana istinadı.</span></div><div><b>#NUM!</b><span>Yanlış ədədi qiymət və ya hesablama.</span></div><div><b>#N/A</b><span>Qiymət mövcud deyil / tapılmadı.</span></div></div>
 </section>
-<section class="excel-course-lesson"><span class="excel-course-kicker">Dərs 04 · Verilənlərin təhlili və çap</span><h4>Cədvəli idarə et və nəticəni təqdim et</h4>
+<section class="excel-course-lesson"><span class="excel-course-kicker">DİM prioriteti · Page Layout tabı</span><h4>Excel 2019 — Page Layout qrupları</h4>
+<p>Page Layout tabında səhifənin çap görünüşü və obyektlərin yerləşdirilməsi idarə olunur. Qrup adlarını və əmrləri bir-birindən fərqləndir.</p>
+<div class="excel-layout-groups"><article><b>Themes</b><span>Themes · Colors · Fonts · Effects</span></article><article><b>Page Setup</b><span>Margins · Orientation · Size · Print Area · Breaks · Background · Print Titles</span></article><article><b>Scale to Fit</b><span>Width · Height · Scale</span></article><article><b>Sheet Options</b><span>Gridlines və Headings — View / Print seçimləri</span></article><article><b>Arrange</b><span>Bring Forward · Send Backward · Selection Pane · Align · Group · Rotate</span></article></div>
+<div class="excel-layout-lab"><label for="excel-layout-command">Əmr seç</label><select id="excel-layout-command"><option value="">Əmr seç</option><option value="margins">Margins</option><option value="printtitles">Print Titles</option><option value="scale">Scale</option><option value="gridlines">Gridlines</option><option value="align">Align</option><option value="theme">Colors</option></select><button type="button" id="excel-layout-check">Qrupunu göstər</button><p id="excel-layout-result" aria-live="polite">Əmrin aid olduğu qrupu seçərək yoxla.</p></div>
+</section><section class="excel-course-lesson"><span class="excel-course-kicker">Dərs 04 · Verilənlərin təhlili və çap</span><h4>Cədvəli idarə et və nəticəni təqdim et</h4>
 <div class="excel-course-grid"><article><b>Sort</b><p>Verilənləri artan/azalan və ya bir neçə meyar üzrə sıralayır.</p></article><article><b>Filter</b><p>Meyara uyğun sətirləri göstərir, digərlərini müvəqqəti gizlədir.</p></article><article><b>Conditional Formatting</b><p>Şərtə əsasən xanaların görünüşünü dəyişir.</p></article><article><b>Data Validation</b><p>Xanaya daxil edilə bilən verilənlərə qayda qoyur.</p></article><article><b>Charts</b><p>Verilənləri sütun, xətt, dairə və digər diaqramlarla göstərir.</p></article><article><b>Print</b><p>Print Area, Orientation, Margins və miqyas parametrlərini idarə edir.</p></article></div>
 <p><b>Freeze Panes</b> seçilmiş sətir və sütunları sürüşdürmə zamanı görünən saxlayır. <b>Merge & Center</b> xanaları birləşdirir. <b>Wrap Text</b> uzun mətni xanada bir neçə sətirdə göstərir.</p></section>
 <section class="excel-course-lesson"><span class="excel-course-kicker">İnteraktiv praktika</span><h4>Diapazonun ölçüsünü hesabla</h4><p>DİM tipli tapşırıqda verilmiş diapazonun sətir, sütun və xana sayını müəyyən et.</p>
@@ -2103,6 +2107,14 @@ const ids=["word-match-page","word-match-margins","word-match-spelling","word-ma
 const b=document.getElementById("word-match-check"),r=document.getElementById("word-match-result");
 if(!b||!r)return;
 b.addEventListener("click",()=>{const v=ids.map(id=>document.getElementById(id).value),missing=v.filter(x=>!x).length;if(missing){r.textContent="Bütün dörd uyğunluğu seç. Boş qalan: "+missing+".";return;}const score=v.reduce((n,x,i)=>n+(x===answers[i]?1:0),0);r.textContent="Nəticə: "+score+" / 4. "+(score===4?"Bütün uyğunluqlar doğrudur.":"Səhv cavabları yenidən yoxla.")+" Page Number — Insert/Header & Footer; Margins — Layout/Page Setup; Spelling & Grammar — Review/Proofing; Replace — Home/Editing.";});
+})();
+</script>
+<script>
+(function(){
+const map={margins:"Page Setup",printtitles:"Page Setup",scale:"Scale to Fit",gridlines:"Sheet Options",align:"Arrange",theme:"Themes"};
+const b=document.getElementById("excel-layout-check"),s=document.getElementById("excel-layout-command"),r=document.getElementById("excel-layout-result");
+if(!b||!s||!r)return;
+b.addEventListener("click",()=>{r.textContent=map[s.value]?s.options[s.selectedIndex].text+" → "+map[s.value]+" qrupu.":"Əvvəlcə əmr seç.";});
 })();
 </script>
 </body></html>
