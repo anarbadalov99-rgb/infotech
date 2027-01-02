@@ -2257,8 +2257,25 @@ const trackPanels=[...document.querySelectorAll('[data-track-panel]')];
 const trackChoices=[...document.querySelectorAll('[data-track-choice]')];
 const pathStatus=document.getElementById('pathStatus');
 const trackNames={'dim-university':'Abituriyent hazırlığı','dim-master':'Magistratura hazırlığı','civil-service':'Dövlət qulluğuna hazırlıq','it-academy':'İT Akademiyası'};
-function selectTrack(track){trackPanels.forEach(p=>p.hidden=track!=='all'&&p.dataset.trackPanel!==track);trackChoices.forEach(b=>b.classList.toggle('active',b.dataset.trackChoice===track));pathStatus.textContent=track==='all'?'Bütün istiqamətlər göstərilir. Məqsədini seçərək yalnız uyğun proqramı aça bilərsən.':trackNames[track]+' seçildi — yalnız bu istiqamətin tədris bölməsi göstərilir.';try{localStorage.setItem('infotech-learning-track',track)}catch(e){}}
-trackChoices.forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.trackChoice;selectTrack(t);document.getElementById({'dim-university':'dim-prep','dim-master':'master-prep','civil-service':'civil-prep','it-academy':'lessons'}[t]).scrollIntoView({behavior:'smooth',block:'start'})}));
+function selectTrack(track){
+  if(track==='civil-service'){
+    trackPanels.forEach(p=>p.hidden=false);
+    trackChoices.forEach(b=>b.classList.remove('active'));
+    pathStatus.textContent='Dövlət qulluğu istiqaməti hazırlanır. Hazırda mövcud hazırlıq bölmələrinə baxa bilərsiniz.';
+    try{localStorage.removeItem('infotech-learning-track')}catch(e){}
+    return;
+  }
+  trackPanels.forEach(p=>p.hidden=track!=='all'&&p.dataset.trackPanel!==track);
+  trackChoices.forEach(b=>b.classList.toggle('active',b.dataset.trackChoice===track));
+  pathStatus.textContent=track==='all'?'Bütün istiqamətlər göstərilir. Məqsədini seçərək yalnız uyğun proqramı aça bilərsən.':trackNames[track]+' seçildi — yalnız bu istiqamətin tədris bölməsi göstərilir.';
+  try{if(track==='all')localStorage.removeItem('infotech-learning-track');else localStorage.setItem('infotech-learning-track',track)}catch(e){}
+}
+trackChoices.forEach(b=>b.addEventListener('click',()=>{
+  const t=b.dataset.trackChoice;
+  selectTrack(t);
+  const targetId={'dim-university':'dim-prep','dim-master':'master-prep','civil-service':'learning-paths','it-academy':'practice-labs'}[t];
+  document.getElementById(targetId)?.scrollIntoView({behavior:'smooth',block:'start'});
+}));
 document.getElementById('showAllPaths').addEventListener('click',()=>selectTrack('all'));
 let savedTrack='all';try{savedTrack=localStorage.getItem('infotech-learning-track')||'all'}catch(e){}if(savedTrack!=='all'&&trackNames[savedTrack])selectTrack(savedTrack);
 const civilSummaries={AB:'ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.',AC:'ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.',BA:'əsas informatika, kompüter təminatı, Windows və ofis proqramları. Alqoritmləşdirmə bu qrup üçün proqram cədvəlində işarələnməyib.',BB:'əsas informatika, kompüter təminatı, Windows və ofis proqramları. Alqoritmləşdirmə bu qrup üçün proqram cədvəlində işarələnməyib.'};
