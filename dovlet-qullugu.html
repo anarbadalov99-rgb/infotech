@@ -200,7 +200,76 @@ Bitir</pre>
 </div></details>
 <details class="lesson-detail quiz-detail"><summary>12 suallıq mövzu testi · Cavab və izahlarla</summary><div class="lesson-body"><p>Hər sualda bir düzgün cavab var. Cavabları seçdikdən sonra nəticəni yoxla.</p><div id="civilTopic3Quiz"></div><div class="quiz-actions"><button type="button" id="civilTopic3Check">Nəticəni yoxla</button><button type="button" id="civilTopic3Reset" class="secondary">Sıfırla</button></div><div id="civilTopic3Result" class="quiz-result" aria-live="polite"></div></div></details>
 </article>
-<article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">04</span><h3>Proqram təminatı (Software)</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Sistem, tətbiqi və instrumental proqram təminatı, viruslar və verilənlərin sıxlaşdırılması.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Sistem və tətbiqi proqram təminatının növləri</li><li>İnstrumental vasitələr və proqramlaşdırma alətləri</li><li>Kompüter virusları və antiviruslar</li><li>Arxivləşdirmə və sıxlaşdırma</li></ul></details></article>
+<article class="topic" data-groups="AB AC BA BB">
+<div class="topic-top"><span class="num">04</span><h3>Proqram təminatı (Software)</h3></div>
+<div class="scope"><span class="all">AB · AC · BA · BB</span></div>
+<p>Sistem, tətbiqi və instrumental proqram təminatı, proqramlaşdırma vasitələri, zərərli proqramlar, antiviruslar və verilənlərin arxivləşdirilməsi.</p>
+<details class="lesson-detail"><summary>Ətraflı dərs materialı · Nəzəriyyə, müqayisələr və nümunələr</summary><div class="lesson-body">
+<h4>4.1. Proqram təminatı anlayışı</h4>
+<p><strong>Proqram təminatı (Software)</strong> kompüterin aparat hissəsini idarə edən, istifadəçi ilə kompüter arasında qarşılıqlı əlaqəni təmin edən və müxtəlif məsələləri həll etdirən proqramlar, verilənlər və əlaqəli sənədlər toplusudur. Aparat təminatı fiziki qurğulardan, proqram təminatı isə onların işləməsini təşkil edən məntiqi vasitələrdən ibarətdir.</p>
+<p>Kompüterin normal fəaliyyəti aparat və proqram təminatının birgə işləməsindən asılıdır. Məsələn, printer fiziki qurğudur, printer drayveri isə əməliyyat sisteminin həmin qurğu ilə əlaqəsini təmin edən proqramdır.</p>
+<div class="lesson-callout"><strong>Əsas fərq:</strong> Hardware — fiziki komponentlər; Software — kompüterə nə etməli olduğunu bildirən proqram və təlimatlar.</div>
+<h4>4.2. Proqram təminatının əsas təsnifatı</h4>
+<div class="process-grid">
+<div><strong>Sistem proqram təminatı</strong><p>Aparat resurslarını idarə edir, kompüterin işləməsi üçün mühit yaradır. Əməliyyat sistemləri, drayverlər, utilitlər və sistem xidmətləri.</p></div>
+<div><strong>Tətbiqi proqram təminatı</strong><p>İstifadəçinin konkret işlərini yerinə yetirir: mətn, cədvəl, təqdimat, qrafika, verilənlər bazası, brauzer və s.</p></div>
+<div><strong>İnstrumental proqram təminatı</strong><p>Yeni proqramların hazırlanması, yoxlanması və müşayiəti üçün vasitələr: proqramlaşdırma dilləri, kompilyator, interpretator, IDE, sazlayıcı.</p></div>
+</div>
+<h4>4.3. Sistem proqram təminatı</h4>
+<p><strong>Əməliyyat sistemi (ƏS)</strong> prosessor, operativ yaddaş, fayl sistemi, qurğular və proqramların işini əlaqələndirir. O, istifadəçi interfeysini, proseslərin idarə edilməsini, yaddaşın bölüşdürülməsini, fayllarla işi, təhlükəsizlik və qurğu giriş-çıxışını təmin edir.</p>
+<p><strong>Drayver</strong> əməliyyat sistemi ilə konkret qurğu arasında qarşılıqlı əlaqəni təmin edən proqram komponentidir. Məsələn, videokart, printer, səs kartı və şəbəkə adapteri üçün drayverlər.</p>
+<p><strong>Utilitlər</strong> sistemə xidmət və texniki qulluq göstərir: ehtiyat nüsxələmə, disk yoxlanması, arxivləşdirmə, zərərli proqramların aşkarlanması və faylların bərpası. <strong>Firmware</strong> isə qurğunun daxilində yerləşən aşağı səviyyəli proqram təminatıdır; BIOS/UEFI kompüterin işə düşməsi və aparatın ilkin hazırlanmasında iştirak edir.</p>
+<h4>4.4. Tətbiqi proqram təminatı</h4>
+<table class="lesson-table"><thead><tr><th>Kateqoriya</th><th>Təyinat</th><th>Nümunələr</th></tr></thead><tbody>
+<tr><td>Ofis proqramları</td><td>Mətn, cədvəl, təqdimat</td><td>Word, Excel, PowerPoint</td></tr>
+<tr><td>Verilənlər bazası</td><td>Verilənlərin saxlanması və sorğulanması</td><td>Access, PostgreSQL, MySQL</td></tr>
+<tr><td>Qrafik və multimedia</td><td>Şəkil, video və səsin redaktəsi</td><td>GIMP, Photoshop, video redaktorlar</td></tr>
+<tr><td>İnternet proqramları</td><td>Veb-səhifələrə baxış və ünsiyyət</td><td>Chrome, Firefox, e-poçt müştəriləri</td></tr>
+<tr><td>İxtisaslaşmış proqramlar</td><td>Müəyyən sahənin xüsusi məsələləri</td><td>CAD, mühasibat və GIS proqramları</td></tr>
+</tbody></table>
+<p>Tətbiqi proqramlar lokal quraşdırılan, veb əsaslı və ya mobil ola bilər. Bəziləri ümumi təyinatlı, digərləri konkret sahə üçün ixtisaslaşmışdır.</p>
+<h4>4.5. İnstrumental proqram təminatı və proqramlaşdırma</h4>
+<ul><li><strong>Proqramlaşdırma dili:</strong> alqoritmləri kompüter üçün ifadə etməyə imkan verir. Python, C, C++, Java və JavaScript nümunədir.</li><li><strong>Kompilyator:</strong> mənbə kodunu başqa formaya, çox vaxt maşın və ya obyekt koduna çevirir. Konkret proses dil və platformadan asılıdır.</li><li><strong>İnterpretator:</strong> proqramı icra zamanı şərh edir və ya əmrləri aralıq təqdimat vasitəsilə yerinə yetirir.</li><li><strong>Assembler:</strong> assembler dilindəki əmrləri maşın əmrlərinə uyğunlaşdırır.</li><li><strong>IDE:</strong> kod redaktoru, qurma/icra vasitələri, sazlayıcı və digər funksiyaları bir mühitdə birləşdirir.</li><li><strong>Sazlayıcı (Debugger):</strong> proqramın icrasını addım-addım izləməyə, dəyişənləri yoxlamağa və səhvlərin səbəbini tapmağa kömək edir.</li></ul>
+<div class="lesson-callout"><strong>İmtahan fərqi:</strong> kompilyator və interpretator tərcümə/icra üsulları ilə, IDE isə proqramçıya kömək edən inteqrasiya olunmuş mühitlə bağlıdır. IDE proqramlaşdırma dili deyil.</div>
+<h4>4.6. Lisenziyaya və yayılma modelinə görə proqramlar</h4>
+<table class="lesson-table"><thead><tr><th>Növ</th><th>Məzmun</th><th>Qeyd</th></tr></thead><tbody>
+<tr><td><strong>Azad və açıq mənbəli</strong></td><td>Lisenziya mənbə kodunu öyrənmək, dəyişmək və yaymaq hüquqları verə bilər.</td><td>“Pulsuz” ilə eyni deyil; lisenziya şərtləri vacibdir.</td></tr>
+<tr><td><strong>Proprietary</strong></td><td>İstifadə və dəyişiklik hüquqları hüquq sahibi tərəfindən məhdudlaşdırılır.</td><td>Mənbə kodu adətən açıq olmur.</td></tr>
+<tr><td><strong>Freeware</strong></td><td>İstifadəsi ödənişsiz təqdim olunan proqram.</td><td>Avtomatik olaraq açıq mənbəli deyil.</td></tr>
+<tr><td><strong>Shareware / sınaq versiyası</strong></td><td>Məhdud müddət və ya funksiyalarla sınaq üçün təqdim olunur.</td><td>Tam istifadə üçün ödəniş tələb oluna bilər.</td></tr>
+<tr><td><strong>Abunə modeli</strong></td><td>İstifadə hüququ dövri ödənişlə təmin edilir.</td><td>Ödəniş dayandıqda bəzi funksiyalar bağlana bilər.</td></tr>
+</tbody></table>
+<h4>4.7. Zərərli proqram təminatı (Malware)</h4>
+<p><strong>Zərərli proqram</strong> sistemə, verilənlərə və ya istifadəçiyə zərər vurmaq, icazəsiz giriş əldə etmək, məlumat toplamaq və ya fəaliyyəti pozmaq məqsədilə hazırlanmış proqram və ya kod parçasıdır.</p>
+<ul><li><strong>Virus:</strong> başqa fayla və ya proqram obyektinə qoşularaq onun icrası ilə yayıla bilər.</li><li><strong>Qurd (Worm):</strong> şəbəkə və digər mexanizmlərlə özünü müstəqil yaya bilər.</li><li><strong>Trojan:</strong> faydalı və ya zərərsiz proqram kimi təqdim olunaraq zərərli əməl yerinə yetirir; öz-özünə yayılması mütləq deyil.</li><li><strong>Ransomware:</strong> faylları şifrələyə və ya sistemə girişi məhdudlaşdıraraq fidyə tələb edə bilər.</li><li><strong>Spyware:</strong> istifadəçi fəaliyyəti və məlumatları barədə gizli məlumat toplaya bilər.</li><li><strong>Adware:</strong> arzuolunmaz reklamlar göstərə bilər; davranışı və zərər səviyyəsi proqramdan asılıdır.</li><li><strong>Rootkit:</strong> zərərli fəaliyyəti və ya icazəsiz mövcudluğu gizlətməyə çalışır.</li><li><strong>Keylogger:</strong> klaviatura daxilolmalarını qeydə alaraq məxfi məlumatları ələ keçirə bilər.</li></ul>
+<h4>4.8. Yayılma yolları və qorunma</h4>
+<p>Yayılma yollarına fişinq məktublarındakı əlavələr və keçidlər, saxta proqram quraşdırıcıları, yoluxmuş daşıyıcılar, zəifliklərdən sui-istifadə və təhlükəli veb-saytlar daxildir. Sosial mühəndislik istifadəçini özü təhlükəli əməliyyatı etməyə inandırmağa əsaslanır.</p>
+<p>Qorunma üçün proqramları rəsmi mənbələrdən quraşdırmaq, əməliyyat sistemini və tətbiqləri yeniləmək, şübhəli əlavələri açmamaq, çoxfaktorlu autentifikasiyadan istifadə etmək, gündəlik işdə məhdud səlahiyyətli hesab seçmək və ehtiyat nüsxələri ayrıca saxlamaq vacibdir.</p>
+<h4>4.9. Antivirus və müdafiə vasitələri</h4>
+<p><strong>Antivirus</strong> zərərli proqramları aşkarlamaq, bloklamaq, karantinə almaq və ya silmək üçün istifadə olunur. Müasir müdafiə vasitələri imza bazası, evristik analiz, davranış monitorinqi və bulud əsaslı reputasiya yoxlamasından istifadə edə bilər.</p>
+<ul><li><strong>İmza əsaslı aşkarlama:</strong> məlum zərərli nümunələrin xarakterik əlamətlərini yoxlayır.</li><li><strong>Evristik analiz:</strong> şübhəli struktur və xüsusiyyətlər əsasında naməlum təhlükələri müəyyən etməyə çalışır.</li><li><strong>Davranış monitorinqi:</strong> proqramın işləyərkən göstərdiyi şübhəli hərəkətləri izləyir.</li><li><strong>Karantin:</strong> şübhəli faylı təcrid edir ki, onun icrası və yayılması məhdudlaşdırılsın.</li></ul>
+<div class="lesson-callout"><strong>Vacib:</strong> antivirusun quraşdırılması tam təhlükəsizlik zəmanəti vermir. Yeniləmələr, ehtiyat nüsxə, düzgün istifadəçi davranışı və girişə nəzarət birlikdə tətbiq olunmalıdır.</div>
+<h4>4.10. Arxivləşdirmə və sıxlaşdırma</h4>
+<p><strong>Arxivləşdirmə</strong> bir və ya bir neçə faylın arxiv faylında birləşdirilməsi və çox vaxt sıxlaşdırılması prosesidir. Məqsəd yaddaş sahəsinə qənaət etmək, faylları bir paketdə toplamaq və ötürməni asanlaşdırmaqdır.</p>
+<p><strong>İtkisiz sıxlaşdırma</strong> zamanı ilkin məlumat tam bərpa edilir. Mətn, proqram faylları və sənədlər üçün geniş istifadə olunur. <strong>İtkili sıxlaşdırma</strong> isə müəyyən məlumatı ataraq həcmi azaldır; şəkil, səs və video formatlarında istifadə oluna bilər, lakin ilkin məlumat tam bərpa olunmur.</p>
+<table class="lesson-table"><thead><tr><th>Format</th><th>Ümumi xüsusiyyət</th><th>Qeyd</th></tr></thead><tbody>
+<tr><td><strong>ZIP</strong></td><td>Geniş yayılmış arxiv formatı.</td><td>Bir çox əməliyyat sistemi daxili dəstək verir.</td></tr>
+<tr><td><strong>7Z</strong></td><td>7-Zip ilə əlaqəli format; müxtəlif sıxlaşdırma üsullarını dəstəkləyir.</td><td>Yüksək sıxlaşdırma səviyyəsi seçilə bilər.</td></tr>
+<tr><td><strong>RAR</strong></td><td>WinRAR ilə əlaqəli arxiv formatı.</td><td>Yaratma və açma imkanları proqram/lisenziya şərtlərindən asılıdır.</td></tr>
+<tr><td><strong>TAR</strong></td><td>Faylları bir arxivdə toplayır.</td><td>Təkbaşına mütləq sıxlaşdırma etmir; gzip və xz ilə birləşə bilər.</td></tr>
+<tr><td><strong>GZ</strong></td><td>Adətən gzip sıxlaşdırması ilə yaradılır.</td><td>Çox vaxt bir fayl axınını sıxlaşdırır; .tar.gz ilə istifadə olunur.</td></tr>
+</tbody></table>
+<p>Arxiv yaratmaqla ehtiyat nüsxə yaratmaq eyni deyil. Arxiv faylları birləşdirib sıxlaşdıra bilər, ehtiyat nüsxə isə məlumatın itirilməsi halında bərpa məqsədi daşıyır. Vacib məlumatın bir neçə müstəqil nüsxəsi saxlanmalıdır.</p>
+<h4>4.11. Sıxlaşdırma nisbəti və hesablamalar</h4>
+<pre class="lesson-code">Nisbət = İlkin həcm / Sıxlaşdırılmış həcm
+Qənaət (%) = (1 - Sıxlaşdırılmış həcm / İlkin həcm) × 100</pre>
+<p>Məsələn, 100 MB fayl 40 MB arxivə çevrilibsə, nisbət 100/40=2,5:1, qənaət isə (1−40/100)×100=60%-dir. Artıq sıxılmış JPEG, MP3 və MP4 faylları yenidən arxivləşdirildikdə həcm çox az dəyişə bilər.</p>
+<h4>4.12. Praktik situasiyalar və imtahan tələləri</h4>
+<ol><li>Printer çap etmir: qurğunun qoşulmasını, növbəni və drayveri yoxlamaq lazımdır; drayver printerin fiziki hissəsi deyil.</li><li>İstifadəçi mətn yazır: mətn redaktoru tətbiqi proqramdır; əməliyyat sistemi sistem proqramıdır.</li><li>Python kodunu yazmaq üçün redaktor/IDE, icra etmək üçün Python mühiti/interpreter istifadə oluna bilər.</li><li>.zip faylı arxiv formatındadır; arxiv mütləq şifrələnmiş deyil.</li><li>Virus başqa fayla qoşula bilər; qurd isə şəbəkə ilə müstəqil yayıla bilər.</li><li>Antivirusun olması ehtiyat nüsxə ehtiyacını aradan qaldırmır.</li><li>ZIP arxivi yaratmaqla faylı şifrələmək eyni əməliyyat deyil; şifrələmə ayrıca seçilməlidir.</li></ol>
+<div class="lesson-callout"><strong>Yekun:</strong> proqram təminatının təsnifatını, sistem və tətbiqi proqramların fərqini, kompilyator/interpretator/IDE anlayışlarını, malware növlərini, antivirus metodlarını və itkisiz/itkili sıxlaşdırmanı bir-birindən ayırmağı bacarmalısan.</div>
+</div></details>
+<details class="lesson-detail quiz-detail"><summary>14 suallıq mövzu testi · Cavab və izahlarla</summary><div class="lesson-body"><p>Hər sualda bir düzgün cavab var. Cavabları seçdikdən sonra nəticəni yoxla.</p><div id="civilTopic4Quiz"></div><div class="quiz-actions"><button type="button" id="civilTopic4Check">Nəticəni yoxla</button><button type="button" id="civilTopic4Reset" class="secondary">Sıfırla</button></div><div id="civilTopic4Result" class="quiz-result" aria-live="polite"></div></div></details>
+</article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">05</span><h3>Əməliyyat sistemləri</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>ƏS-in funksiyaları, növləri, fayl sistemləri, fayl və kataloqların idarəsi.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları</li><li>MS-DOS, UNIX, Linux, macOS, Windows, Android və iOS</li><li>Fayl, fayl sistemi və kataloq anlayışları</li><li>Fayl və kataloqların əsas xarakteristikaları</li></ul></details></article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">06</span><h3>Microsoft Windows 11 Pro, 25H2</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Windows 11 interfeysi, pəncərələr, File Explorer, fayl əməliyyatları və Settings.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Desktop, Start Menu, Taskbar və Fluent dizaynı</li><li>Fayl, qovluq, qısayol və pəncərələr</li><li>Snap Layouts, çoxmonitorlu iş və Clipboard</li><li>File Explorer, axtarış maskaları (*, ?), Settings</li><li>Paint, Notepad və Xbox Game Bar</li></ul></details></article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">07</span><h3>Microsoft Word 2019</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Mətnin daxil edilməsi, redaktəsi, formatlaşdırılması, səhifə tərtibatı və obyektlər.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Ribbon, Quick Access Toolbar və Status Bar</li><li>Seçmə, köçürmə, Drag and Drop və Clipboard</li><li>Formatlaşdırma, üslublar və mövzular</li><li>Səhifə parametrləri, cədvəllər və obyektlər</li><li>Mündəricat, sənədin icmalı və tezaurus</li></ul></details></article>
@@ -305,5 +374,30 @@ const letters="ABCD";
 host.innerHTML=qs.map((q,i)=>'<section class="quiz-question" data-q="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4>'+q.o.map((v,j)=>'<label class="quiz-option"><input type="radio" name="civilTopic3Q'+i+'" value="'+j+'"><span><b>'+letters[j]+'.</b> '+v+'</span></label>').join("")+'<div class="quiz-explanation" hidden></div></section>').join("");
 document.getElementById("civilTopic3Check").addEventListener("click",()=>{let score=0,answered=0;qs.forEach((q,i)=>{const card=host.querySelector('[data-q="'+i+'"]'),chosen=card.querySelector('input:checked'),box=card.querySelector(".quiz-explanation");if(chosen)answered++;const ok=chosen&&Number(chosen.value)===q.a;if(ok)score++;box.hidden=false;box.className="quiz-explanation "+(ok?"correct":"incorrect");box.innerHTML="<b>"+(ok?"Düzgün":"Doğru cavab: "+letters[q.a])+".</b> "+q.e;});document.getElementById("civilTopic3Result").textContent="Nəticə: "+score+" / "+qs.length+" · Cavablandırılıb: "+answered+" / "+qs.length;});
 document.getElementById("civilTopic3Reset").addEventListener("click",()=>{host.querySelectorAll("input").forEach(x=>x.checked=false);host.querySelectorAll(".quiz-explanation").forEach(x=>{x.hidden=true;x.textContent="";x.className="quiz-explanation";});document.getElementById("civilTopic3Result").textContent="";});
+})();
+</script>
+<script>
+(function(){
+const host=document.getElementById("civilTopic4Quiz"); if(!host)return;
+const qs=[
+{q:"Hansı proqram təminatı aparat resurslarını idarə edir?",o:["Tətbiqi","Sistem","Qrafik","Təqdimat"],a:1,e:"Sistem proqram təminatı, o cümlədən əməliyyat sistemi aparat resurslarını idarə edir."},
+{q:"Microsoft Excel hansı proqram təminatı növünə aiddir?",o:["Sistem","Drayver","Tətbiqi","Firmware"],a:2,e:"Excel cədvəllərlə işləmək üçün tətbiqi proqramdır."},
+{q:"Printer ilə əməliyyat sistemi arasında əlaqəni hansı komponent təmin edir?",o:["Drayver","Arxivator","Kompilyator","Brauzer"],a:0,e:"Drayver əməliyyat sisteminin konkret qurğunu tanımasına və idarə etməsinə kömək edir."},
+{q:"Yeni proqramların hazırlanması üçün vasitələr hansı qrupa daxildir?",o:["Tətbiqi","Sistem","İnstrumental","Multimedia"],a:2,e:"Proqramlaşdırma dilləri, kompilyatorlar, IDE və sazlayıcılar instrumental vasitələrdir."},
+{q:"Mənbə kodunu başqa formaya çevirən vasitə hansıdır?",o:["Kompilyator","Antivirus","Arxivator","Drayver"],a:0,e:"Kompilyator mənbə kodunu hədəf təqdimata çevirir."},
+{q:"IDE nədir?",o:["Əməliyyat sistemi","İnteqrasiya olunmuş proqramlaşdırma mühiti","Virus növü","Arxiv formatı"],a:1,e:"IDE kod redaktoru, qurma/icra alətləri və sazlayıcı kimi komponentləri birləşdirə bilər."},
+{q:"Başqa fayla qoşularaq onun icrası ilə yayıla bilən zərərli proqram hansıdır?",o:["Qurd","Virus","Firewall","Drayver"],a:1,e:"Klassik virus başqa fayla və ya obyektə qoşularaq yayıla bilər."},
+{q:"Şəbəkə vasitəsilə özünü müstəqil yaya bilən zərərli proqram hansıdır?",o:["Qurd (Worm)","Tətbiqi proqram","IDE","Firmware"],a:0,e:"Qurdun əsas xüsusiyyətlərindən biri müstəqil yayılma qabiliyyətidir."},
+{q:"Faylları şifrələyib fidyə tələb edən zərərli proqram hansı növdür?",o:["Adware","Ransomware","Debugger","Compiler"],a:1,e:"Ransomware faylları şifrələyə və ya sistemə girişi məhdudlaşdıra bilər."},
+{q:"Antivirusun şübhəli faylı təcrid etməsi necə adlanır?",o:["Defraqmentasiya","Karantin","Kompilyasiya","Arxivdən çıxarma"],a:1,e:"Karantin faylın sistemin qalan hissəsinə təsirini məhdudlaşdırmaq üçün onu təcrid edir."},
+{q:"İtkisiz sıxlaşdırmanın əsas xüsusiyyəti hansıdır?",o:["İlkin məlumat tam bərpa olunur","Məlumatın bir hissəsi həmişə silinir","Yalnız video üçün işləyir","Fayl mütləq şifrələnir"],a:0,e:"İtkisiz sıxlaşdırmada ilkin məlumat tam bərpa edilir."},
+{q:"100 MB fayl 40 MB-a sıxlaşdırılıb. Qənaət faizi neçədir?",o:["40%","50%","60%","150%"],a:2,e:"(1−40/100)×100=60% qənaət."},
+{q:"TAR formatının əsas funksiyası nədir?",o:["Faylları bir arxivdə toplamaq","Antivirus yoxlaması aparmaq","Proqramı kompilyasiya etmək","Şəbəkə bağlantısını idarə etmək"],a:0,e:"TAR faylları bir arxivdə toplayır; sıxlaşdırma üçün gzip və ya xz ilə birləşdirilə bilər."},
+{q:"Hansı fikir doğrudur?",o:["Freeware mütləq açıq mənbəlidir","Arxiv yaratmaq həmişə şifrələmədir","Antivirus ehtiyat nüsxəni əvəz edir","Ödənişsiz proqram mütləq açıq mənbəli deyil"],a:3,e:"Freeware ödənişsiz istifadə edilən proqramdır, lakin mənbə kodunun açıq olması ayrıca lisenziya məsələsidir."}
+];
+const letters="ABCD";
+host.innerHTML=qs.map((q,i)=>'<section class="quiz-question" data-q="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4>'+q.o.map((v,j)=>'<label class="quiz-option"><input type="radio" name="civilTopic4Q'+i+'" value="'+j+'"><span><b>'+letters[j]+'.</b> '+v+'</span></label>').join("")+'<div class="quiz-explanation" hidden></div></section>').join("");
+document.getElementById("civilTopic4Check").addEventListener("click",()=>{let score=0,answered=0;qs.forEach((q,i)=>{const card=host.querySelector('[data-q="'+i+'"]'),chosen=card.querySelector('input:checked'),box=card.querySelector(".quiz-explanation");if(chosen)answered++;const ok=chosen&&Number(chosen.value)===q.a;if(ok)score++;box.hidden=false;box.className="quiz-explanation "+(ok?"correct":"incorrect");box.innerHTML="<b>"+(ok?"Düzgün":"Doğru cavab: "+letters[q.a])+".</b> "+q.e;});document.getElementById("civilTopic4Result").textContent="Nəticə: "+score+" / "+qs.length+" · Cavablandırılıb: "+answered+" / "+qs.length;});
+document.getElementById("civilTopic4Reset").addEventListener("click",()=>{host.querySelectorAll("input").forEach(x=>x.checked=false);host.querySelectorAll(".quiz-explanation").forEach(x=>{x.hidden=true;x.textContent="";x.className="quiz-explanation";});document.getElementById("civilTopic4Result").textContent="";});
 })();
 </script></body></html>
