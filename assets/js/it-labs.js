@@ -657,3 +657,68 @@ document.getElementById('checkBackupEvidence').addEventListener('click',()=>{con
  $("copyGpoClientControlCommands")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.textContent);$("gpoClientControlCopyStatus").textContent="Əmrlər kopyalandı.";}catch(e){$("gpoClientControlCopyStatus").textContent="Kopyalama mümkün olmadı; mətni əl ilə seç."; }});
  $("checkGpoClientControlAnswer")?.addEventListener("click",()=>{$("gpoClientControlFeedback").textContent=$("gpoClientControlAnswer").value==="scope"?"Düzgün! Əvvəl GPO linki, OU, security filtering, inheritance və gpresult nəticəsini yoxla.":"Bu, ilkin diaqnostika deyil. GPO scope və tətbiq nəticəsini yoxlamadan bütün siyasətləri söndürmə və OS-i yenidən quraşdırma.";});
 })();
+
+/* PowerShell and Active Directory automation learning lab */
+(function(){
+ const $=id=>document.getElementById(id);
+ const samples={
+ csv:{title:"CSV import və data validation",body:"CSV-ni import et, məcburi sütunları, boş dəyərləri və təkrar SamAccountName-ləri yoxla. Heç bir AD dəyişiklik etməzdən əvvəl input-u təmizlə.",code:`$users = Import-Csv users.csv
+$required = "GivenName","Surname","SamAccountName","Department","OU"
+$missing = $required | Where-Object { $_ -notin $users[0].PSObject.Properties.Name }
+if ($missing) { throw "Missing columns: $($missing -join ', ')" }
+$users | Where-Object {
+  [string]::IsNullOrWhiteSpace($_.SamAccountName) -or
+  [string]::IsNullOrWhiteSpace($_.OU)
+}
+$users | Group-Object SamAccountName | Where-Object Count -gt 1`},
+ users:{title:"AD istifadəçilərini təhlükəsiz planlaşdır",body:"ActiveDirectory modulunu import et. Əvvəl OU-nun mövcudluğunu yoxla, hər hesabı -WhatIf ilə preview et. İlkin parol CSV-dən götürülmür.",code:`Import-Module ActiveDirectory
+$users = Import-Csv users.csv
+foreach ($u in $users) {
+  if ([string]::IsNullOrWhiteSpace($u.SamAccountName)) { continue }
+  $ou = Get-ADOrganizationalUnit -Identity $u.OU -ErrorAction Stop
+  $existing = Get-ADUser -Filter "SamAccountName -eq '$($u.SamAccountName)'" -ErrorAction SilentlyContinue
+  if ($existing) { Write-Warning "Exists: $($u.SamAccountName)"; continue }
+  $name = "$($u.GivenName) $($u.Surname)"
+  New-ADUser -Name $name -GivenName $u.GivenName -Surname $u.Surname -SamAccountName $u.SamAccountName -Department $u.Department -Path $ou.DistinguishedName -Enabled $false -WhatIf
+}`},
+ groups:{title:"Qrup üzvlüyünün yoxlanması və idarəsi",body:"Qrupun scope və məqsədini yoxla. Əvvəl üzvlüyü oxu, sonra yalnız səlahiyyətli test hesabı üçün -WhatIf preview et. Qrup əsaslı RBAC modelini seç.",code:`Get-ADGroup -Identity "GG-Helpdesk-Test" -Properties GroupScope,GroupCategory
+Get-ADGroupMember -Identity "GG-Helpdesk-Test" | Select Name,SamAccountName,ObjectClass
+# Yalnız test hesabı və təsdiqdən sonra:
+Add-ADGroupMember -Identity "GG-Helpdesk-Test" -Members "test.user" -WhatIf
+Get-ADPrincipalGroupMembership "test.user" | Select Name`},
+ inventory:{title:"AD istifadəçi inventarı",body:"İstifadəçi adı, OU, enabled status, department və son logon göstəricilərini hesabat üçün çıxar. LastLogonTimestamp replikasiya gecikməsi olan təxmini göstəricidir.",code:`Get-ADUser -Filter * -Properties Department,Enabled,LastLogonDate,PasswordLastSet |
+ Select Name,SamAccountName,Department,Enabled,LastLogonDate,PasswordLastSet,DistinguishedName |
+ Sort-Object Department,Name |
+ Format-Table -AutoSize`},
+ disabled:{title:"Deaktiv hesabların auditi",body:"Deaktiv hesabları əvvəlcə yalnız hesabat şəklində çıxar. Hesabın deaktiv edilməsinin səbəbini təsdiqləmədən silmə və ya yenidən aktiv etmə.",code:`$disabled = Search-ADAccount -AccountDisabled -UsersOnly -SearchBase "OU=Test,DC=techcompany,DC=local"
+$disabled | Get-ADUser -Properties Department,WhenChanged |
+ Select Name,SamAccountName,Department,WhenChanged,DistinguishedName
+$disabled | Select Name,SamAccountName,DistinguishedName | Export-Csv disabled-users.csv -NoTypeInformation -Encoding UTF8`},
+ report:{title:"CSV hesabatı və əməliyyat logu",body:"Hesabatda yalnız iş üçün zəruri sahələri saxla. Faylı uyğun icazəli qovluqda saxla və parol/token kimi sirrləri log-a yazma.",code:`$path = "ad-user-audit.csv"
+$log = "automation.log"
+try {
+  Get-ADUser -Filter * -Properties Department,Enabled,LastLogonDate |
+   Select Name,SamAccountName,Department,Enabled,LastLogonDate |
+   Export-Csv $path -NoTypeInformation -Encoding UTF8
+  "[$(Get-Date -Format o)] Audit exported: $path" | Add-Content $log
+} catch {
+  "[$(Get-Date -Format o)] ERROR: $($_.Exception.Message)" | Add-Content $log
+  throw
+}`},
+ errors:{title:"Error handling və təhlükəsizlik",body:"Stop action, try/catch/finally və transcript istifadə et. Execution policy-ni bypass etmə; skriptin mənbəyini, imzasını və icra hüququnu yoxla. JEA və delegated permissions ilə hüquqları məhdudlaşdır.",code:`$ErrorActionPreference = "Stop"
+try {
+  Start-Transcript -Path "ad-automation-transcript.txt" -Append
+  Import-Module ActiveDirectory
+  Get-ADDomain | Select DNSRoot,DomainMode,InfrastructureMaster
+} catch {
+  Write-Error "Automation failed: $($_.Exception.Message)"
+} finally {
+  try { Stop-Transcript } catch {}
+}`}
+ };
+ const s=$("powershellAutomationStage"),g=$("powershellAutomationGuide"),c=$("powershellAutomationCode");if(!s||!g||!c)return;
+ function render(){const x=samples[s.value];g.innerHTML="<strong>"+x.title+"</strong><p>"+x.body+"</p>";c.textContent=x.code;}
+ s.addEventListener("change",render);render();
+ $("copyPowerShellAutomationCode")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.textContent);$("powershellAutomationCopyStatus").textContent="Kod kopyalandı. İcra etməzdən əvvəl dəyişənləri və OU path-i yoxla.";}catch(e){$("powershellAutomationCopyStatus").textContent="Kopyalama mümkün olmadı; kodu əl ilə seç."; }});
+ $("checkPowerShellAutomationAnswer")?.addEventListener("click",()=>{$("powershellAutomationFeedback").textContent=$("powershellAutomationAnswer").value==="validate"?"Düzgün! Əvvəl CSV və AD obyektlərini yoxla, sonra -WhatIf preview və təsdiqlənmiş test OU istifadə et.":"Bu təhlükəli yanaşmadır. Əvvəl validation, duplicate check və -WhatIf preview apar; parolları CSV-də saxlama.";});
+})();
