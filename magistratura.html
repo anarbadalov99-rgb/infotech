@@ -756,7 +756,7 @@ b ← temp</code></pre>
  <div class="algo-quiz-result" id="algoQuizResult" aria-live="polite"></div>
 </div></section></details>
 </details>
-<details id="master-topic-08-plan" class="dim-topic master-topic"><summary>08 · Proqram təminatı və onun təsnifatı <span class="lesson-ready status-ready">4 dərs · praktika · 10 test</span></summary>
+<details id="master-topic-08-plan" class="dim-topic master-topic"><summary>08 · Proqram təminatı və onun təsnifatı <span class="lesson-ready status-ready">4 dərs · praktika · 13 test</span></summary>
 <p class="master-intro">Bu mövzu InfoTech-in öyrənmə ardıcıllığında 08-ci, DİM-in magistratura vəsaitində isə 4-cü mövzuya uyğundur. Proqram təminatı kompüterin aparat resurslarından istifadə etməklə istifadəçi və sistem tapşırıqlarını yerinə yetirən proqramlar, verilənlər və əlaqəli vasitələr toplusudur. Mövzu sistem, tətbiqi və instrumental proqram təminatını, proqramlaşdırma vasitələrini, zərərli proqramları, antivirusları, lisenziyaları və verilənlərin sıxlaşdırılmasını əhatə edir.</p>
 <ul><li>Sistem, tətbiqi və instrumental proqram təminatının təyinatı və təsnifatı.</li><li>Proqramlaşdırma dilləri, translyatorlar, kompilyator, interpretator və sazlama vasitələri.</li><li>Kompüter virusları, zərərli proqramların növləri, antivirus müdafiəsi.</li><li>Arxivləşdirmə, sıxlaşdırma, lisenziyalaşdırma və proqram təminatından qanuni istifadə.</li></ul>
 <details class="master-lesson" id="master-lesson-08-01"><summary>Dərs 08.1 — Proqram təminatı anlayışı və əsas təsnifat</summary>
@@ -783,6 +783,9 @@ b ← temp</code></pre>
 <h4>5. İnstrumental vasitələr və proqramlaşdırma mühiti</h4>
 <p>Proqramlaşdırma mühiti kodun yazılması, tərcümə olunması, icrası və yoxlanması üçün alətlər təqdim edir. <strong>IDE (Integrated Development Environment)</strong> adətən kod redaktoru, layihə idarəetməsi, kompilyator/interpretator inteqrasiyası və sazlama alətlərini vahid mühitdə birləşdirir.</p>
 <ul><li><strong>Kod redaktoru:</strong> proqram mətninin yazılması və redaktəsi.</li><li><strong>Kompilyator:</strong> mənbə kodunu başqa formaya, çox vaxt maşın koduna və ya aralıq koda çevirir.</li><li><strong>Interpretator:</strong> proqramın əmrlərini icra zamanı təhlil edib yerinə yetirir; konkret dilin implementasiyasından asılı olaraq aralıq kod və JIT mexanizmləri də ola bilər.</li><li><strong>Sazlayıcı (debugger):</strong> proqramın icrasını addım-addım izləməyə, dəyişənləri yoxlamağa və səhvlərin səbəbini tapmağa imkan verir.</li><li><strong>Versiyaya nəzarət sistemi:</strong> mənbə kodunda dəyişiklik tarixçəsini izləyir və komanda işini asanlaşdırır.</li></ul>
+<h5>CASE texnologiyası və proqramın quraşdırılması</h5>
+<p><strong>CASE (Computer-Aided Software Engineering)</strong> mürəkkəb informasiya sistemlərinin təhlili, modelləşdirilməsi, layihələndirilməsi, sənədləşdirilməsi və hazırlanması proseslərini avtomatlaşdırmağa kömək edən vasitələr və texnologiyalar toplusudur. CASE alətləri sistemin strukturunu və proseslərini modelləşdirmək, layihəni sənədləşdirmək və inkişaf mərhələlərini əlaqələndirmək üçün istifadə olunur.</p>
+<p><strong>Proqramın quraşdırılması (installation)</strong> proqram fayllarının və komponentlərinin işlək mühitə yerləşdirilməsi, lazımi parametrlərin qurulması və sistemlə inteqrasiyası prosesidir. Windows mühitində quraşdırıcı paketlərə, məsələn, <code>.exe</code> və <code>.msi</code> fayllarına rast gəlinir. <code>setup.sys</code> proqram təminatının quraşdırılması üçün universal standart fayl deyil; quraşdırma üsulu proqramdan və əməliyyat sistemindən asılıdır.</p>
 <h4>6. Proqram təminatı paketləri</h4>
 <p><strong>Proqram paketi</strong> müəyyən məqsəd üçün birgə işləyən proqramların toplusudur. Paketə əsas proqram, əlavə modullar, şablonlar, kitabxanalar, yeniləmə və kömək sənədləri daxil ola bilər. Ofis paketi, qrafik dizayn paketi və proqramlaşdırma alətləri paketi buna nümunədir.</p>
 <h4>7. Nümunələr üzrə təsnifat</h4>
@@ -833,6 +836,7 @@ b ← temp</code></pre>
 <tr><td>Yüksək səviyyəli dillər</td><td>İnsan düşüncəsinə daha yaxın, abstraksiyası yüksək sintaksisə malikdir.</td><td>Pascal, C, C++, BASIC, Java və s.</td></tr>
 </tbody></table>
 <p>Yüksək səviyyəli dil proqramçının məhsuldarlığını və kodun oxunaqlığını artıra bilər. Lakin maşın koduna çevrilmə və icra üsulu dilin özündən və konkret reallaşdırmadan asılıdır.</p>
+<p><strong>İlkin proqram (source program)</strong> proqramçının proqramlaşdırma dilində yazdığı mənbə koddur. <strong>Maşın kodu</strong> isə prosessorun icra edə bildiyi əmrlərin təqdimatıdır; maşın dilindəki hazır kodu ilkin proqramla eyniləşdirmək olmaz.</p>
 <h4>3. Translyator nədir?</h4>
 <p><strong>Translyator</strong> proqramı bir dildən və ya təqdimat formasından digərinə çevirən proqram vasitəsidir. Ənənəvi təsnifatda əsas növləri assembler, kompilyator və interpretator kimi öyrənilir.</p>
 <table class="master-table"><thead><tr><th>Vasitə</th><th>İş prinsipi</th><th>Nəticə / xüsusiyyət</th></tr></thead><tbody>
@@ -987,7 +991,7 @@ b ← temp</code></pre>
 </div>
 <div class="sw-visual" id="software-dim-quiz">
  <div class="sw-kicker">DİM formatında yekun yoxlama</div><h4>08-ci mövzu üzrə interaktiv test</h4>
- <p class="sw-intro">10 sual · Hər sualda bir düzgün cavab · Cavabdan sonra izah göstərilir.</p>
+ <p class="sw-intro">13 sual · Hər sualda bir düzgün cavab · Cavabdan sonra izah göstərilir.</p>
  <div class="sw-progress"><span id="sw-quiz-progress"></span></div><p id="sw-quiz-count">Sual 1 / 10</p>
  <div class="sw-quiz-question" id="sw-quiz-question"></div><div class="sw-quiz-options" id="sw-quiz-options"></div>
  <p class="sw-feedback" id="sw-quiz-feedback" aria-live="polite"></p>
@@ -1693,7 +1697,10 @@ vlan 20
   ["İstifadəçi məlumatlarını gizli toplayan zərərli proqram hansıdır?",["Ransomware","Spyware","Adware","Boot virus"],1,"Spyware istifadəçi fəaliyyəti və məlumatları barədə gizli məlumat toplamağa yönəlir."],
   ["İtkisiz sıxlaşdırmanın xüsusiyyəti hansıdır?",["İlkin məlumatın bir hissəsi itir","Fayl mütləq iki dəfə kiçilir","İlkin verilənlər tam bərpa olunur","Yalnız video üçün istifadə olunur"],2,"Lossless üsulda açıldıqdan sonra ilkin məlumat tam bərpa olunur."],
   ["20 MB fayl 5 MB-a sıxlaşdırılıb. İlkin ölçünün sıxlaşdırılmış ölçüyə nisbəti neçədir?",["2","4","5","15"],1,"K = 20 / 5 = 4. Fayl ölçüsü dörd dəfə azalıb."],
-  ["Ödənişsiz təqdim olunan proqramın mütləq açıq mənbəli olmadığını göstərən model hansıdır?",["Freeware","Public domain","Open source","Copyleft"],0,"Freeware ödənişsiz istifadə edilə bilər, lakin mənbə kodunun açıq olması vacib deyil."]
+  ["Ödənişsiz təqdim olunan proqramın mütləq açıq mənbəli olmadığını göstərən model hansıdır?",["Freeware","Public domain","Open source","Copyleft"],0,"Freeware ödənişsiz istifadə edilə bilər, lakin mənbə kodunun açıq olması vacib deyil."],
+  ["CASE texnologiyası əsasən hansı məqsədə xidmət edir?",["Mürəkkəb informasiya sistemlərinin təhlili və layihələndirilməsini dəstəkləməyə","Yalnız virusları silməyə","Prosessor tezliyini artırmağa","Faylları mütləq şifrələməyə"],0,"CASE vasitələri informasiya sistemlərinin təhlili, modelləşdirilməsi, layihələndirilməsi və sənədləşdirilməsinə kömək edir."],
+  ["Windows-da proqram quraşdırılması barədə hansı fikir düzgündür?",["setup.sys bütün proqramlar üçün məcburi standartdır","Quraşdırma .exe və ya .msi kimi quraşdırıcı paketlərlə həyata keçirilə bilər","Quraşdırma yalnız BIOS vasitəsilə aparılır","Quraşdırma proqramı mənbə kodunu mütləq silir"],1,"Quraşdırma üsulu proqramdan asılıdır; Windows-da .exe və .msi quraşdırıcıları geniş istifadə olunur. setup.sys universal standart deyil."],
+  ["Proqramçının proqramlaşdırma dilində yazdığı kod necə adlanır?",["Maşın kodu","İlkin proqram (mənbə kodu)","Yükləmə sektoru","Drayver"],1,"İlkin proqram proqramçının yazdığı mənbə koddur; maşın kodu prosessorun icra etdiyi əmrlərin formasıdır."]
  ];
  let index=0,score=0,answered=false;
  function render(){
