@@ -365,7 +365,18 @@ SON</code></pre>
 <h4>8. Dəyişən, sabit və mənimsətmə</h4>
 <p><strong>Dəyişən</strong> icra zamanı qiyməti dəyişə bilən adlı yaddaş sahəsidir. <strong>Sabit</strong> isə alqoritmin gedişində dəyişməyən qiymətdir. <code>x ← 5</code> yazılışı x dəyişəninə 5 qiymətinin mənimsədilməsini bildirir.</p>
 <p><code>x ← x + 1</code> bərabərlik deyil, mənimsətmə əmridir: əvvəlki x qiymətinin üzərinə 1 əlavə olunur və yeni nəticə yenidən x-də saxlanılır. Məsələn, x=4 idisə, əmrdən sonra x=5 olur.</p>
-<h4>Özünü yoxla — Dərs 07.1</h4>
+<div class="algo-visual-card" id="algorithm-flowchart-visual">
+ <span class="dim-tag">Vizual öyrənmə · Blok-sxem</span><h4>Blok-sxem işarələrini tanı</h4>
+ <p>Fiqurun üzərinə kliklə və onun alqoritmdə hansı işi gördüyünü öyrən.</p>
+ <div class="algo-symbol-grid">
+  <button type="button" class="algo-symbol" data-algo-symbol="start"><span class="algo-oval">Başla / Son</span><b>Terminator</b></button>
+  <button type="button" class="algo-symbol" data-algo-symbol="process"><span class="algo-rect">a ← a + 1</span><b>Proses</b></button>
+  <button type="button" class="algo-symbol" data-algo-symbol="input"><span class="algo-para">Daxil et a</span><b>Daxiletmə / Xaricetmə</b></button>
+  <button type="button" class="algo-symbol" data-algo-symbol="decision"><span class="algo-diamond">a &gt; 0 ?</span><b>Şərt</b></button>
+ </div>
+ <p class="algo-symbol-feedback" id="algoSymbolFeedback" aria-live="polite">Fiqur seç: onun adını və funksiyasını burada görəcəksən.</p>
+ <div class="algo-flow-example"><b>İki ədədin cəmi — xətti blok-sxem</b><div class="algo-flow-line"><span class="algo-oval">Başla</span><i>↓</i><span class="algo-para">a, b daxil et</span><i>↓</i><span class="algo-rect">s ← a + b</span><i>↓</i><span class="algo-para">s-ni göstər</span><i>↓</i><span class="algo-oval">Son</span></div></div>
+</div><h4>Özünü yoxla — Dərs 07.1</h4>
 <details class="master-task"><summary>1. Alqoritm nədir?</summary><p><strong>Cavab:</strong> Müəyyən tip məsələnin həlli üçün icra olunan dəqiq, sonlu və ardıcıl göstərişlər toplusudur.</p></details>
 <details class="master-task"><summary>2. Addımların ayrı-ayrı mərhələlərdən ibarət olması hansı xassədir?</summary><p><strong>Cavab:</strong> Diskretlik.</p></details>
 <details class="master-task"><summary>3. Eyni tipli məsələlərin müxtəlif giriş qiymətləri üçün yararlılıq hansı xassədir?</summary><p><strong>Cavab:</strong> Kütləvilik.</p></details>
@@ -427,7 +438,25 @@ SON</code></pre>
 <tr><td>Budaqlanan</td><td>Şərtin nəticəsinə görə qol seçilir.</td><td>Ədədin müsbət olub-olmadığını yoxlamaq.</td></tr>
 <tr><td>Dövri</td><td>Əmrlər qrupu təkrar icra olunur.</td><td>1-dən N-ə qədər ədədlərin cəmini tapmaq.</td></tr>
 </tbody></table>
-<h4>Özünü yoxla — Dərs 07.2</h4>
+<div class="algo-visual-card" id="algorithm-structure-simulator">
+ <span class="dim-tag">İnteraktiv simulyasiya · Alqoritmin strukturları</span><h4>Alqoritmin icrasını addım-addım izlə</h4>
+ <p>Strukturu seç, nümunə giriş qiymətini dəyiş və icra ardıcıllığını yoxla.</p>
+ <div class="algo-sim-controls"><label for="algoMode">Alqoritm strukturu</label><select id="algoMode"><option value="linear">Xətti — iki ədədin cəmi</option><option value="branch">Budaqlanan — ədədin işarəsi</option><option value="loop">Dövri — 1-dən n-ə qədər cəm</option></select><label for="algoInput">Giriş qiyməti</label><input id="algoInput" type="number" value="5" min="-20" max="20"><button type="button" class="lab-btn" id="runAlgoSimulation">İcra et</button></div>
+ <div class="algo-trace" id="algoTrace" aria-live="polite"><p>İcra düyməsini basdıqda addımlar burada görünəcək.</p></div>
+ <p class="algo-sim-note">Qeyd: xətti nümunədə ikinci ədəd sabit olaraq 3 götürülür; dövri nümunədə giriş n (1–20) kimi istifadə olunur.</p>
+</div>
+<div class="algo-visual-card" id="algorithm-trace-practice">
+ <span class="dim-tag">DİM tipli iz cədvəli</span><h4>Dəyişənlərin son qiymətini tap</h4>
+ <p>Alqoritmi sətir-sətir izlə: əvvəlki qiymət sağ tərəfdə hesablanır, sonra dəyişənə mənimsədilir.</p>
+ <pre><code>x ← 2
+y ← 5
+x ← x + y
+y ← x − 3
+x ← y × 2</code></pre>
+ <label for="algoTraceAnswer">Alqoritm bitdikdə x-in qiyməti neçədir?</label>
+ <div class="algo-sim-controls"><input id="algoTraceAnswer" type="number" placeholder="Cavabı yaz"><button type="button" class="lab-btn" id="checkAlgoTrace">Cavabı yoxla</button></div>
+ <p class="algo-symbol-feedback" id="algoTraceFeedback" aria-live="polite">Cavabını daxil et. İstəsən, yuxarıdakı əmrləri iz cədvəlində özün hesabla.</p>
+</div><h4>Özünü yoxla — Dərs 07.2</h4>
 <details class="master-task"><summary>1. Əmrlərin ardıcıl və şərtsiz icrası hansı strukturdur?</summary><p><strong>Cavab:</strong> Xətti struktur.</p></details>
 <details class="master-task"><summary>2. Şərtin hər iki nəticəsi üçün ayrıca əməliyyat verilirsə, budaqlanma necə adlanır?</summary><p><strong>Cavab:</strong> Tam budaqlanma.</p></details>
 <details class="master-task"><summary>3. Şərtin yalnız bir nəticəsi üçün əməliyyat nəzərdə tutulursa?</summary><p><strong>Cavab:</strong> Natamam budaqlanma.</p></details>
@@ -1122,4 +1151,21 @@ vlan 20
  $('hardwareDimNext').addEventListener('click',()=>{if(!answered)return;if(index===questions.length-1)finish();else{index++;render();}});
  $('hardwareDimRestart').addEventListener('click',()=>{index=0;score=0;render();});render();
 })();
-</script><script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
+</script><script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script><script>
+(function(){
+ const meanings={start:"Başlanğıc və son blokudur. Alqoritmin harada başladığını və tamamlandığını göstərir.",process:"Hesablama və mənimsətmə əməliyyatları üçün istifadə olunur; məsələn, a dəyişəninə 1 əlavə edilir.",input:"Verilənlərin daxil edilməsini və nəticələrin xaric edilməsini göstərir.",decision:"Məntiqi şərti yoxlayır. Nəticəyə görə adətən Bəli və Xeyr qollarından biri seçilir."};
+ document.querySelectorAll("[data-algo-symbol]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-algo-symbol]").forEach(function(x){x.classList.remove("selected")});btn.classList.add("selected");document.getElementById("algoSymbolFeedback").textContent=meanings[btn.dataset.algoSymbol]})});
+ const run=document.getElementById("runAlgoSimulation");
+ if(run) run.addEventListener("click",function(){
+  const mode=document.getElementById("algoMode").value, raw=Number(document.getElementById("algoInput").value), trace=document.getElementById("algoTrace");
+  if(!Number.isFinite(raw)){trace.textContent="Düzgün ədəd daxil et.";return}
+  let steps=[];
+  if(mode==="linear"){steps=["Başla","a = "+raw+", b = 3 qiymətlərini daxil et","s ← a + b = "+raw+" + 3 = "+(raw+3),"Nəticə: s = "+(raw+3),"Son"]}
+  else if(mode==="branch"){steps=["Başla","x = "+raw+" qiymətini daxil et","x > 0 şərtini yoxla: "+(raw>0?"Doğru":"Yanlış"),raw>0?"Bəli qolu: “Müsbət” nəticəsini göstər":"Xeyr qolu: “Müsbət deyil” nəticəsini göstər","Son"]}
+  else {const n=Math.max(1,Math.min(20,Math.trunc(raw)));let sum=0;steps=["Başla","n = "+n+", S = 0, i = 1"];for(let i=1;i<=n;i++){sum+=i;steps.push("i = "+i+": S ← S + i = "+sum)}steps.push("i = "+(n+1)+" olduqda i ≤ n yanlışdır; dövr dayanır.","Nəticə: S = "+sum,"Son")}
+  trace.innerHTML=steps.map(function(x,i){return "<div class='algo-trace-step'><span>"+(i+1)+"</span>"+x+"</div>"}).join("");
+ });
+ const check=document.getElementById("checkAlgoTrace");
+ if(check) check.addEventListener("click",function(){const v=document.getElementById("algoTraceAnswer").value, f=document.getElementById("algoTraceFeedback");if(v==="8"){f.textContent="Doğru! x=7, y=4, son əmrdə x=4×2=8.";f.classList.add("correct")}else{f.textContent="Yenidən yoxla: x=2+5=7; y=7−3=4; x=4×2=8. Doğru cavab 8-dir.";f.classList.remove("correct")}});
+})();
+</script></body></html>
