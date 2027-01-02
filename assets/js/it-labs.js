@@ -155,3 +155,57 @@ document.getElementById('socReset').addEventListener('click',()=>{
  document.getElementById('socReport').textContent='Araşdırma qeydi burada yaradılacaq...';
  document.getElementById('socFeedback').textContent='Qiymətləndirmə sıfırlandı.';
 });
+
+
+/* Windows Event ID, Linux auth.log and SIEM correlation practice. */
+const linuxSocCases={
+ssh:{summary:'SSH autentifikasiyası: bir neçə uğursuz cəhddən sonra eyni hesabla uğurlu giriş.',finding:'brute',logs:[
+'Jan 02 08:10:11 srv-web sshd[1201]: Failed password for invalid user test from 203.0.113.44 port 52110 ssh2',
+'Jan 02 08:10:19 srv-web sshd[1208]: Failed password for admin from 203.0.113.44 port 52114 ssh2',
+'Jan 02 08:10:28 srv-web sshd[1214]: Failed password for admin from 203.0.113.44 port 52118 ssh2',
+'Jan 02 08:11:02 srv-web sshd[1220]: Accepted publickey for admin from 203.0.113.44 port 52122 ssh2',
+'Jan 02 08:11:03 srv-web sshd[1220]: pam_unix(sshd:session): session opened for user admin(uid=1001)']},
+sudo:{summary:'Sudo əməliyyatı təsdiqlənmiş texniki iş pəncərəsində baş verib; change record ilə tutuşdur.',finding:'normal',logs:[
+'Jan 02 22:00:02 srv-db sudo: itops : TTY=pts/1 ; PWD=/home/itops ; USER=root ; COMMAND=/usr/bin/systemctl status nginx',
+'Jan 02 22:00:08 srv-db sudo: itops : TTY=pts/1 ; PWD=/home/itops ; USER=root ; COMMAND=/usr/bin/journalctl -u nginx',
+'Jan 02 22:00:20 change-mgmt: CHG-2201 approved owner=itops window=21:45-22:30',
+'Jan 02 22:03:11 sudo: pam_unix(sudo:session): session closed for user root']},
+account:{summary:'Yeni hesab yaradılıb və sudo qrupuna əlavə olunub; təsdiq və dəyişiklik sahibi araşdırılmalıdır.',finding:'privilege',logs:[
+'Jan 02 11:20:01 srv-app useradd[2201]: new user: name=svc-backup, UID=1104, GID=1104, home=/home/svc-backup',
+'Jan 02 11:20:15 srv-app groupadd[2208]: group added: name=backup-ops, GID=1105',
+'Jan 02 11:21:03 srv-app usermod[2214]: add svc-backup to group sudo',
+'Jan 02 11:22:40 auth.log: no approved change record found in initial lookup']}
+};
+const linuxSocSelect=document.getElementById('linuxSocCase');
+function loadLinuxSoc(){const c=linuxSocCases[linuxSocSelect.value];document.getElementById('linuxSocSummary').textContent=c.summary;document.getElementById('linuxSocLogs').textContent=c.logs.join(String.fromCharCode(10));document.getElementById('linuxSocFinding').value='';document.getElementById('linuxSocFeedback').textContent='Logları oxu və əsas müşahidəni seç.';}
+linuxSocSelect.addEventListener('change',loadLinuxSoc);loadLinuxSoc();
+document.getElementById('linuxSocCheck').addEventListener('click',()=>{
+ const c=linuxSocCases[linuxSocSelect.value],v=document.getElementById('linuxSocFinding').value;
+ document.getElementById('linuxSocFeedback').textContent=!v?'Əvvəl müşahidə seç.':v===c.finding?'Düzgün müşahidə. İndi istifadəçi, mənbə, vaxt və change record kontekstini dəqiqləşdir.':'Bu nəticə loglarla uyğun gəlmir. Uğursuz/uğurlu giriş ardıcıllığına, sudo əməliyyatlarına və hesab/qrup dəyişikliklərinə diqqət et.';
+});
+document.getElementById('socCorrelationCheck').addEventListener('click',()=>{
+ const el=document.getElementById('socCorrelationFeedback');
+ el.textContent=document.getElementById('socCorrelation').value==='a'?'Düzgün! Eyni hesab, zaman pəncərəsi, uğursuzluq sayı və ardınca gələn uğurlu giriş birlikdə yoxlanılır. Threshold mühitə uyğun kalibrlənməlidir.':'Bu seçim ya həddən artıq genişdir, ya da əlaqəli hadisələri itirir. Eyni hesab və zaman pəncərəsi üzrə 4625 → 4624 ardıcıllığını axtar.';
+});
+document.getElementById('buildIrReport').addEventListener('click',()=>{
+ const fields=[
+ ['Case ID',document.getElementById('irCaseId').value.trim()],
+ ['Təsirlənən aktiv',document.getElementById('irAsset').value.trim()],
+ ['Status',document.getElementById('irStatus').value],
+ ['Biznes təsiri',document.getElementById('irImpact').value.trim()],
+ ['Zaman xətti və faktlar',document.getElementById('irTimeline').value.trim()],
+ ['Containment tədbirləri',document.getElementById('irContainment').value.trim()],
+ ['Sübutlar və boşluqlar',document.getElementById('irEvidence').value.trim()],
+ ['Növbəti addımlar',document.getElementById('irNext').value.trim()]
+ ];
+ const missing=fields.filter(x=>!x[1]).map(x=>x[0]);
+ const report=['INCIDENT REPORT',...fields.map(x=>x[0]+': '+(x[1]||'[Tamamlanmalıdır]')),'','Analitik qeydi: Yalnız təsdiqlənmiş faktları fakt kimi yaz. Ehtimalları ayrıca işarələ; vaxt qurşağını və sübut mənbəyini qeyd et.'].join(String.fromCharCode(10));
+ document.getElementById('irReportOutput').textContent=report;
+ document.getElementById('irReportOutput').dataset.complete=missing.length?'partial':'complete';
+ if(missing.length) document.getElementById('irReportOutput').textContent+='\n\nTamamlanmalı sahələr: '+missing.join(', ');
+});
+document.getElementById('resetIrReport').addEventListener('click',()=>{
+ ['irCaseId','irAsset','irImpact','irTimeline','irContainment','irEvidence','irNext'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('irStatus').selectedIndex=0;
+ document.getElementById('irReportOutput').textContent='İnsident hesabatı burada yaradılacaq...';
+});
