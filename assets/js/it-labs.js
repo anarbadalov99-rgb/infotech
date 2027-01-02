@@ -56,7 +56,7 @@ document.getElementById('buildTicket').addEventListener('click',()=>{
  document.getElementById('ticketStatus').textContent=missing.length?'Ticket yaradıldı, lakin bu sahələr tamamlanmalıdır: '+missing.join(', ')+'.':'Ticket tamdır. İndi prioritetin təsir və təcililiyə uyğunluğunu, məlumatların dəqiqliyini və eskalasiya ünvanını yoxla.';
 });
 document.getElementById('resetTicket').addEventListener('click',()=>{['ticketUser','ticketAsset','ticketWhen','ticketSummary','ticketImpact','ticketSteps','ticketNext'].forEach(id=>document.getElementById(id).value='');document.getElementById('ticketPriority').value='P3 — Normal';document.getElementById('ticketPreview').textContent='Ticket məzmunu burada görünəcək...';document.getElementById('ticketStatus').textContent='Sahələr sıfırlandı.';});
-document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{['python','linux','network','ticket'].forEach(name=>{const pane=document.getElementById(name+'Lab');if(pane)pane.hidden=b.dataset.labTab!==name;});}));
+document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{['python','linux','network','ticket','soc'].forEach(name=>{const pane=document.getElementById(name+'Lab');if(pane)pane.hidden=b.dataset.labTab!==name;});}));
 const itQuiz=[
 {q:'CIA triadasında məxfiliyin əsas məqsədi nədir?',o:['Məlumatın yalnız icazəli şəxslər üçün əlçatan olması','Sistemin həmişə işləməsi','Məlumatın ehtiyat nüsxəsinin alınması','Şəbəkə sürətinin artırılması'],a:0,e:'Məxfilik məlumatın icazəsiz açıqlanmasının qarşısını alır.'},
 {q:'RAM hansı yaddaş növüdür?',o:['Daimi optik yaddaş','Operativ və uçucu yaddaş','Yalnız oxunan firmware','Şəbəkə yaddaşı'],a:1,e:'RAM enerji kəsildikdə məzmununu itirən operativ yaddaşdır.'},
@@ -84,3 +84,74 @@ document.getElementById('gradeItQuiz').addEventListener('click',()=>{
  document.getElementById('itQuizResult').textContent='Nəticə: '+score+'/'+itQuiz.length+' ('+pct+'%). Cavablandırılıb: '+answered+'/'+itQuiz.length+'. '+(pct>=80?'Çox yaxşı — mövzuları praktikada möhkəmləndir.':pct>=60?'Yaxşı başlanğıcdır — izahları oxu və zəif mövzuları təkrar et.':'Mövzuları yenidən nəzərdən keçir, sonra sınağı təkrar et.');
 });
 document.getElementById('resetItQuiz').addEventListener('click',()=>{renderItQuiz();document.getElementById('itQuizResult').textContent='15 sual · Hər sual 1 bal.';});
+
+
+/* SOC analyst triage simulator: synthetic defensive training logs only. */
+const socCases={
+vpn:{title:'Çoxsaylı VPN uğursuz girişləri',expected:'true_positive',severity:'high',action:'identity',summary:'Bir hesab üçün müxtəlif mənbələrdən uğursuz girişlərdən sonra naməlum cihazdan uğurlu giriş qeydə alınıb. Credential stuffing və ya başqa səbəb ehtimalını araşdır.',logs:[
+['08:41:03','VPN-GW','Event 4625','user=asmith src=198.51.100.24 result=FAIL'],
+['08:41:19','VPN-GW','Event 4625','user=asmith src=198.51.100.24 result=FAIL'],
+['08:42:02','VPN-GW','Event 4625','user=asmith src=203.0.113.77 result=FAIL'],
+['08:43:11','VPN-GW','Event 4624','user=asmith src=203.0.113.77 result=SUCCESS mfa=approved'],
+['08:44:20','VPN-GW','Session','user=asmith device=unknown geo=unusual session=active']]},
+mfa:{title:'Gözlənilməyən MFA təsdiqi',expected:'true_positive',severity:'critical',action:'contain',summary:'İstifadəçi özü başlamadığı MFA sorğusunun təsdiqləndiyini bildirib. Yeni cihazdan giriş və xarici ünvana poçt yönləndirmə qaydası qeydə alınıb.',logs:[
+['09:12:10','Identity','MFA Request','user=jlee device=unknown result=PUSH_SENT'],
+['09:12:28','Identity','MFA Result','user=jlee result=APPROVED source=unrecognized_device'],
+['09:13:04','Cloud App','Sign-in','user=jlee result=SUCCESS ip=203.0.113.19'],
+['09:14:55','Cloud App','Activity','user=jlee mailbox_rule=created rule=forward_external'],
+['09:16:21','Service Desk','User Report','user=jlee approval_not_initiated_by_user']]},
+powershell:{title:'PowerShell fəaliyyəti — kontekst tələb olunur',expected:'needs_more',severity:'medium',action:'monitor',summary:'EDR PowerShell prosesinin başladığını alert edib. Proses Microsoft tərəfindən imzalanıb, təsdiqlənmiş dəyişiklik pəncərəsi ilə üst-üstə düşür. Təkcə PowerShell istifadəsi zərərli fəaliyyət demək deyil.',logs:[
+['10:02:01','EDR','Process Start','host=WS-022 user=itadmin image=powershell.exe'],
+['10:02:02','EDR','Process Metadata','parent=explorer.exe signed=Microsoft script=maintenance_check.ps1'],
+['10:02:03','Change Mgmt','Change Record','CHG-1042 approved window=10:00-10:30'],
+['10:03:20','EDR','Network','host=WS-022 outbound=none indicator=none'],
+['10:05:11','EDR','Process End','host=WS-022 exit_code=0']]},
+exfil:{title:'Qeyri-adi outbound trafik',expected:'needs_more',severity:'high',action:'escalate',summary:'Fayl serverindən böyük həcmdə xarici trafik qeydə alınıb. Eyni vaxtda backup job işləyib, lakin ilkin axtarışda təsdiqlənmiş dəyişiklik tapılmayıb. Məlumat sızması nəticəsi çıxarmaq üçün əlavə sübut lazımdır.',logs:[
+['02:10:00','NetFlow','Traffic Alert','host=FS-01 outbound=8.4GB destination=198.51.100.88'],
+['02:12:15','Firewall','Connection','src=FS-01 dst=198.51.100.88 port=443 action=ALLOW'],
+['02:14:40','Backup','Job Status','job=nightly-sync status=RUNNING owner=Infrastructure'],
+['02:17:02','Asset Inventory','Host Role','FS-01 role=File Server classification=Internal'],
+['02:20:30','Change Mgmt','Change Record','No matching approved change found in initial lookup']]}
+};
+const socCaseSelect=document.getElementById('socCase');
+const socSummary=document.getElementById('socCaseSummary');
+const socLogList=document.getElementById('socLogList');
+function renderSocLogs(){
+ const c=socCases[socCaseSelect.value],term=document.getElementById('socLogFilter').value.toLowerCase();
+ const rows=c.logs.filter(r=>r.join(' ').toLowerCase().includes(term));
+ socLogList.textContent='';
+ if(!rows.length){socLogList.textContent='Axtarışa uyğun log tapılmadı.';return;}
+ rows.forEach(r=>{
+  const card=document.createElement('div');card.style.cssText='padding:10px;border:1px solid rgba(120,160,190,.35);border-radius:9px;font-size:.9rem';
+  const title=document.createElement('strong');title.textContent=r[0]+' · '+r[2];title.style.display='block';
+  const detail=document.createElement('div');detail.textContent=r[3];
+  const src=document.createElement('small');src.textContent='Mənbə: '+r[1];
+  card.append(title,detail,src);socLogList.appendChild(card);
+ });
+}
+function loadSocCase(){
+ const c=socCases[socCaseSelect.value];socSummary.textContent=c.title+' — '+c.summary;
+ document.getElementById('socLogFilter').value='';renderSocLogs();
+ document.getElementById('socFeedback').textContent='Hadisələri zaman ardıcıllığı ilə təhlil et. Bir log sətri təkbaşına yekun nəticə üçün kifayət etməyə bilər.';
+ document.getElementById('socReport').textContent='Araşdırma qeydi burada yaradılacaq...';
+}
+socCaseSelect.addEventListener('change',loadSocCase);
+document.getElementById('socLogFilter').addEventListener('input',renderSocLogs);
+loadSocCase();
+document.getElementById('socSubmit').addEventListener('click',()=>{
+ const c=socCases[socCaseSelect.value],v=document.getElementById('socVerdict').value,s=document.getElementById('socSeverity').value,a=document.getElementById('socAction').value,n=document.getElementById('socNotes').value.trim();
+ const names={true_positive:'True Positive',false_positive:'False Positive',benign:'Benign / Authorized',needs_more:'Needs More Investigation'};
+ const priorities={critical:'Kritik',high:'Yüksək',medium:'Orta',low:'Aşağı'};
+ if(!v||!s||!a||!n){document.getElementById('socFeedback').textContent='Təsnifat, prioritet, növbəti addım və analitik qeydi doldur.';return;}
+ const lines=['SOC ANALYST CASE NOTE','Case: '+socCaseSelect.value.toUpperCase(),'Alert: '+c.title,'Təsnifat: '+names[v],'Prioritet: '+priorities[s],'Növbəti addım: '+a,'','Analitik qeydi:',n,'','Sübut xülasəsi:'];
+ c.logs.forEach(r=>lines.push(r.join(' | ')));
+ lines.push('','Qeyd: Simulyasiya datasıdır; real mühitdə əlavə təsdiq və prosedur tələb olunur.');
+ document.getElementById('socReport').textContent=lines.join(String.fromCharCode(10));
+ document.getElementById('socFeedback').textContent=(v===c.expected?'Təsnifat sübutlarla uyğundur. ':'Təsnifatı yenidən nəzərdən keçir: gözlənilən təlim yanaşması '+names[c.expected]+'. ')+(a===c.action?'Növbəti addım uyğundur. ':'Növbəti addım seçimini əsaslandır. ')+'Hesabat yaradıldı.';
+});
+document.getElementById('socReset').addEventListener('click',()=>{
+ ['socVerdict','socSeverity','socAction'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('socNotes').value='';
+ document.getElementById('socReport').textContent='Araşdırma qeydi burada yaradılacaq...';
+ document.getElementById('socFeedback').textContent='Qiymətləndirmə sıfırlandı.';
+});
