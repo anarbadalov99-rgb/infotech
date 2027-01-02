@@ -419,6 +419,34 @@
     .lesson-table-wrap, .table-wrap { max-width: 100%; overflow-x: auto; }
     .lesson-content, .about-text, .topic-card, .resource-card, .course-card,
     .road-step, .master-card { overflow-wrap: anywhere; }
+
+.hardware-lab{margin:26px 0;padding:22px;border:1px solid rgba(56,213,232,.3);border-radius:20px;background:linear-gradient(145deg,rgba(12,37,57,.96),rgba(8,22,39,.96))}
+.hardware-lab h4{margin:0 0 8px;font-size:1.2rem}.hardware-lab-intro{margin:0 0 17px;color:var(--muted);font-size:.9rem}
+.hw-lab-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:17px;align-items:start}
+.hw-board-wrap{padding:14px;border:1px solid rgba(56,213,232,.17);border-radius:16px;background:rgba(2,13,25,.55)}
+.hw-board-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:#bfeaf0;font-size:.8rem;font-weight:800}
+.hw-board{position:relative;min-height:350px;overflow:hidden;border:2px solid #3e8d91;border-radius:17px;background:radial-gradient(ellipse at 50% 45%,rgba(35,111,104,.55),transparent 70%),linear-gradient(135deg,#164c4b,#0d343c 65%,#123d46)}
+.hw-board:before{content:"";position:absolute;inset:12px;border:1px solid rgba(142,224,199,.24);border-radius:12px;background-image:linear-gradient(rgba(164,226,208,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(164,226,208,.07) 1px,transparent 1px);background-size:22px 22px}
+.hw-board-core{position:absolute;left:39%;top:29%;width:25%;height:29%;display:grid;place-items:center;border:2px solid #92b9aa;border-radius:9px;background:linear-gradient(145deg,#7b9389,#344e4b);color:#102522;font-size:.72rem;font-weight:900;text-align:center}
+.hw-board-chipset{position:absolute;left:13%;bottom:14%;width:18%;height:15%;display:grid;place-items:center;border:2px solid #6b9b94;border-radius:7px;background:#294d4d;color:#c8e7dd;font-size:.65rem}
+.hw-slot{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;border:2px dashed #9edee0;border-radius:7px;background:rgba(5,22,33,.78);color:#e1ffff;font-size:.68rem;font-weight:850;cursor:pointer;transition:.18s;touch-action:manipulation}
+.hw-slot:hover,.hw-slot:focus-visible{outline:2px solid #fff;outline-offset:2px;background:rgba(34,105,119,.92)}
+.hw-slot.is-over{background:rgba(48,151,145,.9);border-style:solid}.hw-slot.filled{border-style:solid;border-color:#6de0ae;background:rgba(19,104,78,.9);color:#effff7}
+.hw-slot[data-slot="cpu"]{left:36%;top:22%;width:31%;height:40%}.hw-slot[data-slot="ram"]{right:7%;top:18%;width:13%;height:53%;writing-mode:vertical-rl}
+.hw-slot[data-slot="gpu"]{left:27%;bottom:12%;width:53%;height:12%}.hw-slot[data-slot="ssd"]{left:8%;top:18%;width:22%;height:12%}
+.hw-slot[data-slot="battery"]{right:9%;bottom:10%;width:13%;height:12%;border-radius:50%}
+.hw-board-caption{position:absolute;left:10px;bottom:5px;color:rgba(225,255,245,.65);font-size:.62rem}
+.hw-tray{padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.hw-tray h5{margin:0 0 7px;font-size:.95rem}.hw-tray>p{margin:0 0 12px;color:var(--muted);font-size:.8rem}
+.hw-parts{display:grid;gap:8px}.hw-part{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(144,190,220,.22);border-radius:11px;background:rgba(24,52,76,.8);color:var(--text);text-align:left;cursor:grab;touch-action:manipulation}
+.hw-part:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.hw-part.selected{border-color:var(--cyan);background:rgba(56,213,232,.13)}.hw-part.used{opacity:.45;cursor:default}
+.hw-part-icon{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:8px;background:rgba(56,213,232,.12);color:#9cecf3;font-size:.72rem;font-weight:900}
+.hw-part strong{display:block;font-size:.82rem}.hw-part small{display:block;color:var(--muted);font-size:.7rem}
+.hw-lab-feedback{min-height:48px;margin:13px 0 10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.045);color:var(--muted);font-size:.83rem}
+.hw-lab-feedback.good{border:1px solid rgba(73,215,160,.35);color:#b8f5d7}.hw-lab-feedback.bad{border:1px solid rgba(255,133,139,.35);color:#ffc2c5}
+.hw-lab-actions{display:flex;flex-wrap:wrap;gap:8px}.hw-lab-actions button{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.06);color:var(--text);cursor:pointer}.hw-lab-actions button.primary{background:linear-gradient(110deg,var(--cyan),#76a9ff);color:#061321;font-weight:850}
+.hw-lab-progress{margin-top:11px;color:var(--muted);font-size:.78rem}
+@media(max-width:700px){.hw-lab-grid{grid-template-columns:1fr}.hw-board{min-height:300px}.hw-slot{font-size:.58rem}.hardware-lab{padding:15px}}
+@media(max-width:390px){.hw-board{min-height:260px}.hw-slot[data-slot="cpu"]{left:34%;width:34%}.hw-slot[data-slot="ram"]{right:5%;width:15%}.hw-slot[data-slot="gpu"]{left:22%;width:58%}}
 </style>
 </head>
 <body>
@@ -1855,6 +1883,30 @@ h1 { color: navy; }
 <details><summary>10. Performans göstəriciləri və uyğunluq</summary><p>Kompüterin ümumi performansı CPU, RAM, yaddaş qurğusu, GPU, proqram yükü və soyutmanın birlikdə təsirindən asılıdır. Saat tezliyi GHz, yaddaş tutumu GB/TB, ötürmə sürəti MB/s və ya GB/s, enerji gücü W ilə ifadə oluna bilər.</p><p>Komponent seçərkən uyğunluq vacibdir: CPU soketi ana plata ilə, RAM tipi ana platanın dəstəyi ilə, yaddaş qurğusu interfeys və ölçü yuvası ilə uyğun olmalıdır. Daha böyük tutum həmişə daha yüksək sürət demək deyil.</p></details>
 <details><summary>11. Noutbuk və masaüstü kompüterin fərqləri</summary><p>Masaüstü kompüterlərdə komponentləri dəyişmək və təkmilləşdirmək adətən daha asandır; soyutma və enerji imkanları daha geniş ola bilər. Noutbuklar daşınma rahatlığı, daxili batareya, ekran və klaviaturanın vahid korpusda olması ilə seçilir. Noutbuklarda bir çox komponent ana plataya lehimləndiyindən təkmilləşdirmə imkanları məhdud ola bilər.</p></details>
 </div>
+
+<div class="hardware-lab" id="hardware-builder-lab">
+<h4>Vizual laboratoriya: Ana platanı özün yığ</h4>
+<p class="hardware-lab-intro">Komponenti sağ paneldən seç və ya siçanla dartaraq ana plata üzərində uyğun yuvaya yerləşdir. Telefonda komponentə toxun, sonra uyğun yuvaya toxun. Bu, öyrədici sxematik simulyasiyadır; real ana plataların quruluşu modelə görə dəyişir.</p>
+<div class="hw-lab-grid"><div class="hw-board-wrap"><div class="hw-board-title"><span>ANA PLATA · SİSTEM LÖVHƏSİ</span><span>5 komponent</span></div>
+<div class="hw-board" role="group" aria-label="Komponentlərin yerləşdirilməsi üçün ana plata sxemi">
+<div class="hw-board-chipset">CHIPSET</div><div class="hw-board-core">CPU SOKETİ</div>
+<button type="button" class="hw-slot" data-slot="cpu" aria-label="Prosessor yuvası">CPU / SOCKET</button>
+<button type="button" class="hw-slot" data-slot="ram" aria-label="RAM yuvaları">RAM / DIMM</button>
+<button type="button" class="hw-slot" data-slot="gpu" aria-label="PCI Express genişlənmə yuvası">PCIe x16 · GPU</button>
+<button type="button" class="hw-slot" data-slot="ssd" aria-label="M.2 SSD yuvası">M.2 SSD</button>
+<button type="button" class="hw-slot" data-slot="battery" aria-label="CMOS batareya yuvası">CMOS</button>
+<span class="hw-board-caption">Sxematik görünüş · miqyaslı texniki çertyoj deyil</span></div></div>
+<aside class="hw-tray"><h5>Komponentlər</h5><p>Hər hissəni uyğun yerə yerləşdir.</p><div class="hw-parts">
+<button type="button" class="hw-part" draggable="true" data-part="cpu"><span class="hw-part-icon">CPU</span><span><strong>Prosessor</strong><small>Əmrləri icra edir</small></span></button>
+<button type="button" class="hw-part" draggable="true" data-part="ram"><span class="hw-part-icon">RAM</span><span><strong>Operativ yaddaş</strong><small>DIMM yuvasına taxılır</small></span></button>
+<button type="button" class="hw-part" draggable="true" data-part="gpu"><span class="hw-part-icon">GPU</span><span><strong>Videokart</strong><small>PCI Express slotuna qoşulur</small></span></button>
+<button type="button" class="hw-part" draggable="true" data-part="ssd"><span class="hw-part-icon">M.2</span><span><strong>M.2 SSD</strong><small>M.2 konnektoruna yerləşir</small></span></button>
+<button type="button" class="hw-part" draggable="true" data-part="battery"><span class="hw-part-icon">CR</span><span><strong>CMOS batareyası</strong><small>Batareya yuvasına yerləşdirilir</small></span></button>
+</div>
+<div class="hw-lab-feedback" id="hwLabFeedback" role="status" aria-live="polite">Başlamaq üçün komponent seç və uyğun yuvaya yerləşdir.</div>
+<div class="hw-lab-actions"><button type="button" class="primary" id="hwLabCheck">Nəticəni yoxla</button><button type="button" id="hwLabReset">Yenidən başla</button></div>
+<div class="hw-lab-progress" id="hwLabProgress">Düzgün yerləşdirilib: 0 / 5</div></aside></div></div>
+
 <div class="master-practice"><h4>20 praktiki tapşırıq — izahlı həll</h4>
 <details class="master-task"><summary>1. Kompüterin fiziki hissələri necə adlanır?</summary><p><strong>Həll:</strong> Aparat təminatı (hardware).</p></details><details class="master-task"><summary>2. Prosessorun əsas funksiyası nədir?</summary><p><strong>Həll:</strong> Əmrləri icra etmək, hesablamaları aparmaq və sistemin işini idarə etmək.</p></details><details class="master-task"><summary>3. ALU hansı əməliyyatları yerinə yetirir?</summary><p><strong>Həll:</strong> Hesabi əməliyyatlar və məntiqi müqayisələr.</p></details><details class="master-task"><summary>4. RAM niyə enerjidən asılı yaddaş sayılır?</summary><p><strong>Həll:</strong> Enerji kəsildikdə RAM-da saxlanan məzmun itir.</p></details><details class="master-task"><summary>5. Keş yaddaşın əsas məqsədi nədir?</summary><p><strong>Həll:</strong> CPU-nun tez-tez istifadə etdiyi verilənlərə daha sürətli çıxış təmin etmək.</p></details><details class="master-task"><summary>6. Registr və RAM arasında əsas fərq nədir?</summary><p><strong>Həll:</strong> Registr CPU daxilində daha kiçik və sürətlidir; RAM daha böyük əsas işçi yaddaşdır.</p></details><details class="master-task"><summary>7. HDD və SSD-ni müqayisə et.</summary><p><strong>Həll:</strong> HDD maqnit və mexaniki hissələrdən, SSD flash yaddaşdan istifadə edir; SSD adətən daha sürətlidir.</p></details><details class="master-task"><summary>8. Klaviatura hansı qurğu qrupuna daxildir?</summary><p><strong>Həll:</strong> Giriş qurğusu.</p></details><details class="master-task"><summary>9. Printer hansı qurğu qrupuna daxildir?</summary><p><strong>Həll:</strong> Çıxış qurğusu.</p></details><details class="master-task"><summary>10. Sensor ekran hansı qurğu növüdür?</summary><p><strong>Həll:</strong> Həm giriş, həm çıxış qurğusudur.</p></details><details class="master-task"><summary>11. Ana platanın rolu nədir?</summary><p><strong>Həll:</strong> Komponentləri fiziki və elektrik baxımından birləşdirir, onların qarşılıqlı əlaqəsini təmin edir.</p></details><details class="master-task"><summary>12. BIOS/UEFI nə üçün istifadə olunur?</summary><p><strong>Həll:</strong> İlkin aparat işə salınmasını, POST yoxlamasını və əməliyyat sisteminin yüklənməsinin başlanmasını təmin edir.</p></details><details class="master-task"><summary>13. GPU-nun əsas vəzifəsi nədir?</summary><p><strong>Həll:</strong> Qrafik hesablamaları və görüntünün formalaşdırılmasını icra etmək.</p></details><details class="master-task"><summary>14. HDMI portu əsasən nə ötürür?</summary><p><strong>Həll:</strong> Rəqəmsal görüntü və səs siqnallarını.</p></details><details class="master-task"><summary>15. Ethernet portu hansı məqsədlə istifadə olunur?</summary><p><strong>Həll:</strong> Simli şəbəkəyə qoşulmaq üçün.</p></details><details class="master-task"><summary>16. Sistem şinlərinin üç klassik növünü yaz.</summary><p><strong>Həll:</strong> Verilənlər, ünvan və idarəetmə şinləri.</p></details><details class="master-task"><summary>17. Enerji bloku nə edir?</summary><p><strong>Həll:</strong> Şəbəkə elektrik enerjisini kompüter komponentləri üçün uyğun sabit gərginliklərə çevirir.</p></details><details class="master-task"><summary>18. Prosessorun tezliyi 3,2 GHz nə deməkdir?</summary><p><strong>Həll:</strong> Saat siqnalının saniyədə təxminən 3,2 milyard dövrə uyğun tezlikdə işləməsini göstərir; bu, birbaşa saniyədə 3,2 milyard proqram əmri demək deyil.</p></details><details class="master-task"><summary>19. Kompüterdə 8 GB RAM və 512 GB SSD var. Hansı müvəqqəti, hansı uzunmüddətli yaddaşdır?</summary><p><strong>Həll:</strong> 8 GB RAM müvəqqəti işçi yaddaşdır; 512 GB SSD uzunmüddətli yaddaşdır.</p></details><details class="master-task"><summary>20. Kompüter həddindən artıq qızırsa hansı problemlər yarana bilər?</summary><p><strong>Həll:</strong> Performansın azalması, tezliyin avtomatik endirilməsi, qeyri-sabitlik və qəfil sönmə.</p></details>
 </div>
@@ -3372,6 +3424,27 @@ el("dimQ11Next").addEventListener("click",()=>{if(!answered)return;if(pos===data
  function finish(){$("masterQ02Question").textContent="Dərs 02 testi tamamlandı";$("masterQ02Options").innerHTML="";$("masterQ02Feedback").textContent="";$("masterQ02Next").disabled=true;$("masterQ02Result").innerHTML="";const h=document.createElement("h4");h.textContent="Yekun nəticə: "+score+" / 30";$("masterQ02Result").appendChild(h);const p=document.createElement("p");p.textContent="Düzgün cavab: "+score+"; səhv cavab: "+wrong.length+".";$("masterQ02Result").appendChild(p);if(wrong.length){const title=document.createElement("h4");title.textContent="Səhvlərin izahı";$("masterQ02Result").appendChild(title);wrong.forEach(w=>{const d=document.createElement("p");d.textContent=w.n+". "+w.q+" | Sənin cavabın: "+w.given+" | Düzgün cavab: "+w.right+". "+w.why;$("masterQ02Result").appendChild(d);});}}
  $("masterQ02Next").addEventListener("click",()=>{if(!answered)return;if(pos===data.length-1)finish();else{pos++;render();}});
  $("masterQ02Restart").addEventListener("click",()=>{pos=0;score=0;wrong=[];$("masterQ02Result").innerHTML="";render();});render();
+})();
+</script>
+
+
+<script>
+(function(){
+const root=document.getElementById("hardware-builder-lab");if(!root)return;
+const feedback=root.querySelector("#hwLabFeedback"),progress=root.querySelector("#hwLabProgress");
+const parts=Array.from(root.querySelectorAll(".hw-part")),slots=Array.from(root.querySelectorAll(".hw-slot"));
+const explanations={cpu:"Prosessor (CPU) CPU soketinə yerləşdirilir və əmrləri icra edir.",ram:"RAM modulu DIMM yuvasına yerləşdirilir; işləyən proqramların müvəqqəti yaddaşıdır.",gpu:"Videokart PCI Express x16 genişlənmə slotuna qoşulur.",ssd:"M.2 SSD ana platanın M.2 konnektoruna bərkidilir.",battery:"CMOS batareyası ana platanın uyğun batareya yuvasına yerləşdirilir."};
+let selected=null,placed={};
+function say(message,type){feedback.textContent=message;feedback.className="hw-lab-feedback"+(type?" "+type:"");}
+function update(){progress.textContent="Düzgün yerləşdirilib: "+Object.keys(placed).length+" / 5";parts.forEach(p=>{p.classList.toggle("used",!!placed[p.dataset.part]);p.classList.toggle("selected",selected===p.dataset.part);});}
+function choose(part){if(placed[part])return;selected=part;say("Komponent seçildi. İndi uyğun yuvaya toxun və ya kliklə.","");update();}
+function place(part,slot){if(!part||placed[part])return;if(part!==slot){say(explanations[part]+" Bu yuva uyğun deyil. Yenidən cəhd et.","bad");return;}
+placed[part]=slot;const target=slots.find(x=>x.dataset.slot===slot);target.classList.add("filled");target.textContent=({cpu:"CPU ✓",ram:"RAM ✓",gpu:"GPU ✓",ssd:"M.2 SSD ✓",battery:"CMOS ✓"})[part];selected=null;say("Düzgündür! "+explanations[part],"good");update();}
+parts.forEach(p=>{p.addEventListener("click",()=>choose(p.dataset.part));p.addEventListener("dragstart",e=>{if(placed[p.dataset.part]){e.preventDefault();return;}selected=p.dataset.part;e.dataTransfer.setData("text/plain",p.dataset.part);e.dataTransfer.effectAllowed="move";});});
+slots.forEach(slot=>{slot.addEventListener("click",()=>{if(selected)place(selected,slot.dataset.slot);else say("Əvvəlcə komponent seç.","");});slot.addEventListener("dragover",e=>{e.preventDefault();slot.classList.add("is-over");});slot.addEventListener("dragleave",()=>slot.classList.remove("is-over"));slot.addEventListener("drop",e=>{e.preventDefault();slot.classList.remove("is-over");place(e.dataTransfer.getData("text/plain")||selected,slot.dataset.slot);});});
+root.querySelector("#hwLabCheck").addEventListener("click",()=>{const count=Object.keys(placed).length;if(count===5)say("Əla! Bütün 5 komponent düzgün yerləşdirildi. İndi onların adlarını və funksiyalarını yadda saxla.","good");else say(count+" / 5 komponent yerləşdirilib. Qalan komponentləri də uyğun yuvalara yerləşdir.","");});
+root.querySelector("#hwLabReset").addEventListener("click",()=>{placed={};selected=null;slots.forEach(slot=>{slot.classList.remove("filled","wrong","is-over");slot.textContent=({cpu:"CPU / SOCKET",ram:"RAM / DIMM",gpu:"PCIe x16 · GPU",ssd:"M.2 SSD",battery:"CMOS"})[slot.dataset.slot];});say("Laboratoriya sıfırlandı. Yenidən başlaya bilərsən.","");update();});
+update();
 })();
 </script>
 
