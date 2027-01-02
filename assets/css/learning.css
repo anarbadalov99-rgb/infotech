@@ -782,3 +782,24 @@
 .word-window-key{display:flex;gap:16px;padding:4px 12px;background:#fff;color:#315e9a;font-size:10px;font-weight:700}
 .word-window-caption{margin:6px 0 14px;color:var(--muted);font-size:.82rem}
 @media(max-width:520px){.word-window-tabs{gap:8px}.word-window-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.word-window-work{grid-template-columns:1fr}.word-window-work aside{display:none}.word-window-page{width:90%}.word-window-status{flex-direction:column}}
+
+/* Windows 11 File Explorer learning schematic */
+.win-explorer-window{margin:14px 0 12px;border:1px solid #c8d2df;border-radius:11px;overflow:hidden;background:#f8fafc;color:#26384e;font:12px/1.35 "Segoe UI",Arial,sans-serif;box-shadow:0 7px 20px rgba(0,0,0,.13)}
+.win-explorer-title{display:flex;justify-content:space-between;padding:9px 12px;background:#f0f4f9;border-bottom:1px solid #dce3ec}
+.win-explorer-tabs{display:flex;gap:20px;padding:8px 14px;background:#f7f9fc;border-bottom:1px solid #dce3ec}.win-explorer-tabs b{color:#155da8;border-bottom:2px solid #2581d5;padding-bottom:5px}
+.win-explorer-command{display:flex;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#fff;border-bottom:1px solid #dce3ec}
+.win-explorer-command span{padding:5px 8px;border:1px solid #e0e6ee;border-radius:5px;background:#f8fafc}
+.win-explorer-address{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(100px,190px);gap:10px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #dce3ec}
+.win-explorer-address b,.win-explorer-address span:last-child{padding:6px 8px;border:1px solid #dce3ec;border-radius:5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-explorer-main{display:grid;grid-template-columns:minmax(110px,22%) 1fr;min-height:148px;background:#fff}
+.win-explorer-main aside{display:flex;flex-direction:column;gap:9px;padding:12px 10px;background:#f3f6fa;border-right:1px solid #dce3ec;color:#50647b}
+.win-explorer-main aside b{color:#243b58}.win-explorer-files{min-width:0;padding:10px 12px}
+.win-explorer-files>div{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(65px,.8fr) minmax(75px,1fr);gap:8px;align-items:center;padding:8px 5px;border-bottom:1px solid #edf0f4}
+.win-explorer-files>div:first-child{color:#60748b;font-size:10px}.win-explorer-files small{font-size:10px;color:#60748b;overflow-wrap:anywhere}
+.win-explorer-status{padding:6px 12px;background:#f1f4f8;border-top:1px solid #dce3ec;color:#60748b;font-size:10px}
+.win-explorer-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.win-explorer-parts button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}
+.win-explorer-parts button b{display:inline-grid;place-items:center;flex:0 0 23px;height:23px;border-radius:50%;background:var(--accent);color:#fff}
+.win-explorer-parts button.active{border-color:var(--accent);background:var(--surface-hover)}
+.win-explorer-note{margin:8px 0 2px;color:var(--muted);font-size:.82rem}
+@media(max-width:520px){.win-explorer-address{grid-template-columns:1fr}.win-explorer-address>span:first-child{display:none}.win-explorer-main{grid-template-columns:95px 1fr}.win-explorer-files>div{grid-template-columns:minmax(90px,1fr) minmax(50px,.7fr)}.win-explorer-files>div>*:last-child{display:none}.win-explorer-parts{grid-template-columns:1fr}}
