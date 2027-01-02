@@ -759,3 +759,26 @@
 .dim-open-row{display:flex;gap:9px;margin-top:10px}.dim-open-row input{flex:1;min-width:0;padding:11px 13px;border:1px solid #345872;border-radius:9px;background:#071a2c;color:#f4f8fb;font:inherit}.dim-open-row input:focus{outline:2px solid #45bad0;outline-offset:1px}.dim-open-row input::placeholder{color:#7895aa}
 .dim-open-row .lab-btn{flex:0 0 auto;white-space:nowrap}.dim-open-feedback{margin:9px 0 0;padding:0;color:#b6cbd9;font-size:.9rem;line-height:1.6}.dim-open-feedback:empty{display:none}.dim-open-feedback[data-state="correct"]{color:#8ce3b1}.dim-open-feedback[data-state="incorrect"]{color:#ffc18e}.dim-open-feedback[data-state="neutral"]{color:#a9c0d2}
 @media(max-width:520px){.dim-open-practice{padding:14px}.dim-open-row{flex-direction:column}.dim-open-row .lab-btn{width:100%}}
+
+/* Word 2019 annotated interface map — learning schematic, not a product screenshot */
+.word-window-map{margin:16px 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#e8edf3;color:#243447;font:12px/1.4 Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.word-window-title{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#263d62;color:#fff;font-size:11px}
+.word-window-dot{width:9px;height:9px;border-radius:50%;background:#65c4ec;display:inline-block;margin-right:7px}
+.word-window-quick{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#fff;border-bottom:1px solid #d4dce7;color:#33465e}
+.word-window-quick>b{font-size:18px;color:#24569a}.word-window-label{margin-left:auto;color:#315e9a;font-weight:700}
+.word-window-ribbon{padding:8px 12px 7px;background:#f7f9fc;border-bottom:1px solid #cbd5e1}
+.word-window-tabs{display:flex;gap:15px;flex-wrap:wrap;padding-bottom:8px;color:#31435a}.word-window-tabs span:first-of-type{border-bottom:2px solid #3478c8;padding-bottom:4px}
+.word-window-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.word-window-groups div{min-height:55px;padding:7px;border:1px solid #d7dee8;border-radius:5px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.word-window-groups b{font-size:11px}.word-window-groups span{font-size:10px;color:#52657b;white-space:normal}
+.word-window-ribbon small{display:block;margin-top:6px;text-align:right;color:#315e9a;font-weight:700}
+.word-window-ruler{padding:4px 18%;background:#fff;color:#65778c;border-bottom:1px solid #cbd5e1;letter-spacing:7px}
+.word-window-work{display:grid;grid-template-columns:20% 1fr;min-height:165px;background:#cbd4df;padding:10px 12px;gap:10px}
+.word-window-work aside{padding:9px;background:#f8fafc;border:1px solid #d3dce7;color:#52657b}
+.word-window-page{position:relative;max-width:330px;width:80%;margin:0 auto;padding:16px 18px 26px;background:#fff;box-shadow:0 2px 5px #8290a1;color:#34465c}
+.word-window-page>b{display:block;margin-bottom:13px;font-size:13px}.word-window-page i{display:block;height:3px;margin:7px 0;background:#d7dee7;width:100%}.word-window-page i.short{width:60%}
+.word-window-page small{position:absolute;right:8px;bottom:5px;color:#315e9a;font-weight:700}
+.word-window-status{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;background:#edf1f6;color:#52657b;font-size:10px}
+.word-window-key{display:flex;gap:16px;padding:4px 12px;background:#fff;color:#315e9a;font-size:10px;font-weight:700}
+.word-window-caption{margin:6px 0 14px;color:var(--muted);font-size:.82rem}
+@media(max-width:520px){.word-window-tabs{gap:8px}.word-window-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.word-window-work{grid-template-columns:1fr}.word-window-work aside{display:none}.word-window-page{width:90%}.word-window-status{flex-direction:column}}
