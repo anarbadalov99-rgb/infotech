@@ -404,6 +404,64 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="lab-actions"><button class="lab-btn" id="socSubmit" type="button">Araşdırmanı qiymətləndir</button><button class="lab-btn secondary" id="socReset" type="button">Sıfırla</button></div>
 <div class="lab-status" id="socFeedback" aria-live="polite">Alert-i araşdır və qərarını əsaslandır.</div><h4>İnsident qeydi</h4><pre class="lab-output" id="socReport">Araşdırma qeydi burada yaradılacaq...</pre>
 </div></div>
+
+<div class="net-card" style="margin:18px 0">
+<h3>Windows Security Event ID — sürətli istinad</h3>
+<p class="lab-help">Event ID-lər hadisənin növünü göstərir. Tək bir ID insidentin sübutu deyil; audit siyasəti, hesab, host və zaman konteksti də yoxlanmalıdır.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+<div class="soc-log-row"><strong>4624 · Successful logon</strong><small>Uğurlu giriş. Logon Type, hesab və mənbə hostunu araşdır.</small></div>
+<div class="soc-log-row"><strong>4625 · Failed logon</strong><small>Uğursuz giriş. Status/SubStatus, hesab və təkrarlanma tezliyinə bax.</small></div>
+<div class="soc-log-row"><strong>4672 · Special privileges</strong><small>Yeni girişə xüsusi imtiyazların verilməsi; administrator kontekstini yoxla.</small></div>
+<div class="soc-log-row"><strong>4688 · Process creation</strong><small>Yeni proses yaradılması. Image, parent process və command line əhəmiyyətlidir.</small></div>
+<div class="soc-log-row"><strong>4720 · User account created</strong><small>Yeni hesab yaradılması. İcra edən hesabı və dəyişiklik sorğusunu yoxla.</small></div>
+<div class="soc-log-row"><strong>4728 · Member added to global group</strong><small>Qrup üzvlüyü dəyişikliyi. Hədəf qrupun səlahiyyətini və təsdiqi yoxla.</small></div>
+<div class="soc-log-row"><strong>1102 · Audit log cleared</strong><small>Security audit log-un təmizlənməsi. Səlahiyyətli əməliyyat və digər host logları ilə tutuşdur.</small></div>
+</div></div>
+<div class="net-card" style="margin:18px 0">
+<h3>Linux auth.log analizi</h3>
+<p class="lab-help">Aşağıdakı sətirlər sintetik Ubuntu/Debian tipli auth.log nümunələridir. Onları zaman ardıcıllığı və istifadəçi kontekstində təhlil et.</p>
+<label for="linuxSocCase">Linux ssenarisi</label>
+<select id="linuxSocCase" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="ssh">SSH — uğursuz və uğurlu girişlər</option><option value="sudo">Sudo — imtiyazlı əməliyyat</option><option value="account">Hesab və qrup dəyişikliyi</option>
+</select>
+<div id="linuxSocSummary" class="lab-status" aria-live="polite"></div>
+<pre class="lab-output" id="linuxSocLogs">Loglar burada görünəcək...</pre>
+<label for="linuxSocFinding">Əsas müşahidə</label>
+<select id="linuxSocFinding" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Nəticəni seç...</option><option value="brute">Təkrarlanan uğursuz SSH cəhdlərindən sonra giriş uğurlu olub</option><option value="normal">Bütün fəaliyyət təsdiqlənmiş texniki iş pəncərəsinə uyğundur</option><option value="privilege">Yeni hesab yaradılıb və imtiyazlı qrupa əlavə olunub</option><option value="unknown">Loglar nəticə çıxarmaq üçün kifayət deyil</option>
+</select>
+<button class="lab-btn" id="linuxSocCheck" type="button">Müşahidəni yoxla</button>
+<div class="lab-status" id="linuxSocFeedback" aria-live="polite">Logları oxu və müşahidəni seç.</div>
+</div>
+<div class="net-card" style="margin:18px 0">
+<h3>SIEM korrelyasiya qaydası</h3>
+<p class="lab-help">Bir neçə hadisəni zaman, hesab və host üzrə əlaqələndir. Hansı qayda ən uyğun aşkarlama məntiqidir?</p>
+<div class="soc-log-row"><strong>Siqnal</strong><small>Eyni hesab üçün 5 uğursuz giriş, 10 dəqiqə ərzində ardınca uğurlu giriş; mənbə IP əvvəlki istifadə tarixçəsində görünmür.</small></div>
+<label for="socCorrelation">Korrelyasiya qaydası</label>
+<select id="socCorrelation" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Qayda seç...</option><option value="a">4625 hadisələrinin sayını hesab üzrə 10 dəqiqəlik pəncərədə say; sonra eyni hesabın 4624 girişini və mənbə IP dəyişikliyini yoxla</option>
+<option value="b">Hər 4624 hadisəsini avtomatik kritik insident kimi işarələ</option>
+<option value="c">Yalnız 4688 hadisəsi olduqda uğursuz girişləri nəzərə al</option>
+</select>
+<button class="lab-btn" id="socCorrelationCheck" type="button">Qaydanı qiymətləndir</button>
+<div class="lab-status" id="socCorrelationFeedback" aria-live="polite">Düzgün qaydanı seç.</div>
+</div>
+<div class="net-card" style="margin:18px 0">
+<h3>İnsident hesabatı — strukturlaşdırılmış şablon</h3>
+<p class="lab-help">Araşdırma yekununu texniki və qeyri-texniki oxucu üçün aydın, yoxlanıla bilən formada yaz.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+<label>Case / ticket ID<input id="irCaseId" placeholder="SOC-2027-001"></label>
+<label>Təsirlənən aktiv<input id="irAsset" placeholder="Məs: WS-022 / user account"></label>
+<label>İnsident statusu<select id="irStatus"><option>Under Investigation</option><option>Contained</option><option>Eradicated</option><option>Recovered</option><option>Closed</option></select></label>
+<label>Biznes təsiri<input id="irImpact" placeholder="Məs: bir istifadəçinin girişi risk altındadır"></label>
+</div>
+<label for="irTimeline" style="display:block;margin-top:12px">Zaman xətti və təsdiqlənmiş faktlar</label><textarea id="irTimeline" class="lab-editor" style="min-height:85px" placeholder="Vaxt — hadisə — log mənbəyi"></textarea>
+<label for="irContainment" style="display:block;margin-top:12px">Containment / görülmüş tədbirlər</label><textarea id="irContainment" class="lab-editor" style="min-height:75px" placeholder="Yalnız səlahiyyətli və faktiki görülmüş tədbirləri qeyd et"></textarea>
+<label for="irEvidence" style="display:block;margin-top:12px">Sübutlar və çatışmayan məlumatlar</label><textarea id="irEvidence" class="lab-editor" style="min-height:75px" placeholder="Event ID, host, hesab, log vaxtı, hələ yoxlanılmalı məqamlar"></textarea>
+<label for="irNext" style="display:block;margin-top:12px">Növbəti addımlar və məsul tərəf</label><textarea id="irNext" class="lab-editor" style="min-height:75px" placeholder="SOC / IT / Identity komandası və görüləcək iş"></textarea>
+<div class="lab-actions"><button class="lab-btn" id="buildIrReport" type="button">İnsident hesabatını yarat</button><button class="lab-btn secondary" id="resetIrReport" type="button">Sıfırla</button></div>
+<pre class="lab-output" id="irReportOutput">İnsident hesabatı burada yaradılacaq...</pre>
+</div>
 <div class="lab-warning">Yalnız təlim datasıdır. Bu laboratoriya heç bir hesabı bloklamır, cihazı izolyasiya etmir və real loglara çıxış etmir. Real insidentdə təşkilatın IR proseduruna və sübutların qorunması qaydalarına əməl et.</div>
 </div></div></section>
 <section id="final-assessment" class="container" style="padding:32px 0 56px">
