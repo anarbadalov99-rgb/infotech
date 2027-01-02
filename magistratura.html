@@ -316,6 +316,12 @@
 <section class="master-lesson" id="master-lesson-06-01">
 <div class="master-lesson-head"><div><span class="dim-tag">Nəzəriyyə + qurğu müqayisəsi + praktika</span><h3>Kompüter və onun texniki təminatı</h3><p>Kompüter sisteminin əsas hissələri, CPU, yaddaş iyerarxiyası, ana plata, giriş-çıxış qurğuları, portlar, şinlər və məhsuldarlıq göstəriciləri.</p></div><span class="course-level">Dərs 1 / 1</span></div>
 
+<div class="master-visual-card" id="hardware-architecture-match">
+ <div class="master-visual-heading"><span class="dim-tag">DİM 2026 · Kompüter arxitekturası</span><h4>Arxitekturanın tərkib hissələrini fərqləndir</h4><p>DİM-in 2026-cı il tapşırıq nümunəsində verilən üç qrupu uyğun xüsusiyyətlərlə əlaqələndir.</p></div>
+ <div class="master-lesson-grid"><div><strong>1. Aparat vasitələri</strong><p>İdarəetmə prinsipləri və kompüterin məntiqi strukturu.</p></div><div><strong>2. Hesablama və məntiqi imkanlar</strong><p>Verilənlərin formatları və işləmə sürəti.</p></div><div><strong>3. Proqram vasitələri</strong><p>Əməliyyat sistemi.</p></div></div>
+ <div class="office-check"><label for="hardwareArchitectureAnswer">Düzgün uyğunluğu seç</label><div class="office-answer-row"><select id="hardwareArchitectureAnswer"><option value="">Variant seç</option><option value="a">1–b,d; 2–a,c; 3–e</option><option value="b">1–a,c; 2–b,d; 3–e</option><option value="c">1–b; 2–c,d; 3–a,e</option><option value="d">1–c,d; 2–a,e; 3–b</option></select><button type="button" class="lab-btn" id="checkHardwareArchitecture">Yoxla</button></div><p id="hardwareArchitectureFeedback" class="office-feedback" aria-live="polite">Əvvəlcə hər qrupun hansı xüsusiyyətlərlə əlaqəli olduğunu təhlil et.</p></div>
+</div>
+
 <div class="master-visual-card" id="hardware-recognition">
   <div class="master-visual-heading"><span class="dim-tag">Vizual öyrənmə · Hardware</span><h4>Kompüterin əsas hissələrini tanı</h4><p>Sxemdə 1–5 nömrələri ilə göstərilən hissələri nəzərdən keçir. Sonra aşağıdakı yoxlama ilə özünü sına.</p></div>
   <svg class="hardware-map" viewBox="0 0 760 340" role="img" aria-labelledby="hwTitle hwDesc">
@@ -1569,6 +1575,11 @@ vlan 20
 </script>
 
 <script>
+(function(){
+ const answer=document.getElementById("hardwareArchitectureAnswer"),button=document.getElementById("checkHardwareArchitecture"),feedback=document.getElementById("hardwareArchitectureFeedback");
+ if(button&&answer&&feedback)button.addEventListener("click",()=>{feedback.textContent=!answer.value?"Əvvəlcə variant seç.":answer.value==="a"?"Düzgündür! Aparat vasitələri — idarəetmə prinsipləri və məntiqi struktur; hesablama-məntiqi imkanlar — verilən formatları və sürət; proqram vasitələri — əməliyyat sistemi.":"Yanlış. Düzgün uyğunluq: 1–b,d; 2–a,c; 3–e. İzahı yuxarıdakı qruplarla müqayisə et.";feedback.dataset.state=answer.value?(answer.value==="a"?"correct":"incorrect"):"neutral";});
+})();
+
 (function(){
  const root=document.getElementById('hardwareDimQuiz');if(!root)return;
  const questions=[
