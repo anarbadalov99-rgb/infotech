@@ -1217,14 +1217,15 @@ b ← temp</code></pre>
  <div class="win-explorer-window">
   <div class="win-explorer-title"><b>📁 File Explorer</b><span>—　□　×</span></div>
   <div class="win-explorer-tabs"><span>File</span><b>Home</b><span>Share</span><span>View</span></div>
-  <div class="win-explorer-command"><span>＋ New</span><span>✂　Copy　Paste</span><span>↗　Sort</span><span>☷　View</span></div>
-  <div class="win-explorer-address"><span>←　→　↑</span><b>This PC　›　Documents　›　Reports</b><span>⌕ Search Reports</span></div>
+  <div class="win-explorer-command"><em class="win-explorer-marker">3</em><span>＋ New</span><span>✂　Copy　Paste</span><span>↗　Sort</span><span>☷　View</span></div>
+  <div class="win-explorer-address"><em class="win-explorer-marker">2</em><span>←　→　↑</span><b>This PC　›　Documents　›　Reports</b><span>⌕ Search Reports</span></div>
   <div class="win-explorer-main">
-   <aside><b>Home</b><span>Quick access</span><span>Desktop</span><span>Downloads</span><span>Documents</span><span>This PC</span><span>Network</span></aside>
-   <div class="win-explorer-files"><div class="win-explorer-columns"><b>Name</b><b>Date modified</b><b>Type</b></div><div>📄 <span>hesabat.docx</span><small>Today</small><small>Word document</small></div><div>📊 <span>neticeler.xlsx</span><small>Yesterday</small><small>Excel workbook</small></div><div>📁 <span>Arxiv</span><small>Last week</small><small>File folder</small></div></div>
+   <aside><em class="win-explorer-marker">1</em><b>Home</b><span>Quick access</span><span>Desktop</span><span>Downloads</span><span>Documents</span><span>This PC</span><span>Network</span></aside>
+   <div class="win-explorer-files"><em class="win-explorer-marker">4</em><div class="win-explorer-columns"><b>Name</b><b>Date modified</b><b>Type</b></div><div>📄 <span>hesabat.docx</span><small>Today</small><small>Word document</small></div><div>📊 <span>neticeler.xlsx</span><small>Yesterday</small><small>Excel workbook</small></div><div>📁 <span>Arxiv</span><small>Last week</small><small>File folder</small></div></div>
   </div>
-  <div class="win-explorer-status">3 items　　Selected: 0 items</div>
+  <div class="win-explorer-status"><em class="win-explorer-marker">5</em>3 items　　Selected: 0 items</div>
  </div>
+<div class="win-explorer-mode"><button type="button" data-explorer-mode="learn" class="active">Öyrənmə rejimi</button><button type="button" data-explorer-mode="exam">İmtahan rejimi</button></div>
  <div class="win-explorer-parts">
   <button type="button" data-explorer-part="nav"><b>1</b> Naviqasiya paneli</button>
   <button type="button" data-explorer-part="address"><b>2</b> Ünvan sətri</button>
@@ -1232,6 +1233,7 @@ b ← temp</code></pre>
   <button type="button" data-explorer-part="content"><b>4</b> Fayl və qovluqlar sahəsi</button>
   <button type="button" data-explorer-part="status"><b>5</b> Status sətri</button>
  </div>
+<div class="win-explorer-exam" hidden><b>İmtahan tapşırığı</b><p>Sxemdəki nömrələri uyğun interfeys hissələri ilə əlaqələndir.</p><div class="win-explorer-quiz-grid"><label>1 <select data-explorer-answer="1"><option value="">Hissəni seç</option><option value="nav">Naviqasiya paneli</option><option value="address">Ünvan sətri</option><option value="command">Əmr paneli</option><option value="content">Fayl və qovluqlar sahəsi</option><option value="status">Status sətri</option></select></label><label>2 <select data-explorer-answer="2"><option value="">Hissəni seç</option><option value="nav">Naviqasiya paneli</option><option value="address">Ünvan sətri</option><option value="command">Əmr paneli</option><option value="content">Fayl və qovluqlar sahəsi</option><option value="status">Status sətri</option></select></label><label>3 <select data-explorer-answer="3"><option value="">Hissəni seç</option><option value="nav">Naviqasiya paneli</option><option value="address">Ünvan sətri</option><option value="command">Əmr paneli</option><option value="content">Fayl və qovluqlar sahəsi</option><option value="status">Status sətri</option></select></label><label>4 <select data-explorer-answer="4"><option value="">Hissəni seç</option><option value="nav">Naviqasiya paneli</option><option value="address">Ünvan sətri</option><option value="command">Əmr paneli</option><option value="content">Fayl və qovluqlar sahəsi</option><option value="status">Status sətri</option></select></label><label>5 <select data-explorer-answer="5"><option value="">Hissəni seç</option><option value="nav">Naviqasiya paneli</option><option value="address">Ünvan sətri</option><option value="command">Əmr paneli</option><option value="content">Fayl və qovluqlar sahəsi</option><option value="status">Status sətri</option></select></label></div><button type="button" id="win-explorer-exam-check">Cavabları yoxla</button><p id="win-explorer-exam-result" aria-live="polite"></p></div>
  <div class="win-detail" id="win-explorer-detail" aria-live="polite"><b>Hissə seç</b><p>Nömrələnmiş elementlərdən birini seçərək funksiyasını öyrən.</p></div>
  <p class="win-explorer-note">Bu, Windows 11 File Explorer-in tədris məqsədli sxemidir; real ekran görüntüsü deyil. Windows versiyası və pəncərə ölçüsünə görə görünüş dəyişə bilər.</p>
 </div>
@@ -2249,6 +2251,25 @@ b.addEventListener("click",()=>{r.textContent=map[s.value]?s.options[s.selectedI
   const d=info[btn.dataset.explorerPart];root.querySelectorAll("[data-explorer-part]").forEach(x=>x.classList.toggle("active",x===btn));
   detail.innerHTML="<b>"+d[0]+"</b><p>"+d[1]+"</p>";
  }));
+})();
+</script>
+<script>
+(function(){
+ const root=document.getElementById("win11-explorer-map");if(!root)return;
+ const exam=root.querySelector(".win-explorer-exam");
+ root.querySelectorAll("[data-explorer-mode]").forEach(btn=>btn.addEventListener("click",()=>{
+  const isExam=btn.dataset.explorerMode==="exam";root.classList.toggle("win-explorer-quiz-mode",isExam);exam.hidden=!isExam;
+  root.querySelectorAll("[data-explorer-mode]").forEach(x=>x.classList.toggle("active",x===btn));
+  const result=document.getElementById("win-explorer-exam-result");if(result)result.textContent="";
+ }));
+ const check=document.getElementById("win-explorer-exam-check");
+ check?.addEventListener("click",()=>{
+  const expected={1:"nav",2:"address",3:"command",4:"content",5:"status"};
+  const fields=[...root.querySelectorAll("[data-explorer-answer]")];const empty=fields.filter(x=>!x.value).length;
+  const score=fields.filter(x=>x.value===expected[x.dataset.explorerAnswer]).length;
+  const result=document.getElementById("win-explorer-exam-result");
+  result.textContent=empty?"Bütün sualları cavablandır. Boş cavab sayı: "+empty+".":"Nəticə: "+score+" / 5. "+(score===5?"Əla! Bütün hissələri düzgün tanıdın.":"Səhv uyğunluqları yenidən yoxla. Düzgün ardıcıllıq: Naviqasiya paneli, Ünvan sətri, Əmr paneli, Fayl və qovluqlar sahəsi, Status sətri.");
+ });
 })();
 </script>
 </body></html>
