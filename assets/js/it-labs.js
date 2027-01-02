@@ -365,3 +365,37 @@ document.getElementById('checkHardeningDecision').addEventListener('click',()=>{
  if(!choice){out.textContent='Əvvəlcə yanaşma seç.';return;}
  out.textContent=choice==='test'?'Düzgündür. Test GPO/OU, dəyişiklik təsdiqi, gpresult ilə yoxlama və rollback planı təhlükəsiz tətbiqin əsas hissələridir.':'Bu yanaşma risklidir. Geniş domen siyasətini dərhal dəyişmək və ya nəzarətləri söndürmək xidmət kəsintisi və təhlükəsizlik boşluğu yarada bilər.';
 });
+
+/* Guided GPO deployment workflow. Commands are displayed/copied, never executed here. */
+const gpoDeploymentStages={
+ prepare:{guide:'Əvvəlcə DC01-in backup/snapshot vəziyyətini və Group Policy Management Console (GPMC) mövcudluğunu yoxla. Ayrıca test Windows VM-ni domenə qoş, sonra yalnız həmin kompüter üçün ayrıca OU yarat. DC01 kompüter hesabını bu OU-ya köçürmə.',command:'Import-Module ActiveDirectory\nGet-ADDomain | Select-Object DNSRoot,DistinguishedName\nGet-ADComputer -Filter * | Select-Object Name,DistinguishedName\n# Nümunə: ayrıca test OU yarat\nNew-ADOrganizationalUnit -Name "Workstation-Lab" -Path "DC=techcompany,DC=local" -ProtectedFromAccidentalDeletion $true',check:'DC01 backup yoxlanılıb; test VM domenə qoşulub; test OU DN-si təsdiqlənib; DC və istehsal kompüterləri bu OU-dan kənardadır.'},
+ create:{guide:'GPMC-də yeni, ayrıca GPO yarat. Default Domain Policy və Default Domain Controllers Policy-ni dəyişmə. GPO daxilində yalnız bir təhlükəsiz, əvvəlcədən razılaşdırılmış test parametrini konfiqurasiya et və dəyişiklik qeydini saxla.',command:'Import-Module GroupPolicy\nNew-GPO -Name "SOC-Lab-Workstation-Baseline" -Comment "Isolated workstation lab; test before production"\nGet-GPO -Name "SOC-Lab-Workstation-Baseline" | Format-List DisplayName,Id,GpoStatus,CreationTime',check:'Yeni GPO yaradılıb; adı və GUID qeydə alınıb; yalnız test parametri dəyişdirilib; əvvəlki dəyərlər sənədləşdirilib.'},
+ link:{guide:'GPO-nu yalnız Workstation-Lab OU-ya link et. Linkdən əvvəl OU daxilində hansı kompüter hesablarının olduğunu və security filtering-in hədəf kompüterə uyğun gəldiyini təsdiqlə.',command:'Import-Module GroupPolicy\nNew-GPLink -Name "SOC-Lab-Workstation-Baseline" -Target "OU=Workstation-Lab,DC=techcompany,DC=local" -LinkEnabled Yes\nGet-GPInheritance -Target "OU=Workstation-Lab,DC=techcompany,DC=local" | Format-List',check:'Link yalnız test OU-dadır; link aktivdir; security filtering və WMI filter yoxlanılıb; inheritance/bloklama vəziyyəti nəzərdən keçirilib.'},
+ apply:{guide:'Test kompüterində administrator səlahiyyətli terminal aç. Kompüter siyasətini yenilə, dərhal sonra nəticə hesabatı yarat. Bu əmrlər test VM-də işlədilməlidir, DC01-də yox.',command:'gpupdate /target:computer /force\ngpresult /scope computer /r\ngpresult /scope computer /h "$env:TEMP\\gpo-lab-result.html"',check:'Əmrlər test VM-də icra olunub; gpupdate xətasız tamamlanıb; hesabat faylı yaradılıb; hədəf kompüterin adı təsdiqlənib.'},
+ verify:{guide:'Hesabatda GPO-nun Applied Group Policy Objects bölməsində göründüyünü yoxla. Denied GPOs səbəbini, parametrin faktiki dəyərini və Event Viewer GroupPolicy jurnalını da nəzərdən keçir. Yalnız linkin olması tətbiq sübutu deyil.',command:'gpresult /scope computer /v\nGet-WinEvent -LogName "Microsoft-Windows-GroupPolicy/Operational" -MaxEvents 30 | Select-Object TimeCreated,Id,LevelDisplayName,Message\n# GPO obyektinin DC üzərində mövcudluğunu yoxla\nGet-GPO -Name "SOC-Lab-Workstation-Baseline" | Format-List DisplayName,Id,GpoStatus',check:'Applied GPO siyahısı yoxlanılıb; Denied GPO səbəbləri araşdırılıb; faktiki parametr yoxlanılıb; GroupPolicy Operational log sübutu qeydə alınıb.'},
+ rollback:{guide:'Test uğurlu olmadıqda əvvəlcə GPO linkini deaktiv et və ya çıxart; GPO obyektini dərhal silmə. Test VM-də siyasəti yenilə və parametrin əvvəlki vəziyyətə qayıtdığını yoxla. Sübut və dəyişiklik qeydlərini saxla.',command:'Import-Module GroupPolicy\n# Linki çıxartmaq yalnız təsdiqdən sonra:\nRemove-GPLink -Name "SOC-Lab-Workstation-Baseline" -Target "OU=Workstation-Lab,DC=techcompany,DC=local"\n# Test VM-də:\ngpupdate /target:computer /force\ngpresult /scope computer /r',check:'Rollback təsdiqlənib; link çıxarılıb; test VM-də gpupdate və faktiki parametr yoxlanılıb; GPO obyekti audit üçün saxlanılıb.'}
+};
+const gpoDeployStage=document.getElementById('gpoDeployStage');
+function renderGpoDeployStage(){
+ const s=gpoDeploymentStages[gpoDeployStage.value];
+ document.getElementById('gpoDeployGuide').textContent=s.guide;
+ document.getElementById('gpoDeployCommand').textContent=s.command;
+ document.getElementById('gpoDeployChecklist').textContent=s.check;
+ document.getElementById('gpoDeployCopyStatus').textContent='Əmrlər təlim nümunələridir; bu səhifə onları icra etmir.';
+ document.getElementById('gpoDeployFeedback').textContent='Mərhələni öz test mühitində tamamla və müşahidəni yaz.';
+}
+gpoDeployStage.addEventListener('change',renderGpoDeployStage);
+renderGpoDeployStage();
+document.getElementById('copyGpoDeployCommand').addEventListener('click',()=>{
+ const value=document.getElementById('gpoDeployCommand').textContent;
+ const status=document.getElementById('gpoDeployCopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Əmrlər kopyalandı. Hədəf hostu və OU DN-sini bir daha yoxla.';}).catch(()=>{status.textContent='Kopyalama alınmadı; mətni əl ilə seçib kopyala.';});
+ }else{status.textContent='Brauzer kopyalama API-sini dəstəkləmir; mətni əl ilə seçib kopyala.';}
+});
+document.getElementById('saveGpoDeployNote').addEventListener('click',()=>{
+ const note=document.getElementById('gpoDeployEvidence').value.trim();
+ const out=document.getElementById('gpoDeployFeedback');
+ if(note.length<12){out.textContent='Daha dolğun sübut yaz: host adı, GPO adı, nəticə və ya xəta mesajı.';return;}
+ out.textContent='Qeyd qəbul edildi. Bu qeyd yalnız cari brauzer səhifəsində qalır; serverə göndərilmir və səhifə yenilənəndə itə bilər. Növbəti addım: sübutu öz laboratoriya jurnalında saxla.';
+});
