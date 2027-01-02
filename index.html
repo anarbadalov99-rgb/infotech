@@ -168,6 +168,23 @@
     .master-subhead { margin-top:30px; }
     .master-syllabus { margin-top:15px; }
     @media(max-width:850px){.master-priority,.master-grid{grid-template-columns:1fr}}
+
+    .master-method { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:24px 0; }
+    .master-method-card { padding:21px; border:1px solid var(--line); border-radius:17px; background:rgba(13,31,51,.78); }
+    .master-method-card h3 { margin:0 0 10px; font-size:1.05rem; }
+    .master-method-card p,.master-method-card li { color:var(--muted); font-size:.89rem; line-height:1.65; }
+    .master-method-card ul { margin:10px 0 0; padding-left:19px; }
+    .master-method-card li { margin:5px 0; }
+    .master-share { display:flex; height:13px; overflow:hidden; margin:13px 0 9px; border-radius:99px; background:rgba(255,255,255,.08); }
+    .master-share-office { width:60%; background:linear-gradient(90deg,var(--cyan),#68b7ef); }
+    .master-share-other { width:40%; background:linear-gradient(90deg,#648cf0,#9b8df5); }
+    .master-share-legend { display:flex; flex-wrap:wrap; gap:13px; color:var(--muted); font-size:.8rem; }
+    .master-share-legend span { display:inline-flex; align-items:center; gap:7px; }
+    .master-share-legend i { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--cyan); }
+    .master-share-legend span:last-child i { background:#8d91f2; }
+    .master-note { margin:13px 0 0; color:var(--muted); font-size:.8rem; }
+    @media(max-width:850px){.master-priority,.master-grid,.master-method{grid-template-columns:1fr}}
+
     /* InfoTech Academy — structured learning paths */
     .academy-intro { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 25px; }
     .academy-point { padding:17px 18px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
@@ -1655,6 +1672,54 @@ h1 { color: navy; }
       <details class="dim-topic"><summary>11 · Kompüter qrafikasının əsasları</summary><ul><li>Rastr, vektor və fraktal qrafika.</li><li>Piksel, ayırdetmə qabiliyyəti, rəng modelləri və rəng dərinliyi.</li><li>Qrafik fayl formatları və təsvirlərin yaddaş tutumu.</li></ul></details>
       <details class="dim-topic"><summary>12 · Kompüter şəbəkələri</summary><ul><li>Şəbəkə növləri, topologiyalar və ötürmə mühiti.</li><li>Şəbəkə qurğuları, protokollar, ünvanlama və şlüzlər.</li><li>Wi-Fi, MAC ünvanı, SSID və VPN kimi anlayışlar.</li></ul></details>
       <details class="dim-topic"><summary>13 · İnternet qlobal şəbəkəsi</summary><ul><li>İnternet xidmətləri, WWW, brauzer və axtarış sistemləri.</li><li>URL, domen, DNS, elektron poçt və fayl ötürülməsi.</li><li>İnternetə qoşulma növləri və əsas protokollar.</li></ul></details>
+    </div>
+
+    <div class="section-head master-subhead">
+      <div class="section-kicker">Hazırlıq strategiyası</div>
+      <h3>Hansı mövzulara necə hazırlaşacağıq?</h3>
+      <p class="section-desc">Bütün 13 fəsil tədris planında qalır. Office proqramları daha geniş işlənəcək, digər informatika mövzuları isə ayrıca dərslər və müntəzəm qarışıq sınaqlarla möhkəmləndiriləcək.</p>
+    </div>
+    <div class="master-method">
+      <article class="master-method-card">
+        <span class="dim-tag">Tədris prioriteti</span>
+        <h3>Office proqramları – əsas ağırlıq</h3>
+        <div class="master-share"><span class="master-share-office"></span><span class="master-share-other"></span></div>
+        <div class="master-share-legend"><span><i></i>60% – Word, Excel, PowerPoint, Access</span><span><i></i>40% – digər 9 mövzu</span></div>
+        <p class="master-note">Bu bölgü InfoTech-in tədris və məşq materialları üçün təklifidir; DİM-in rəsmi mövzu faiz bölgüsü deyil. Real imtahanda mövzular üzrə sabit sual sayı vəd edilmir.</p>
+      </article>
+      <article class="master-method-card">
+        <span class="dim-tag">İmtahan formatı</span>
+        <h3>25 suallıq informatika sınağı</h3>
+        <ul>
+          <li>20 qapalı tipli və 5 açıq tipli tapşırıq formatına uyğun məşq.</li>
+          <li>Bir düzgün cavab, uyğunluq, düzgün mülahizələrin seçilməsi.</li>
+          <li>Verilmiş interfeys və situasiya əsasında əmri, tabı və ya qrupu müəyyən etmək.</li>
+          <li>Hesablama, düsturun nəticəsini tapma və qısa kodlaşdırılan cavab.</li>
+          <li>Hər cavabdan sonra izah; sonda nəticə və səhvlərin təhlili.</li>
+        </ul>
+      </article>
+      <article class="master-method-card">
+        <span class="dim-tag">Office üzrə dərin məşq</span>
+        <h3>Sadəcə menyu adlarını əzbərləməyəcəyik</h3>
+        <ul>
+          <li>Tab → qrup → əmr ardıcıllığını tanımaq və bir-birindən ayırmaq.</li>
+          <li>Word-də Layout, Page Setup, Paragraph, Arrange, Header &amp; Footer və Review tapşırıqları.</li>
+          <li>Excel-də xana diapazonu, istinadların köçürülməsi, funksiyalar və xəta nəticələri.</li>
+          <li>PowerPoint-də slayd maketləri, şablonlar, animasiya və baxış rejimləri.</li>
+          <li>Access-də cədvəl, sorğu, forma, hesabat və verilənlər tipləri.</li>
+        </ul>
+      </article>
+      <article class="master-method-card">
+        <span class="dim-tag">Digər mövzuların qorunması</span>
+        <h3>Office-dən kənar mövzular da imtahan səviyyəsində</h3>
+        <ul>
+          <li>İnformasiya, kodlaşdırma, ölçü vahidləri və say sistemləri.</li>
+          <li>Hardware, proqram təminatı, Windows və alqoritmlər.</li>
+          <li>Rastr/vektor qrafikası, piksel, dpi, rəng dərinliyi və fayl həcmi.</li>
+          <li>Şəbəkə topologiyaları, qurğular, protokollar və internet xidmətləri.</li>
+          <li>Bu mövzular qarışıq sınaqlarda da müntəzəm təkrarlanacaq.</li>
+        </ul>
+      </article>
     </div>
 
     <div class="dim-disclaimer"><strong>Proqram uyğunluğu və sual müəllifliyi:</strong> Bu xəritə DİM-in magistraturaya hazırlıq üçün nəşr etdiyi 13 fəsilli informatika vəsaitinə və dərc olunmuş imtahan nümunələrinə əsaslanan tədris planıdır. DİM-in rəsmi proqramı və cari qəbul ili üzrə “Magistr” jurnalının göstərişləri əsas götürüləcək. Saytdakı yeni testlər InfoTech tərəfindən müstəqil hazırlanacaq; rəsmi imtahan sualı kimi təqdim edilməyəcək. Python və HTML magistratura informatika bölməsinin bu hazırlıq xəttinə daxil edilmir.</div>
