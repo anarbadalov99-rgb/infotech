@@ -2267,6 +2267,18 @@ trackChoices.forEach(b=>b.addEventListener('click',()=>{
 }));
 document.getElementById('showAllPaths').addEventListener('click',()=>selectTrack('all'));
 let savedTrack='all';try{savedTrack=localStorage.getItem('infotech-learning-track')||'all'}catch(e){}if(savedTrack!=='all'&&trackNames[savedTrack])selectTrack(savedTrack);
+// Əsas menyudan istiqamətə keçəndə əvvəlcə həmin bölməni görünən et.
+navLinks.querySelectorAll('a[href="#dim-prep"],a[href="#master-prep"],a[href="#practice-labs"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    const targetId=link.getAttribute('href').slice(1);
+    const track={'dim-prep':'dim-university','master-prep':'dim-master','practice-labs':'it-academy'}[targetId];
+    if(!track)return;
+    event.preventDefault();
+    selectTrack(track);
+    history.replaceState(null,'','#'+targetId);
+    document.getElementById(targetId)?.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
 const civilSummaries={AB:'ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.',AC:'ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.',BA:'əsas informatika, kompüter təminatı, Windows və ofis proqramları. Alqoritmləşdirmə bu qrup üçün proqram cədvəlində işarələnməyib.',BB:'əsas informatika, kompüter təminatı, Windows və ofis proqramları. Alqoritmləşdirmə bu qrup üçün proqram cədvəlində işarələnməyib.'};
 document.querySelectorAll('[data-civil-group]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-civil-group]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('civilSummary').innerHTML='<strong>'+b.dataset.civilGroup+' qrupu</strong> — '+civilSummaries[b.dataset.civilGroup];document.querySelector('[data-algorithm-topic]').hidden=!['AB','AC'].includes(b.dataset.civilGroup)}));
 
