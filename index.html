@@ -325,6 +325,12 @@
     @media(max-width:650px){.builder-connect{grid-template-columns:1fr}.builder-connect button{width:100%}}
 
   .dim-topic-expanded{padding:0;overflow:hidden}.dim-topic-expanded>summary{padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.lesson-ready{font-size:.72rem;font-weight:700;color:var(--accent,#58d9ef);border:1px solid rgba(88,217,239,.28);border-radius:999px;padding:5px 10px;white-space:nowrap}.lesson-content{padding:4px 22px 24px;line-height:1.75}.lesson-content h3{font-size:1.12rem;margin:27px 0 9px}.lesson-content p{margin:9px 0;color:var(--muted);line-height:1.75}.lesson-intro,.lesson-callout,.lesson-practice{padding:15px 17px;border:1px solid rgba(88,217,239,.2);background:rgba(88,217,239,.055);border-radius:13px;margin:15px 0}.lesson-table-wrap{overflow-x:auto;margin:14px 0}.lesson-table{width:100%;border-collapse:collapse;min-width:520px;font-size:.9rem}.lesson-table th,.lesson-table td{padding:10px 12px;text-align:left;border:1px solid var(--border,rgba(255,255,255,.12))}.lesson-table th{background:rgba(88,217,239,.08)}.lesson-table td{color:var(--muted)}.lesson-process-grid,.lesson-cia-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0}.lesson-process-grid>div,.lesson-cia-grid>div{padding:14px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:12px;background:rgba(255,255,255,.025)}.lesson-process-grid span{display:block;color:var(--accent,#58d9ef);font-size:.76rem;font-weight:800;margin-bottom:6px}.lesson-process-grid strong,.lesson-cia-grid strong{display:block;font-size:.92rem}.lesson-process-grid p,.lesson-cia-grid p{font-size:.84rem;margin-bottom:0}.lesson-warning{border-color:rgba(255,190,90,.28);background:rgba(255,190,90,.06)}.lesson-content ul{padding-left:22px;color:var(--muted)}.lesson-content li{margin:5px 0}.topic-quiz{margin-top:30px;padding:22px;border:1px solid rgba(88,217,239,.25);border-radius:16px;background:linear-gradient(145deg,rgba(88,217,239,.07),rgba(255,255,255,.018))}.topic-quiz-head{display:flex;justify-content:space-between;gap:16px;align-items:center}.topic-quiz-head h3{margin:8px 0 4px;font-size:1.3rem}.topic-quiz-head p{margin:0;font-size:.9rem}.topic-quiz-count{width:62px;height:62px;flex:0 0 62px;border-radius:15px;display:grid;align-content:center;justify-items:center;background:rgba(88,217,239,.12)}.topic-quiz-count strong{font-size:1.5rem;color:var(--accent,#58d9ef);line-height:1}.topic-quiz-count span{font-size:.72rem;color:var(--muted)}.topic-quiz-levels{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}.topic-quiz-levels span{font-size:.75rem;padding:5px 9px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--muted)}.topic-quiz-progress{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.topic-quiz-progress div{height:100%;width:0;background:var(--accent,#58d9ef);transition:width .25s}.topic-quiz-meta{display:flex;justify-content:space-between;gap:10px;margin:14px 0;color:var(--muted);font-size:.82rem}.topic-quiz-question{font-size:1.06rem;font-weight:700;line-height:1.55;margin:16px 0}.topic-quiz-options{display:grid;gap:9px}.topic-quiz-option{width:100%;text-align:left;padding:12px 14px;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:10px;background:rgba(255,255,255,.025);color:var(--text);cursor:pointer;font:inherit}.topic-quiz-option:disabled{cursor:default;opacity:1}.topic-quiz-option.correct{border-color:#32c48d;background:rgba(50,196,141,.12)}.topic-quiz-option.incorrect{border-color:#ef7777;background:rgba(239,119,119,.1)}.topic-quiz-feedback{margin:13px 0;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.045);color:var(--muted);font-size:.9rem;line-height:1.6;min-height:48px}.topic-quiz-feedback.good{border:1px solid rgba(50,196,141,.3);color:#75dcb5}.topic-quiz-feedback.bad{border:1px solid rgba(239,119,119,.3);color:#ffaaaa}.topic-quiz-actions{display:flex;gap:10px;flex-wrap:wrap}.topic-quiz-result{margin-top:18px;padding:17px;border:1px solid rgba(88,217,239,.25);border-radius:12px;background:rgba(88,217,239,.06)}.topic-quiz-result h4{margin:0 0 8px}.topic-quiz-result p{margin:5px 0}.topic-quiz-result button{margin-top:12px}@media(max-width:700px){.lesson-content{padding:4px 15px 18px}.lesson-process-grid,.lesson-cia-grid{grid-template-columns:1fr 1fr}.topic-quiz{padding:16px}.dim-topic-expanded>summary{padding:16px}.lesson-ready{font-size:.65rem}}@media(max-width:430px){.lesson-process-grid,.lesson-cia-grid{grid-template-columns:1fr}.topic-quiz-head{align-items:flex-start}.topic-quiz-count{width:52px;height:52px;flex-basis:52px}}
+
+    .master-lesson-entry{margin:12px 0 0 14px;border:1px solid var(--border,rgba(148,163,184,.22));border-radius:12px;padding:0 14px;background:rgba(15,23,42,.28)}
+    .master-lesson-entry>summary{cursor:pointer;padding:14px 2px;font-weight:700;color:var(--text)}
+    .master-lesson-entry[open]>.master-lesson{margin:0 0 14px;padding:14px 0 0;border:0;background:transparent;box-shadow:none}
+    .master-topic>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .master-topic>ul{margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -1681,56 +1687,7 @@ h1 { color: navy; }
     </div>
 
 
-    <section class="master-lesson" id="master-lesson-02">
-      <div class="master-lesson-head"><div>
-        <span class="dim-tag">Dərs 02 · Kodlaşdırma və say sistemləri</span>
-        <h3>İnformasiyanın kodlaşdırılması və say sistemləri</h3>
-        <p>Simvol və ədədi informasiyanın kodlaşdırılması, ikilik kod, mövqeli say sistemləri, çevirmə üsulları və informasiya həcmi. Hesablamalarda addımların düzgün yazılmasına və nəticənin yoxlanmasına xüsusi diqqət yetir.</p>
-      </div><span class="course-level">Dərs 02 / 13</span></div>
-      <div class="master-lesson-grid">
-        <details open><summary>1. Kodlaşdırma nədir?</summary><p><strong>Kodlaşdırma</strong> informasiyanın müəyyən qayda ilə simvollar, işarələr və ya bitlər ardıcıllığı şəklində təqdim edilməsidir. Dekodlaşdırma kodu ilkin mənaya çevirməkdir.</p><p>Eyni məlumat müxtəlif kodlarla göstərilə bilər. Kodlaşdırma qaydası göndərən və qəbul edən tərəfdə eyni olmalıdır.</p><div class="master-example">Məsələn, “A” hərfi kompüterdə müəyyən rəqəmli kodla, həmin kod isə ikilik bitlər ardıcıllığı ilə saxlanıla bilər.</div></details>
-        <details><summary>2. Bit, bayt və kod uzunluğu</summary><p><strong>Bit</strong> ən kiçik informasiya vahididir və 0 və ya 1 qiyməti alır. 1 bayt = 8 bit. n bitlə maksimum 2ⁿ fərqli kod yaratmaq mümkündür.</p><p>Əgər əlifbada N simvol varsa, sabit uzunluqlu kod üçün ən azı ⌈log₂N⌉ bit tələb olunur.</p></details>
-        <details><summary>3. ASCII, Unicode və simvol kodlaşdırması</summary><p>ASCII ilkin olaraq latın əlifbasının hərfləri, rəqəmlər və idarəetmə simvolları üçün 7 bitlik kodlaşdırmadır. Genişləndirilmiş variantlarda 8 bitlik kodlar da işlədilib.</p><p><strong>Unicode</strong> müxtəlif dillərin yazı sistemlərindəki simvolları vahid kod məkanında təmsil etməyi hədəfləyir. UTF-8 dəyişən uzunluqlu kodlaşdırmadır; hər simvol mütləq 1 bayt deyil.</p><div class="master-example">Diqqət: “hər simvol 1 baytdır” ifadəsi universal qayda deyil. Tapşırıqda verilən kodlaşdırma şərtini əsas götür.</div></details>
-        <details><summary>4. Say sisteminin əsası</summary><p>Say sisteminin əsası istifadə olunan rəqəmlərin sayını müəyyən edir. Əsası q olan mövqeli sistemdə rəqəmlər 0-dan q−1-ə qədər olur. Məsələn, ikilikdə 0 və 1; səkkizlikdə 0–7; onluqda 0–9; onaltılıqda 0–9 və A–F.</p></details>
-        <details><summary>5. Mövqeli say sistemində ədədin qiyməti</summary><p>Rəqəmin qiyməti onun mövqeyindən asılıdır. (aₙ…a₁a₀)q = aₙqⁿ + … + a₁q + a₀. Vergüldən sonrakı mövqelər q⁻¹, q⁻² və s. qüvvətləri ilə hesablanır.</p><p>Məsələn, (231)₄ = 2×16 + 3×4 + 1 = 45₁₀.</p></details>
-        <details><summary>6. İstənilən əsasdan onluğa çevirmə</summary><p>Hər rəqəmi uyğun əsasın mövqeyə görə qüvvətinə vur və cəmlə. Onaltılıq sistemdə A=10, B=11, C=12, D=13, E=14, F=15 qəbul edilir.</p><div class="master-example">(2D)₁₆ = 2×16 + 13 = 45₁₀.</div></details>
-        <details><summary>7. Onluqdan başqa əsasa çevirmə</summary><p>Tam ədədi yeni əsasa çevirmək üçün ardıcıl bölmə üsulundan istifadə et. Qalıqları sondan əvvələ doğru oxu. Kəsr hissəsi varsa, onu əsasla ardıcıl vurma üsulu ilə çevir və alınan tam hissələri ardıcıllıqla yaz.</p></details>
-        <details><summary>8. İkilik, səkkizlik və onaltılıq arasında sürətli çevirmə</summary><p>Bir səkkizlik rəqəm 3 bitə, bir onaltılıq rəqəm 4 bitə uyğundur. İkilik yazılışı sağdan başlayaraq 3 və ya 4 bitlik qruplara ayır; çatmayan yerlərə soldan sıfır əlavə et.</p><p>Nümunə: 101 110₂ = 56₈; 0010 1111₂ = 2F₁₆.</p></details>
-        <details><summary>9. Say sistemlərində hesab əməlləri</summary><p>Toplama və çıxmada mərtəbə keçidi sistemin əsasına görə aparılır. İkilikdə 1+1=10₂, səkkizlikdə 7+1=10₈, onaltılıqda F+1=10₁₆. Əməliyyatı onluğa çevirib yoxlamaq səhvləri tapmağa kömək edir.</p></details>
-        <details><summary>10. İnformasiya həcmi və tipik səhvlər</summary><p>Tapşırıqda 1 KB=1024 bayt və ya 1000 bayt qəbul edilməsi ayrıca göstərilə bilər. Göstərilməyibsə, dərslik kontekstində işlənən vahid çevirmə qaydasını tətbiq et və cavabda fərziyyəni qeyd et. Bit-bayt çevirməsində 8 əmsalını unutma.</p><div class="master-example">Yoxlama: 3 KB (1 KB=1024 bayt) = 3072 bayt = 24576 bit.</div></details>
-      </div>
-      <h4 class="master-block-title">Praktiki tapşırıqlar – həllini aç</h4>
-      <div class="master-task-list">
-        <details class="master-task"><summary>1. 5 bitlə neçə fərqli kod yaratmaq olar?</summary><p>2⁵ = <strong>32</strong> fərqli kod.</p></details>
-        <details class="master-task"><summary>2. 64 simvolluq əlifbanı sabit uzunluqlu kodlamaq üçün neçə bit lazımdır?</summary><p>log₂64 = <strong>6 bit</strong>.</p></details>
-        <details class="master-task"><summary>3. (101101)₂ ədədini onluğa çevir.</summary><p>32+8+4+1 = <strong>45₁₀</strong>.</p></details>
-        <details class="master-task"><summary>4. (73)₈ ədədini onluğa çevir.</summary><p>7×8+3 = <strong>59₁₀</strong>.</p></details>
-        <details class="master-task"><summary>5. (2F)₁₆ ədədini onluğa çevir.</summary><p>2×16+15 = <strong>47₁₀</strong>.</p></details>
-        <details class="master-task"><summary>6. 45₁₀ ədədini ikilik sistemə çevir.</summary><p>45=32+8+4+1, deməli <strong>101101₂</strong>.</p></details>
-        <details class="master-task"><summary>7. 156₁₀ ədədini onaltılıq sistemə çevir.</summary><p>156÷16=9, qalıq 12(C). Cavab <strong>9C₁₆</strong>.</p></details>
-        <details class="master-task"><summary>8. 11010110₂ ədədini səkkizliyə çevir.</summary><p>Qrupla: 011 010 110 → <strong>326₈</strong>.</p></details>
-        <details class="master-task"><summary>9. 11101111₂ ədədini onaltılığa çevir.</summary><p>1110 1111 → E F, cavab <strong>EF₁₆</strong>.</p></details>
-        <details class="master-task"><summary>10. (347)₈ ədədini ikiliyə çevir.</summary><p>3=011, 4=100, 7=111; <strong>011100111₂</strong> (başdakı sıfır atıla bilər).</p></details>
-        <details class="master-task"><summary>11. (1011)₂ + (110)₂ hesabla.</summary><p>1011₂=11, 110₂=6; 11+6=17=<strong>10001₂</strong>.</p></details>
-        <details class="master-task"><summary>12. (10000)₂ − (101)₂ hesabla.</summary><p>16−5=11, nəticə <strong>1011₂</strong>.</p></details>
-        <details class="master-task"><summary>13. (57)₈ + (6)₈ hesabla.</summary><p>57₈=47, 6₈=6; cəm 53₁₀=65₈. Cavab <strong>65₈</strong>.</p></details>
-        <details class="master-task"><summary>14. (A)₁₆ + (7)₁₆ hesabla.</summary><p>10+7=17₁₀=<strong>11₁₆</strong>.</p></details>
-        <details class="master-task"><summary>15. 2 KB neçə bitdir? 1 KB=1024 bayt.</summary><p>2×1024×8 = <strong>16384 bit</strong>.</p></details>
-        <details class="master-task"><summary>16. 2400 bit neçə baytdır?</summary><p>2400÷8 = <strong>300 bayt</strong>.</p></details>
-        <details class="master-task"><summary>17. 120 simvol 8 bitlik kodla saxlanılır. Həcmi tap.</summary><p>120×8=960 bit; 960÷8=<strong>120 bayt</strong>.</p></details>
-        <details class="master-task"><summary>18. 200 simvolluq mətn hər simvola 2 bayt ayrılmaqla saxlanılır. Həcmi KB ilə tap (1 KB=1024 bayt).</summary><p>200×2=400 bayt; 400÷1024≈<strong>0,391 KB</strong>.</p></details>
-        <details class="master-task"><summary>19. Əsası 5 olan sistemdə 243₅ ədədini onluğa çevir.</summary><p>2×25+4×5+3=50+20+3=<strong>73₁₀</strong>.</p></details>
-        <details class="master-task"><summary>20. 100111₂ ədədini səkkizlik və onaltılıq sistemlərə çevir.</summary><p>Səkkizlik: 100 111 → <strong>47₈</strong>. Onaltılıq: 0010 0111 → <strong>27₁₆</strong>.</p></details>
-      </div>
-      <div class="master-quiz" id="masterQuiz02">
-        <div class="master-quiz-top"><span id="masterQ02Level">Asan</span><span id="masterQ02Progress">1 / 30</span><span id="masterQ02Score">Bal: 0</span></div>
-        <div class="quiz-track"><span id="masterQ02Bar" style="width:3.33%"></span></div>
-        <h4 id="masterQ02Question">Sual yüklənir...</h4><div class="master-quiz-options" id="masterQ02Options"></div>
-        <div class="master-quiz-feedback" id="masterQ02Feedback" aria-live="polite"></div>
-        <div class="master-quiz-actions"><button type="button" id="masterQ02Next" disabled>Növbəti sual</button><button type="button" id="masterQ02Restart">Yenidən başla</button></div>
-        <div class="master-quiz-result" id="masterQ02Result" aria-live="polite"></div>
-      </div>
-    </section>
+    
 
     <div class="section-head master-subhead">
       <div class="section-kicker">Tam proqram xəritəsi</div>
@@ -1738,8 +1695,12 @@ h1 { color: navy; }
       <p class="section-desc">Hər mövzu sonradan ayrıca dərs səhifəsi, addım-addım izah, nümunələr, praktiki tapşırıqlar və DİM üslubunda müəllif testləri ilə doldurulacaq.</p>
     </div>
     <div class="dim-grid master-syllabus">
-      <details class="dim-topic"><summary>01 · İnformatika və onun əsas anlayışları</summary><ul><li>İnformatikanın predmeti və əsas anlayışları.</li><li>İnformasiya, verilən, bilik, informasiya xassələri və prosesləri.</li><li>İnformasiyanın təqdim olunması, kodlaşdırılması və ölçü vahidləri.</li></ul></details>
-      <details class="dim-topic"><summary>02 · Kompüter və onun texniki təminatı (Hardware)</summary><ul><li>Kompüterin arxitekturası və iş prinsipi.</li><li>Prosessor, ana plata, yaddaş qurğuları və şinlər.</li><li>Giriş-çıxış qurğuları, portlar və texniki xarakteristikalar.</li></ul></details>
+      <details class="dim-topic master-topic"><summary>01 · İnformatika və onun əsas anlayışları <span class="lesson-ready">2 dərs hazırdır</span></summary>
+        <ul><li>İnformatikanın predmeti, informasiya və verilən anlayışları.</li><li>Kodlaşdırma, informasiya vahidləri və say sistemləri.</li></ul>
+        <details class="master-lesson-entry"><summary>Dərs 01 · İnformatika və onun əsas anlayışları</summary>[object Object]</details>
+        <details class="master-lesson-entry"><summary>Dərs 02 · İnformasiyanın kodlaşdırılması və say sistemləri</summary>[object Object]</details>
+      </details>
+      <details class="dim-topic master-topic"><summary>02 · Kompüter və onun texniki təminatı (Hardware) <span class="lesson-ready">Növbəti mövzu</span></summary><ul><li>Kompüter arxitekturası, CPU, RAM, ROM və yaddaş qurğuları.</li><li>Ana plata, şinlər, giriş-çıxış qurğuları və portlar.</li><li>Texniki göstəricilər və hesablama tipli suallar.</li></ul></details>
       <details class="dim-topic"><summary>03 · Alqoritmləşdirmənin əsasları</summary><ul><li>Alqoritm, xassələri, icraçı və komandalar sistemi.</li><li>Alqoritmin təsvir üsulları və blok-sxemlər.</li><li>Xətti, budaqlanan və dövri alqoritmlər; iz və nəticə hesablamaları.</li></ul></details>
       <details class="dim-topic"><summary>04 · Proqram təminatı və onun təsnifatı</summary><ul><li>Sistem, tətbiqi və instrumental proqram təminatı.</li><li>Translyatorlar, kompilyator və interpretator.</li><li>Proqramların quraşdırılması, lisenziyalar və utilitlər.</li></ul></details>
       <details class="dim-topic"><summary>05 · Əməliyyat sistemləri</summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları.</li><li>Fayl, qovluq, fayl sistemi və istifadəçi interfeysi.</li><li>Proseslər, yaddaşın və qurğuların idarə olunması.</li></ul></details>
@@ -1843,111 +1804,7 @@ h1 { color: navy; }
         <details class="master-task"><summary>7. E-poçtun göndəricidən alıcıya çatdırılması hansı prosesdir?</summary><p>Ötürülmə.</p></details>
         <details class="master-task"><summary>8. 64 simvolluq əlifbada bir simvolun informasiya miqdarını hesabla.</summary><p>I = log₂64 = 6 bit.</p></details>
         <details class="master-task"><summary>9. 100 simvolluq əlifba üçün sabit uzunluqlu kodda minimum neçə bit lazımdır?</summary><p>k = ⌈log₂100⌉ = 7 bit, çünki 2⁶=64 kifayət etmir, 2⁷=128 isə 100 simvolu kodlaşdırır.</p></details>
-        <details class="master-task"><summary>10. 250 simvol 8 bitlə kodlaşdırılıb. Həcmi bitlə və baytla tap.</summary><p>250×8=2000 bit; 2000÷8=250 bayt.</p></details>
-        <details class="master-task"><summary>11. 3 KB neçə baytdır? (1 KB=1024 bayt)</summary><p>3×1024=3072 bayt.</p></details>
-        <details class="master-task"><summary>12. 4096 bit neçə baytdır?</summary><p>4096÷8=512 bayt.</p></details>
-        <details class="master-task"><summary>13. 2 MB neçə KB-dir? (1 MB=1024 KB)</summary><p>2×1024=2048 KB.</p></details>
-        <details class="master-task"><summary>14. 5 bayt neçə bitdir?</summary><p>5×8=40 bit.</p></details>
-        <details class="master-task"><summary>15. 8 bit neçə müxtəlif ikilik kombinasiya yarada bilər?</summary><p>2⁸=256 kombinasiya.</p></details>
-        <details class="master-task"><summary>16. 6 bitlə maksimum neçə fərqli kod yaratmaq olar?</summary><p>2⁶=64 fərqli kod.</p></details>
-        <details class="master-task"><summary>17. 80 simvolluq mətn 1 simvola 7 bit ayrılmaqla kodlanır. Həcmi tap.</summary><p>80×7=560 bit = 70 bayt.</p></details>
-        <details class="master-task"><summary>18. 1,5 KB neçə bitdir? (1 KB=1024 bayt)</summary><p>1,5×1024=1536 bayt; 1536×8=12288 bit.</p></details>
-        <details class="master-task"><summary>19. 16 simvolluq əlifbanın bir simvolu neçə bitlə kodlaşdırıla bilər?</summary><p>log₂16=4 bit.</p></details>
-        <details class="master-task"><summary>20. 1000 simvolluq mətn 1 simvola 2 bayt ayrılmaqla saxlanılır. Həcmi KB ilə tap.</summary><p>1000×2=2000 bayt; 2000÷1024≈1,953 KB.</p></details>
-      </div>
-      <div class="master-quiz" id="masterQuiz01">
-        <div class="master-quiz-top"><span id="masterQ01Level">Asan</span><span id="masterQ01Progress">1 / 30</span><span id="masterQ01Score">Bal: 0</span></div>
-        <div class="quiz-track"><span id="masterQ01Bar" style="width:3.33%"></span></div>
-        <h4 id="masterQ01Question">Sual yüklənir...</h4>
-        <div class="master-quiz-options" id="masterQ01Options"></div>
-        <div class="master-quiz-feedback" id="masterQ01Feedback" aria-live="polite"></div>
-        <div class="master-quiz-actions"><button type="button" id="masterQ01Next" disabled>Növbəti sual</button><button type="button" id="masterQ01Restart">Yenidən başla</button></div>
-        <div class="master-quiz-result" id="masterQ01Result" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <div class="section-head master-subhead">
-      <div class="section-kicker">Hazırlıq strategiyası</div>
-      <h3>Hansı mövzulara necə hazırlaşacağıq?</h3>
-      <p class="section-desc">Bütün 13 fəsil tədris planında qalır. Office proqramları daha geniş işlənəcək, digər informatika mövzuları isə ayrıca dərslər və müntəzəm qarışıq sınaqlarla möhkəmləndiriləcək.</p>
-    </div>
-    <div class="master-method">
-      <article class="master-method-card">
-        <span class="dim-tag">Tədris prioriteti</span>
-        <h3>Office proqramları – əsas ağırlıq</h3>
-        <div class="master-share"><span class="master-share-office"></span><span class="master-share-other"></span></div>
-        <div class="master-share-legend"><span><i></i>60% – Word, Excel, PowerPoint, Access</span><span><i></i>40% – digər 9 mövzu</span></div>
-        <p class="master-note">Bu bölgü InfoTech-in tədris və məşq materialları üçün təklifidir; DİM-in rəsmi mövzu faiz bölgüsü deyil. Real imtahanda mövzular üzrə sabit sual sayı vəd edilmir.</p>
-      </article>
-      <article class="master-method-card">
-        <span class="dim-tag">İmtahan formatı</span>
-        <h3>25 suallıq informatika sınağı</h3>
-        <ul>
-          <li>20 qapalı tipli və 5 açıq tipli tapşırıq formatına uyğun məşq.</li>
-          <li>Bir düzgün cavab, uyğunluq, düzgün mülahizələrin seçilməsi.</li>
-          <li>Verilmiş interfeys və situasiya əsasında əmri, tabı və ya qrupu müəyyən etmək.</li>
-          <li>Hesablama, düsturun nəticəsini tapma və qısa kodlaşdırılan cavab.</li>
-          <li>Hər cavabdan sonra izah; sonda nəticə və səhvlərin təhlili.</li>
-        </ul>
-      </article>
-      <article class="master-method-card">
-        <span class="dim-tag">Office üzrə dərin məşq</span>
-        <h3>Sadəcə menyu adlarını əzbərləməyəcəyik</h3>
-        <ul>
-          <li>Tab → qrup → əmr ardıcıllığını tanımaq və bir-birindən ayırmaq.</li>
-          <li>Word-də Layout, Page Setup, Paragraph, Arrange, Header &amp; Footer və Review tapşırıqları.</li>
-          <li>Excel-də xana diapazonu, istinadların köçürülməsi, funksiyalar və xəta nəticələri.</li>
-          <li>PowerPoint-də slayd maketləri, şablonlar, animasiya və baxış rejimləri.</li>
-          <li>Access-də cədvəl, sorğu, forma, hesabat və verilənlər tipləri.</li>
-        </ul>
-      </article>
-      <article class="master-method-card">
-        <span class="dim-tag">Digər mövzuların qorunması</span>
-        <h3>Office-dən kənar mövzular da imtahan səviyyəsində</h3>
-        <ul>
-          <li>İnformasiya, kodlaşdırma, ölçü vahidləri və say sistemləri.</li>
-          <li>Hardware, proqram təminatı, Windows və alqoritmlər.</li>
-          <li>Rastr/vektor qrafikası, piksel, dpi, rəng dərinliyi və fayl həcmi.</li>
-          <li>Şəbəkə topologiyaları, qurğular, protokollar və internet xidmətləri.</li>
-          <li>Bu mövzular qarışıq sınaqlarda da müntəzəm təkrarlanacaq.</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="dim-disclaimer"><strong>Proqram uyğunluğu və sual müəllifliyi:</strong> Bu xəritə DİM-in magistraturaya hazırlıq üçün nəşr etdiyi 13 fəsilli informatika vəsaitinə və dərc olunmuş imtahan nümunələrinə əsaslanan tədris planıdır. DİM-in rəsmi proqramı və cari qəbul ili üzrə “Magistr” jurnalının göstərişləri əsas götürüləcək. Saytdakı yeni testlər InfoTech tərəfindən müstəqil hazırlanacaq; rəsmi imtahan sualı kimi təqdim edilməyəcək. Python və HTML magistratura informatika bölməsinin bu hazırlıq xəttinə daxil edilmir.</div>
-  </div>
-</section>
-<section id="civil-prep" data-track-panel="civil-service"><div class="container"><div class="section-head"><div class="section-kicker">DİM · Dövlət qulluğu · İnformasiya texnologiyaları</div><h2>Dövlət qulluğuna hazırlıq</h2><p class="section-desc">Proqram vəzifə qrupuna görə fərqlənir. AB, AC, BA və ya BB qrupunu seçərək uyğun mövzuları öyrən.</p></div><div class="group-picker"><button class="group-btn active" data-civil-group="AB">AB</button><button class="group-btn" data-civil-group="AC">AC</button><button class="group-btn" data-civil-group="BA">BA</button><button class="group-btn" data-civil-group="BB">BB</button></div><div class="civil-summary" id="civilSummary" aria-live="polite"><strong>AB qrupu</strong> — ümumi informatika, alqoritmləşdirmə və tətbiqi proqramlar.</div><div class="dim-topic-grid">
-<details class="dim-topic" open><summary>01 · İnformatika və informasiya</summary><p>İnformatikanın predmeti, informasiya xassələri, verilən-məlumat-bilik, informasiya prosesləri, kodlaşdırma, ASCII/Unicode və ölçü vahidləri.</p></details>
-<details class="dim-topic"><summary>02 · Kompüter və texniki təminat</summary><p>Kompüter arxitekturası, əsas qurğular, yaddaş, periferiya və texniki xarakteristikalar.</p></details>
-<details class="dim-topic" data-algorithm-topic><summary>03 · Alqoritmləşdirmə</summary><p>Alqoritm xassələri, təsvir üsulları, xətti, budaqlanan və dövri strukturlar. Rəsmi proqramda AB və AC qrupları üçün göstərilir.</p></details>
-<details class="dim-topic"><summary>04 · Proqram təminatı və əməliyyat sistemləri</summary><p>Sistem, tətbiqi və instrumental proqramlar, viruslar, antiviruslar, arxivləşdirmə, fayllar və əməliyyat sistemləri.</p></details>
-<details class="dim-topic"><summary>05 · Windows 11</summary><p>Start, Taskbar, File Explorer, fayl və qovluqlar, axtarış, pəncərələr, Clipboard və Settings.</p></details>
-<details class="dim-topic"><summary>06 · Microsoft Word 2019</summary><p>Mətn redaktəsi, formatlaşdırma, səhifə tərtibatı, üslublar, cədvəllər və sənədlər.</p></details>
-<details class="dim-topic"><summary>07 · Microsoft Excel 2019</summary><p>Düsturlar, xanaların ünvanlanması, statistik və məntiqi funksiyalar, verilənlərin formatlaşdırılması və diaqramlar.</p></details>
-<details class="dim-topic"><summary>08 · PowerPoint və Access</summary><p>Təqdimatlar, slayd tərtibatı, verilənlər bazasının strukturu, cədvəllər və Access əməliyyatları.</p></details>
-<details class="dim-topic"><summary>09 · Şəbəkələr, internet və informasiya təhlükəsizliyi</summary><p>Şəbəkələr, internet xidmətləri, brauzerlər, elektron poçt və informasiya təhlükəsizliyi.</p></details></div><div class="dim-disclaimer"><strong>Rəsmi mənbə:</strong> DİM-in 30.09.2026 tarixli “İnformasiya texnologiyaları üzrə proqram” sənədi. Mövzuların qrup üzrə tam bölgüsü rəsmi PDF cədvəlindən yoxlanmalıdır.</div><p><a class="card-link" href="https://www.exidmet.dim.gov.az/dqq/docs/program/informatika_30092026.pdf" target="_blank" rel="noopener">DİM-in rəsmi dövlət qulluğu proqramını aç ↗</a></p></div></section>
-    <section id="lessons" data-track-panel="it-academy">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">InfoTech Academy · Tədris platforması</div>
-          <h2>Bilikdən bacarığa: sistemli öyrənmə</h2>
-          <p class="section-desc">Məktəb səviyyəsində rəqəmsal savadlılıqdan peşəkar İT istiqamətlərinə qədər. Kursu seç, mövzuları ardıcıllıqla öyrən, tapşırıqları yerinə yetir və nəticəni özün yoxla.</p>
-        </div>
-        <div class="academy-intro">
-          <div class="academy-point"><strong>01 · Anla</strong><span>Anlaşılan nəzəri izahlar, terminlər və real nümunələr.</span></div>
-          <div class="academy-point"><strong>02 · Tətbiq et</strong><span>Addım-addım praktiki çalışmalar və mini layihələr.</span></div>
-          <div class="academy-point"><strong>03 · Yoxla</strong><span>Mövzu sonu sualları və özünüqiymətləndirmə.</span></div>
-        </div>
-        <div class="course-grid">
-          <article class="course-card">
-            <div class="course-top"><div class="course-icon">💻</div><span class="course-level">Başlanğıc</span></div>
-            <h3>İnformatika və rəqəmsal savadlılıq</h3>
-            <p>Kompüterin necə işlədiyini, məlumatın necə təqdim və emal olunduğunu, rəqəmsal mühitdə təhlükəsiz davranmağı öyrən.</p>
-            <div class="course-facts"><span>3 modul</span><span>Məktəblilər və yeni başlayanlar</span><span>Nəzəriyyə + çalışma</span></div>
-            <details><summary>Kurs proqramı və tapşırıqlar</summary><div class="course-content">
-              <h4>Modul 1. Kompüterin quruluşu</h4><ul><li>CPU, RAM, SSD/HDD və ana platanın funksiyaları.</li><li>Giriş, çıxış və həm giriş, həm çıxış qurğuları.</li><li>Əməliyyat sistemi ilə tətbiqi proqramın fərqi.</li></ul>
-              <h4>Modul 2. İnformasiya və fayllar</h4><ul><li>Bit, bayt, KB, MB, GB anlayışları.</li><li>Fayl, qovluq, genişlənmə və fayl yolları.</li><li>İkilik say sistemi və sadə çevirmələr.</li></ul>
+        <details class="master-task"><summary>10. 250 simvol 8 bitlə kodlaşdırılıb. Həcmi bitlə və baytla tap.</summary><p>250×8=2000 bit; 2      <h4>Modul 2. İnformasiya və fayllar</h4><ul><li>Bit, bayt, KB, MB, GB anlayışları.</li><li>Fayl, qovluq, genişlənmə və fayl yolları.</li><li>İkilik say sistemi və sadə çevirmələr.</li></ul>
               <h4>Modul 3. Alqoritmik düşüncə</h4><ul><li>Alqoritmin xassələri və təqdimetmə üsulları.</li><li>Xətti, budaqlanan və dövri strukturlar.</li><li>Gündəlik bir işi addımlara bölmək.</li></ul>
               <div class="course-outcome"><strong>Praktiki tapşırıq:</strong> Kompüterin əsas komponentlərini cədvəldə göstər, hər birinin funksiyasını yaz və faylları mövzuya uyğun qovluq strukturunda təşkil et.</div>
               <h4>Özünü yoxla</h4><ol><li>RAM və SSD arasında əsas fərq nədir?</li><li>Printer giriş, yoxsa çıxış qurğusudur?</li><li>Alqoritmdə şərt hansı məqsədlə istifadə olunur?</li></ol>
