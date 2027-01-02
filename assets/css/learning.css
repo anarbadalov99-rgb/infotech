@@ -983,3 +983,29 @@
 .office-command-suite .office-recognition-feedback.bad{
   color:#b91c1c !important;
 }
+
+/* Contrast fix: dropdowns inside light recognition/exam panels must use dark text.
+   The surrounding dark lesson theme can otherwise leak pale text into white controls. */
+.win-explorer-quiz-grid select,
+.recognition-grid select,
+.algorithm-exam-shapes select,
+.graphics-exam-grid select{
+  color:#172033 !important;
+  background-color:#ffffff !important;
+  border-color:#94a3b8;
+  color-scheme:light;
+}
+.win-explorer-quiz-grid select option,
+.recognition-grid select option,
+.algorithm-exam-shapes select option,
+.graphics-exam-grid select option{
+  color:#172033 !important;
+  background-color:#ffffff !important;
+}
+.win-explorer-quiz-grid select:focus-visible,
+.recognition-grid select:focus-visible,
+.algorithm-exam-shapes select:focus-visible,
+.graphics-exam-grid select:focus-visible{
+  outline:3px solid #38bdf8;
+  outline-offset:2px;
+}
