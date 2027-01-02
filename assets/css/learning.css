@@ -613,3 +613,17 @@
 .hardware-dim-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hardware-dim-actions .secondary{background:transparent;border:1px solid rgba(102,184,224,.3)}
 .hardware-dim-result{font-weight:800;color:#a9dff7;margin-top:10px}
 @media(max-width:560px){.hardware-dim-options{grid-template-columns:1fr}}
+
+/* Magistratura topic 07: algorithm visuals and simulators */
+.algo-visual-card{margin:24px 0;padding:22px;border:1px solid rgba(77,177,255,.25);border-radius:18px;background:linear-gradient(145deg,rgba(18,43,76,.78),rgba(8,20,39,.92));color:var(--text,#eaf3ff)}
+.algo-visual-card h4{margin:8px 0}.algo-visual-card>p{color:var(--muted,#a9bdd5);line-height:1.65}
+.algo-symbol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.algo-symbol{display:flex;min-height:118px;align-items:center;justify-content:center;gap:12px;flex-direction:column;padding:12px;border:1px solid rgba(127,177,226,.22);border-radius:13px;background:rgba(255,255,255,.035);color:inherit;cursor:pointer}
+.algo-symbol.selected{border-color:#42c8ff;background:rgba(36,157,220,.14)}
+.algo-oval,.algo-rect,.algo-para,.algo-diamond{display:flex;align-items:center;justify-content:center;min-width:112px;min-height:38px;padding:6px 12px;border:2px solid #57c8f4;color:#eafaff;background:rgba(38,153,205,.12);font-weight:700;font-size:13px}
+.algo-oval{border-radius:30px}.algo-rect{border-radius:3px}.algo-para{transform:skew(-14deg);border-radius:2px}.algo-diamond{transform:rotate(45deg);min-width:76px;min-height:76px;margin:8px}.algo-diamond{font-size:11px}
+.algo-symbol-feedback{padding:12px 14px;border-radius:10px;background:rgba(55,145,205,.12);min-height:46px}
+.algo-flow-example{margin-top:18px;padding:16px;border-radius:12px;background:rgba(0,0,0,.15)}.algo-flow-line{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}.algo-flow-line i{color:#6bcfff;font-size:20px;font-style:normal}
+.algo-sim-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.algo-sim-controls label{font-weight:600}.algo-sim-controls select,.algo-sim-controls input{max-width:190px;padding:9px 11px;border:1px solid rgba(130,180,225,.35);border-radius:9px;background:#10243d;color:#eef7ff}
+.algo-trace{display:grid;gap:7px;margin-top:16px}.algo-trace-step{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.045);line-height:1.5}.algo-trace-step span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:rgba(58,181,235,.2);color:#8cddff;font-weight:700;font-size:12px}.algo-sim-note{font-size:13px}.algo-symbol-feedback.correct{border:1px solid #39b982}
+@media(max-width:700px){.algo-symbol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.algo-flow-line{flex-direction:column}.algo-sim-controls{align-items:stretch}.algo-sim-controls select,.algo-sim-controls input{max-width:none;width:100%}}
