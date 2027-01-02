@@ -525,3 +525,42 @@ document.getElementById('checkAdLifecycleEvidence').addEventListener('click',()=
  if(/password\s*[:=]|parol\s*[:=]|mfa\s*[:=]/i.test(note)){out.textContent='Qeyddə parol və ya MFA kodu ola bilər. Həssas məlumatı çıxar və yenidən yoxla.';return;}
  out.textContent='Qeyd ilkin yoxlamadan keçdi. Bu səhifə məlumatı serverə göndərmir; təşkilatın təsdiqlənmiş ticket sistemində saxla.';
 });
+
+/* AD group strategy, OU delegation and RBAC lab. Commands are examples only. */
+const adRbacStages={
+ design:{guide:'İş rolunu, tələb olunan tapşırıqları, resursu və sərhədi yaz. Məsələn Helpdesk L1 yalnız SOC-Lab OU-da test istifadəçilərinin parolunu sıfırlaya və kilidini aça bilər. Domain Admin hüququ tələb olunmur.',command:'Rol: Helpdesk-L1\nTapşırıqlar: test user password reset + unlock\nScope: OU=SOC-Lab,DC=techcompany,DC=local\nResurs icazəsi: ayrıca DL qrup\nTəsdiq: ticket + resurs sahibi + rollback planı',hint:'İcazəni rol və resurs əsasında dizayn et; şəxsin özünə birbaşa geniş icazə vermə.'},
+ groups:{guide:'Global Security group istifadəçiləri rol üzrə birləşdirir. Domain Local Security group isə konkret resurs və ya OU üzərində icazə daşıyır. Qrup adlarını standartlaşdır və qrupun scope/type dəyərlərini yoxla.',command:'Import-Module ActiveDirectory\n$OU = "OU=SOC-Lab,DC=techcompany,DC=local"\nNew-ADGroup -Name "GG-Helpdesk-L1" -SamAccountName "GG-Helpdesk-L1" -GroupScope Global -GroupCategory Security -Path $OU\nNew-ADGroup -Name "DL-SOC-User-Reset" -SamAccountName "DL-SOC-User-Reset" -GroupScope DomainLocal -GroupCategory Security -Path $OU\nNew-ADGroup -Name "DL-SOC-OU-Delegation" -SamAccountName "DL-SOC-OU-Delegation" -GroupScope DomainLocal -GroupCategory Security -Path $OU\nGet-ADGroup "GG-Helpdesk-L1","DL-SOC-User-Reset","DL-SOC-OU-Delegation" -Properties GroupScope,GroupCategory | Select-Object Name,GroupScope,GroupCategory',hint:'Audit: 4727 — global security group yaradıldı; 4731 — domain local security group yaradıldı.'},
+ membership:{guide:'AGDLP zənciri: istifadəçi hesabı → Global rol qrupu → Domain Local resurs qrupu → resurs icazəsi. İstifadəçini birbaşa resurs ACL-inə əlavə etmə. Nümunə hesab və qrup adlarını mövcud test obyektlərinə uyğunlaşdır.',command:'Import-Module ActiveDirectory\nAdd-ADGroupMember -Identity "GG-Helpdesk-L1" -Members "test.user"\nAdd-ADGroupMember -Identity "DL-SOC-User-Reset" -Members "GG-Helpdesk-L1"\nAdd-ADGroupMember -Identity "DL-SOC-OU-Delegation" -Members "GG-Helpdesk-L1"\nGet-ADGroupMember "DL-SOC-User-Reset" -Recursive | Select-Object Name,SamAccountName\nGet-ADGroupMember "DL-SOC-OU-Delegation" -Recursive | Select-Object Name,SamAccountName',hint:'Audit: global qrup üzvlüyü üçün 4728/4729; domain local qrup üçün 4732/4733. Qrup scope-unu hadisə ilə tutuşdur.'},
+ delegate:{guide:'AD Users and Computers aç → SOC-Lab OU üzərində sağ klik → Delegate Control → DL-SOC-OU-Delegation qrupunu seç → yalnız tələb olunan, məhdud tapşırıqları seç. Mümkündürsə yalnız “Reset user passwords and force password change at next logon” və “Read/Write lockoutTime” kimi zəruri hüquqları ayırd et. Wizard-da seçimlər Windows/RSAT versiyasına görə fərqlənə bilər.',command:'# GUI: dsa.msc → SOC-Lab OU → Delegate Control\n# Delegation group: TECHCOMPANY\\DL-SOC-OU-Delegation\n# Yalnız tələb olunan tapşırıqları seç; Full Control seçmə.\n# Sonra icazələri oxu (dəyişiklik etmir):\ndsacls "OU=SOC-Lab,DC=techcompany,DC=local"',hint:'OU ACL dəyişiklikləri üçün Directory Service Changes audit siyasəti və uyğun SACL tələb oluna bilər. 5136/5137 kimi hadisələr konfiqurasiyadan asılıdır.'},
+ verify:{guide:'Qrupun scope/type, recursive üzvlük və OU ACL nəticəsini yoxla. Test istifadəçisi ilə yalnız nəzərdə tutulan əməliyyatı sına; başqa OU və imtiyazlı hesab üzərində əməliyyatın rədd edildiyini də təsdiqlə.',command:'Get-ADGroup "GG-Helpdesk-L1","DL-SOC-User-Reset","DL-SOC-OU-Delegation" -Properties GroupScope,GroupCategory | Format-Table Name,GroupScope,GroupCategory\nGet-ADGroupMember "DL-SOC-User-Reset" -Recursive | Format-Table Name,SamAccountName\ndsacls "OU=SOC-Lab,DC=techcompany,DC=local"\n# Test hesabı ilə icazəli və icazəsiz əməliyyatları ayrıca yoxla.',hint:'Əsas sübut: gözlənilən qrup zənciri, OU ACL və test hesabının icazəli/icazəsiz əməliyyat nəticəsi.'},
+ audit:{guide:'Dəyişiklikdən əvvəl və sonra qrup üzvlüyünü, ACL-i və hadisə jurnalını müqayisə et. Subject, Target, qrup adı, üzv, vaxt və ticket nömrəsini sənədləşdir.',command:'$ids = 4727,4728,4729,4731,4732,4733,4754,4756,4757,5136,5137\nGet-WinEvent -FilterHashtable @{LogName="Security";Id=$ids;StartTime=(Get-Date).AddDays(-1)} -MaxEvents 100 | Select-Object TimeCreated,Id,MachineName,Message | Format-List\n# Audit siyasətinin aktivliyini ayrıca yoxla: auditpol /get /category:*',hint:'Global group: 4727/4728/4729; Domain Local: 4731/4732/4733; Universal: 4754/4756/4757. OU obyekt dəyişiklikləri 5136/5137 üçün Directory Service Changes audit tələb oluna bilər.'}
+};
+const adRbacStage=document.getElementById('adRbacStage');
+function renderAdRbacStage(){
+ const item=adRbacStages[adRbacStage.value];
+ document.getElementById('adRbacGuide').textContent=item.guide;
+ document.getElementById('adRbacCommand').textContent=item.command;
+ document.getElementById('adRbacCopyStatus').textContent='Nümunələri əvvəlcə öz OU və qrup adlarına uyğunlaşdır.';
+}
+adRbacStage.addEventListener('change',renderAdRbacStage);
+renderAdRbacStage();
+document.getElementById('copyAdRbacCommand').addEventListener('click',()=>{
+ const value=document.getElementById('adRbacCommand').textContent;
+ const status=document.getElementById('adRbacCopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Nümunələr kopyalandı. Qrup və OU adlarını yoxla; ACL əməliyyatlarını yalnız təsdiqlənmiş testdə apar.';}).catch(()=>{status.textContent='Kopyalama alınmadı; mətni əl ilə seçib kopyala.';});
+ }else{status.textContent='Brauzer kopyalama API-sini dəstəkləmir; mətni əl ilə seçib kopyala.';}
+});
+document.getElementById('checkAdRbacDecision').addEventListener('click',()=>{
+ const v=document.getElementById('adRbacDecision').value;
+ const out=document.getElementById('adRbacDecisionFeedback');
+ if(!v){out.textContent='Əvvəlcə yanaşma seç.';return;}
+ out.textContent=v==='delegate'?'Düzgündür. Ayrıca rol qrupu, məhdud OU scope-u, minimum hüquqlar və testlə təsdiq Least Privilege prinsipinə uyğundur.':'Bu yanaşma həddindən artıq səlahiyyət yaradır və Least Privilege prinsipini pozur. Helpdesk üçün məhdud delegasiya seç.';
+});
+document.getElementById('checkAdRbacEvidence').addEventListener('click',()=>{
+ const note=document.getElementById('adRbacEvidence').value.trim();
+ const out=document.getElementById('adRbacEvidenceFeedback');
+ if(note.length<25){out.textContent='Qeydi genişləndir: rol, Global group, Domain Local group, resurs, scope, təsdiq və yoxlama nəticəsi.';return;}
+ if(/password\s*[:=]|parol\s*[:=]|mfa\s*[:=]/i.test(note)){out.textContent='Həssas məlumat ola bilər. Parol və MFA kodunu çıxar.';return;}
+ out.textContent='Qeyd ilkin yoxlamadan keçdi. Bu səhifə məlumatı serverə göndərmir; təsdiqlənmiş ticket sistemində saxla.';
+});
