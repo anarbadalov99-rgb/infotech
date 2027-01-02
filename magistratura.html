@@ -249,6 +249,16 @@
 <div class="access-match-row"><label for="access-match-form">Forms</label><select id="access-match-form"><option value="">Funksiya seç</option><option value="a">Verilənləri seçir və emal edir</option><option value="b">Verilənləri cədvəldə saxlayır</option><option value="c">Verilənlərin daxil edilməsi və baxışı üçün interfeys yaradır</option></select></div>
 <button type="button" id="access-match-check">Uyğunluğu yoxla</button><p id="access-match-result" aria-live="polite">Hər obyekt üçün uyğun funksiyanı seç.</p></section><span class="access-course-kicker">DİM formatında mövzu yoxlaması</span><h4>Access 2019 — 10 suallıq test</h4><div class="access-quiz-progress"><span id="access-quiz-progress"></span></div><p id="access-quiz-count">Sual 1 / 10</p><div id="access-quiz-question"></div><div id="access-quiz-options" class="access-quiz-options"></div><p id="access-quiz-feedback" aria-live="polite"></p><div class="access-quiz-controls"><button type="button" id="access-quiz-next" disabled>Növbəti sual</button><button type="button" id="access-quiz-restart" hidden>Yenidən başla</button></div><p id="access-quiz-score"></p></section>
 </div></details>
+
+<section class="office-recognition-suite" id="office-recognition-suite">
+ <div class="office-recognition-head"><span class="dim-tag">DİM tipli vizual tanıma · Office 2019</span><h3>Office proqramlarında nömrələnmiş elementləri tanı</h3><p>Aşağıdakı sxemlər real proqram ekranının sadələşdirilmiş tədris təsviridir. Nömrələnmiş hissənin funksiyasını seç. Hər düzgün cavab 1 baldır.</p></div>
+ <div class="office-recognition-grid">
+  <article class="office-recognition-card" data-office-exam="word"><h4>01 · Microsoft Word</h4><div class="office-mini-ui word-mini"><div class="mini-title">Document1 — Word</div><div class="mini-ribbon"><span>1 · File / Home / Insert</span><span>2 · Font / Paragraph / Styles</span></div><div class="mini-page"><span>3</span><i></i><i></i><i></i></div><div class="mini-status">4 · Page 1 · Words · Zoom</div></div><label for="officeWordQ">3 nömrəli sahə nə üçündür?</label><select id="officeWordQ"><option value="">Cavabı seç</option><option value="a">Sənəd mətninin daxil edilməsi və redaktəsi</option><option value="b">Səhifələrin çap növbəsini idarə etmək</option><option value="c">Proqramın dilini dəyişmək</option></select><button type="button" data-office-check="word">Yoxla</button><p class="office-recognition-feedback" id="officeWordFeedback" aria-live="polite">Cavabını seç və yoxla.</p></article>
+  <article class="office-recognition-card" data-office-exam="excel"><h4>02 · Microsoft Excel</h4><div class="office-mini-ui excel-mini"><div class="mini-name">1 · B3</div><div class="mini-formula">2 · =SUM(B1:B2)</div><div class="mini-sheet"><span> A　 B　 C</span><b>1　10　20</b><b>2　15　25</b><b>3　25　45</b></div><div class="mini-status">3 · Sheet1　　100%</div></div><label for="officeExcelQ">2 nömrəli sahə hansı məlumatı göstərir?</label><select id="officeExcelQ"><option value="">Cavabı seç</option><option value="a">Aktiv xananın ünvanını</option><option value="b">Aktiv xananın məzmununu və ya düsturunu</option><option value="c">İş vərəqinin adını</option></select><button type="button" data-office-check="excel">Yoxla</button><p class="office-recognition-feedback" id="officeExcelFeedback" aria-live="polite">Cavabını seç və yoxla.</p></article>
+  <article class="office-recognition-card" data-office-exam="powerpoint"><h4>03 · Microsoft PowerPoint</h4><div class="office-mini-ui ppt-mini"><div class="mini-ppt-ribbon">1 · Home　Insert　Design　Transitions</div><div class="mini-ppt-body"><div class="mini-thumbs">2 · 1<br/>　 2<br/>　 3</div><div class="mini-slide"><b>3</b><i></i><i></i></div></div><div class="mini-status">4 · Notes　　Slide 1 of 3</div></div><label for="officePptQ">2 nömrəli sahənin əsas funksiyası nədir?</label><select id="officePptQ"><option value="">Cavabı seç</option><option value="a">Slaydların kiçik miniatürlərini göstərmək və sıralamaq</option><option value="b">Seçilmiş slayda animasiya vermək</option><option value="c">Təqdimatı çap etmək</option></select><button type="button" data-office-check="powerpoint">Yoxla</button><p class="office-recognition-feedback" id="officePptFeedback" aria-live="polite">Cavabını seç və yoxla.</p></article>
+  <article class="office-recognition-card" data-office-exam="access"><h4>04 · Microsoft Access</h4><div class="office-mini-ui access-mini"><div class="mini-access-nav">1 · Tables<br/>　 Queries<br/>　 Forms</div><div class="mini-access-grid"><div>2 · Sahə adları</div><b>ID　Ad　Qrup</b><span>1　Aysel　A</span><span>2　Murad　B</span><span>3　Leyla　A</span></div></div><label for="officeAccessQ">2 nömrəli sahə nəyi göstərir?</label><select id="officeAccessQ"><option value="">Cavabı seç</option><option value="a">Verilənlər bazasının naviqasiya obyektlərini</option><option value="b">Cədvəlin sahə adlarını və yazılarını</option><option value="c">Sorğunun SQL kodunu</option></select><button type="button" data-office-check="access">Yoxla</button><p class="office-recognition-feedback" id="officeAccessFeedback" aria-live="polite">Cavabını seç və yoxla.</p></article>
+ </div><div class="office-recognition-total"><b id="officeRecognitionScore">Nəticə: 0 / 4</b><button type="button" id="officeRecognitionReset">Yenidən başla</button></div>
+</section>
 <details id="master-topic-05-plan" class="dim-topic master-topic">
 <summary>05 · İnformatika və onun əsas anlayışları <span class="lesson-ready status-ready">2 geniş dərs · izahlı praktika</span></summary>
 <ul><li>İnformatikanın predmeti, informasiya, verilən və bilik anlayışları.</li><li>İnformasiya xassələri, prosesləri, təqdimetmə formaları və təhlükəsizlik.</li><li>İnformasiyanın kodlaşdırılması, ölçü vahidləri, mətn və ədədi verilənlərin həcmi.</li><li>Mövqeli və mövqesiz say sistemləri, əsaslar və say sistemləri arasında çevirmələr.</li></ul>
@@ -2286,5 +2296,28 @@ b.addEventListener("click",()=>{r.textContent=map[s.value]?s.options[s.selectedI
 </script>
 <script>
 (function(){const root=document.getElementById("gfx-type-visual");if(!root)return;root.querySelectorAll("[data-gfx-mode]").forEach(b=>b.addEventListener("click",()=>{const exam=b.dataset.gfxMode==="exam";root.classList.toggle("exam-mode",exam);root.querySelector(".graphics-exam").hidden=!exam;root.querySelectorAll("[data-gfx-mode]").forEach(x=>x.classList.toggle("active",x===b));}));document.getElementById("graphics-exam-check")?.addEventListener("click",()=>{const key={1:"raster",2:"vector",3:"fractal"},a=[...root.querySelectorAll("[data-gfx-answer]")],empty=a.some(x=>!x.value),score=a.filter(x=>x.value===key[x.dataset.gfxAnswer]).length;document.getElementById("graphics-exam-result").textContent=empty?"Bütün cavabları seç.":`Nəticə: ${score}/3. ${score===3?"Əla!":"Nümunələrin quruluşuna diqqət et və yenidən yoxla."}`;});})();
+</script>
+
+<script>
+(function(){
+ const answers={word:"a",excel:"b",powerpoint:"a",access:"b"};
+ const ids={word:"officeWordQ",excel:"officeExcelQ",powerpoint:"officePptQ",access:"officeAccessQ"};
+ const feedback={word:"officeWordFeedback",excel:"officeExcelFeedback",powerpoint:"officePptFeedback",access:"officeAccessFeedback"};
+ const labels={word:"Sənəd sahəsi mətnin daxil edilməsi və redaktəsi üçündür.",excel:"Formula sətri aktiv xananın məzmununu və ya düsturunu göstərir.",powerpoint:"Slayd miniatürləri slaydlar arasında keçməyə və onların ardıcıllığını dəyişməyə imkan verir.",access:"Cədvəl görünüşündə sütun başlıqları sahələri, sətirlər isə yazıları göstərir."};
+ const done={};let score=0;
+ function render(){document.getElementById("officeRecognitionScore").textContent="Nəticə: "+score+" / 4";}
+ document.querySelectorAll("[data-office-check]").forEach(button=>button.addEventListener("click",()=>{
+  const key=button.dataset.officeCheck,choice=document.getElementById(ids[key]).value,out=document.getElementById(feedback[key]);
+  if(!choice){out.textContent="Əvvəlcə cavab variantını seç.";out.className="office-recognition-feedback";return;}
+  if(done[key]){out.textContent="Bu sual artıq yoxlanılıb. Yenidən başlamaq üçün ümumi düymədən istifadə et.";return;}
+  done[key]=true;const ok=choice===answers[key];if(ok)score++;
+  out.textContent=(ok?"Düzgün cavab. ":"Düzgün deyil. ")+labels[key];out.className="office-recognition-feedback "+(ok?"good":"bad");
+  button.disabled=true;document.getElementById(ids[key]).disabled=true;render();
+ }));
+ document.getElementById("officeRecognitionReset").addEventListener("click",()=>{
+  score=0;Object.keys(done).forEach(k=>delete done[k]);
+  Object.keys(ids).forEach(k=>{document.getElementById(ids[k]).value="";document.getElementById(ids[k]).disabled=false;document.getElementById(feedback[k]).textContent="Cavabını seç və yoxla.";document.getElementById(feedback[k]).className="office-recognition-feedback";document.querySelector('[data-office-check="'+k+'"]').disabled=false;});render();
+ });render();
+})();
 </script>
 </body></html>
