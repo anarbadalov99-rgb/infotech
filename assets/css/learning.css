@@ -889,3 +889,6 @@
 @keyframes pptFade{0%{opacity:.1}100%{opacity:1}}@keyframes pptPush{0%{transform:translateX(45px);opacity:.3}100%{transform:translateX(0);opacity:1}}@keyframes pptWipe{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
 .access-sim-fields{display:flex;flex-wrap:wrap;gap:12px}.access-sim-fields label{font-weight:500}.access-sim-result{overflow-x:auto;margin-top:10px}.access-sim-result table{width:100%;border-collapse:collapse}.access-sim-result th,.access-sim-result td{padding:7px;border:1px solid var(--line,#cbd5e1);text-align:left}
 @media(max-width:700px){.office-simulation-grid{grid-template-columns:1fr}}
+
+/* Office advanced DİM practice */
+.office-advanced-card>button,.office-advanced-score button{margin-top:10px;padding:8px 14px;border:0;border-radius:8px;background:var(--accent,#2563eb);color:#fff;font-weight:650;cursor:pointer}.office-advanced-card>p[aria-live],.office-advanced-score{margin-top:12px}.office-advanced-score{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border-top:1px solid var(--line,#dbe3ef)}.office-advanced-card select{margin-top:4px}.office-advanced-card .good{color:#15803d;font-weight:650}@media(max-width:520px){.office-advanced-score{align-items:flex-start;flex-direction:column}}
