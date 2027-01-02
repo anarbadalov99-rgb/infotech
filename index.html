@@ -2161,7 +2161,214 @@ b ← temp</code></pre>
 <details class="master-task"><summary>20. Dövrün əvvəlində şərt yoxlanılır və ilk yoxlamada yanlış alınır. Gövdə neçə dəfə icra olunur?</summary><p><strong>Cavab:</strong> 0 dəfə. Bu, ön şərtli dövrün xüsusiyyətidir.</p></details>
 </section></details>
 </details>
-<details class="dim-topic master-topic"><summary>08 · Proqram təminatı və onun təsnifatı <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Sistem, tətbiqi və instrumental proqram təminatı.</li><li>Translyatorlar, kompilyator və interpretator.</li><li>Proqramların quraşdırılması, lisenziyalar və utilitlər.</li></ul></details>
+<details class="dim-topic master-topic"><summary>08 · Proqram təminatı və onun təsnifatı <span class="lesson-ready">4 dərs hazırdır</span></summary>
+<p class="master-intro">Bu mövzu InfoTech-in öyrənmə ardıcıllığında 08-ci, DİM-in magistratura vəsaitində isə 4-cü mövzuya uyğundur. Proqram təminatı kompüterin aparat resurslarından istifadə etməklə istifadəçi və sistem tapşırıqlarını yerinə yetirən proqramlar, verilənlər və əlaqəli vasitələr toplusudur. Mövzu sistem, tətbiqi və instrumental proqram təminatını, proqramlaşdırma vasitələrini, zərərli proqramları, antivirusları, lisenziyaları və verilənlərin sıxlaşdırılmasını əhatə edir.</p>
+<ul><li>Sistem, tətbiqi və instrumental proqram təminatının təyinatı və təsnifatı.</li><li>Proqramlaşdırma dilləri, translyatorlar, kompilyator, interpretator və sazlama vasitələri.</li><li>Kompüter virusları, zərərli proqramların növləri, antivirus müdafiəsi.</li><li>Arxivləşdirmə, sıxlaşdırma, lisenziyalaşdırma və proqram təminatından qanuni istifadə.</li></ul>
+<details class="master-lesson" id="master-lesson-08-01"><summary>Dərs 08.1 — Proqram təminatı anlayışı və əsas təsnifat</summary>
+<section class="master-lesson-body">
+<h4>1. Proqram təminatı nədir?</h4>
+<p><strong>Proqram təminatı (Software)</strong> kompüterin müəyyən tapşırıqları yerinə yetirməsini təmin edən proqramlar və onlarla əlaqəli komponentlər toplusudur. Aparat təminatı (Hardware) fiziki qurğulardır; proqram təminatı isə həmin qurğuların necə işləyəcəyini və hansı əməliyyatları yerinə yetirəcəyini müəyyən edir.</p>
+<p>Proqram və aparat təminatı bir-birindən asılıdır: proqram prosessor, yaddaş və giriş-çıxış qurğularından istifadə edir; aparat qurğuları isə proqram əmrləri əsasında işləyir. Məsələn, mətn redaktoru istifadəçi sənəd hazırlayarkən prosessor, operativ yaddaş, ekran və disk resurslarından istifadə edir.</p>
+<h4>2. Proqram təminatının əsas qrupları</h4>
+<table class="master-table"><thead><tr><th>Qrup</th><th>Təyinatı</th><th>Nümunələr</th></tr></thead><tbody>
+<tr><td><strong>Sistem proqram təminatı</strong></td><td>Kompüterin aparat resurslarını idarə edir, sistemin işləməsini və digər proqramların icrasını təmin edir.</td><td>Əməliyyat sistemləri, qurğu drayverləri, utilitlər, antiviruslar, arxivatorlar, diaqnostika vasitələri.</td></tr>
+<tr><td><strong>Tətbiqi proqram təminatı</strong></td><td>İstifadəçinin konkret iş və gündəlik tapşırıqlarını yerinə yetirir.</td><td>Word, Excel, PowerPoint, Access, brauzer, qrafik redaktor, mühasibat və CAD proqramları.</td></tr>
+<tr><td><strong>İnstrumental proqram təminatı</strong></td><td>Yeni proqramların yaradılması, yoxlanması, sazlanması və müşayiəti üçün vasitələr verir.</td><td>Proqramlaşdırma dilləri, IDE-lər, kompilyatorlar, interpretatorlar, sazlayıcılar, kod redaktorları.</td></tr>
+</tbody></table>
+<p><strong>Yadda saxla:</strong> sistem proqramı kompüterin işləməsinə xidmət edir; tətbiqi proqram istifadəçinin məsələsini həll edir; instrumental vasitə proqramçının proqram yaratmasına kömək edir. Eyni məhsulun tərkibində bir neçə funksional komponent ola bilər, ona görə təsnifat proqramın adına deyil, konkret funksiyasına görə aparılır.</p>
+<h4>3. Sistem proqram təminatının elementləri</h4>
+<ul><li><strong>Əməliyyat sistemi:</strong> prosessor vaxtını, yaddaşı, faylları, qurğuları və istifadəçi proseslərini idarə edir.</li><li><strong>Drayver:</strong> əməliyyat sistemi ilə konkret qurğu arasında qarşılıqlı əlaqəni təmin edən proqramdır. Məsələn, printer drayveri çap qurğusunun imkanlarından istifadə etməyə kömək edir.</li><li><strong>Utilit (xidməti proqram):</strong> sistemə qulluq, diaqnostika, optimallaşdırma, ehtiyat nüsxə, disk və fayl əməliyyatları kimi köməkçi işləri yerinə yetirir.</li><li><strong>Arxivator:</strong> faylları arxivə yığır və ya arxivdən çıxarır; bir çox formatda sıxlaşdırma da aparır.</li><li><strong>Antivirus və təhlükəsizlik vasitələri:</strong> zərərli proqramları aşkarlamaq, bloklamaq və aradan qaldırmaq üçün istifadə olunur.</li><li><strong>Əməliyyat örtüyü:</strong> əməliyyat sisteminin əmrlərinə və funksiyalarına istifadəçi üçün daha rahat interfeys təqdim edən vasitədir.</li></ul>
+<h4>4. Tətbiqi proqram təminatının təsnifatı</h4>
+<table class="master-table"><thead><tr><th>Növ</th><th>Funksiya</th><th>Nümunə</th></tr></thead><tbody>
+<tr><td>Ümumi təyinatlı</td><td>Geniş istifadəçi qrupunun tipik tapşırıqlarını həll edir.</td><td>Mətn prosessoru, cədvəl prosessoru, təqdimat proqramı, brauzer.</td></tr>
+<tr><td>Xüsusi təyinatlı</td><td>Müəyyən sahənin konkret iş proseslərini avtomatlaşdırır.</td><td>Mühasibat, anbar uçotu, xəstəxana idarəetməsi, tədris sistemləri.</td></tr>
+<tr><td>Peşəkar / ixtisaslaşdırılmış</td><td>Mürəkkəb peşəkar layihələndirmə və analiz işlərini yerinə yetirir.</td><td>CAD/CAE, video montaj, 3D modelləşdirmə, statistik analiz.</td></tr>
+</tbody></table>
+<p>Tətbiqi proqramlar müstəqil işləyə və ya bir paketdə birləşdirilə bilər. Ofis paketi mətn, cədvəl, təqdimat və digər sənədlərlə işləyən proqramları bir araya gətirir.</p>
+<h4>5. İnstrumental vasitələr və proqramlaşdırma mühiti</h4>
+<p>Proqramlaşdırma mühiti kodun yazılması, tərcümə olunması, icrası və yoxlanması üçün alətlər təqdim edir. <strong>IDE (Integrated Development Environment)</strong> adətən kod redaktoru, layihə idarəetməsi, kompilyator/interpretator inteqrasiyası və sazlama alətlərini vahid mühitdə birləşdirir.</p>
+<ul><li><strong>Kod redaktoru:</strong> proqram mətninin yazılması və redaktəsi.</li><li><strong>Kompilyator:</strong> mənbə kodunu başqa formaya, çox vaxt maşın koduna və ya aralıq koda çevirir.</li><li><strong>Interpretator:</strong> proqramın əmrlərini icra zamanı təhlil edib yerinə yetirir; konkret dilin implementasiyasından asılı olaraq aralıq kod və JIT mexanizmləri də ola bilər.</li><li><strong>Sazlayıcı (debugger):</strong> proqramın icrasını addım-addım izləməyə, dəyişənləri yoxlamağa və səhvlərin səbəbini tapmağa imkan verir.</li><li><strong>Versiyaya nəzarət sistemi:</strong> mənbə kodunda dəyişiklik tarixçəsini izləyir və komanda işini asanlaşdırır.</li></ul>
+<h4>6. Proqram təminatı paketləri</h4>
+<p><strong>Proqram paketi</strong> müəyyən məqsəd üçün birgə işləyən proqramların toplusudur. Paketə əsas proqram, əlavə modullar, şablonlar, kitabxanalar, yeniləmə və kömək sənədləri daxil ola bilər. Ofis paketi, qrafik dizayn paketi və proqramlaşdırma alətləri paketi buna nümunədir.</p>
+<h4>7. Nümunələr üzrə təsnifat</h4>
+<table class="master-table"><thead><tr><th>Proqram / vasitə</th><th>Əsas qrup</th><th>Səbəb</th></tr></thead><tbody>
+<tr><td>Windows, Linux</td><td>Sistem</td><td>Resursları və proqramların icrasını idarə edən əməliyyat sistemləridir.</td></tr>
+<tr><td>Printer drayveri</td><td>Sistem</td><td>ƏS ilə qurğu arasında əlaqə yaradır.</td></tr>
+<tr><td>Disk diaqnostika utiliti</td><td>Sistem</td><td>Qurğunun vəziyyətini yoxlayır.</td></tr>
+<tr><td>Microsoft Word</td><td>Tətbiqi</td><td>Mətn sənədləri hazırlamaq üçündür.</td></tr>
+<tr><td>Microsoft Excel</td><td>Tətbiqi</td><td>Cədvəl, hesablamalar və verilənlərin təhlili üçündür.</td></tr>
+<tr><td>Verilənlər bazasının idarəetmə sistemi</td><td>Tətbiqi</td><td>Verilənlər bazasını yaratmaq və idarə etmək üçündür.</td></tr>
+<tr><td>Python IDE</td><td>İnstrumental</td><td>Kodun yazılması, icrası və sazlanmasına kömək edir.</td></tr>
+<tr><td>Antivirus</td><td>Sistem / xidməti</td><td>Sistemin təhlükəsizliyini qorumağa xidmət edir.</td></tr>
+</tbody></table>
+<h4>Özünü yoxla — Dərs 08.1</h4>
+<details class="master-task"><summary>1. Proqram təminatı nədir?</summary><p><strong>Cavab:</strong> Kompüterdə tapşırıqları yerinə yetirən proqramlar və onlarla əlaqəli komponentlər toplusudur.</p></details>
+<details class="master-task"><summary>2. Proqram təminatının üç əsas qrupu hansılardır?</summary><p><strong>Cavab:</strong> Sistem, tətbiqi və instrumental proqram təminatı.</p></details>
+<details class="master-task"><summary>3. Printer drayveri hansı qrupa aiddir?</summary><p><strong>Cavab:</strong> Sistem proqram təminatına.</p></details>
+<details class="master-task"><summary>4. Word və Excel hansı qrupa aiddir?</summary><p><strong>Cavab:</strong> Tətbiqi proqram təminatına.</p></details>
+<details class="master-task"><summary>5. Kompilyator və sazlayıcı hansı məqsədlə istifadə olunur?</summary><p><strong>Cavab:</strong> Kompilyator kodu başqa formaya çevirir; sazlayıcı proqramın icrasını izləyib səhvləri tapmağa kömək edir. Bunlar instrumental vasitələrdir.</p></details>
+<details class="master-task"><summary>6. Antivirusun əsas funksiyası nədir?</summary><p><strong>Cavab:</strong> Zərərli proqramları aşkarlamaq, bloklamaq və mümkün olduqda zərərsizləşdirmək.</p></details>
+<details class="master-task"><summary>7. Utilit nədir?</summary><p><strong>Cavab:</strong> Sistemə qulluq, diaqnostika və idarəetmə kimi köməkçi işləri görən xidməti proqramdır.</p></details>
+<details class="master-task"><summary>8. CAD proqramı hansı qrupa aid edilir?</summary><p><strong>Cavab:</strong> Tətbiqi proqram təminatına; layihələndirmə məsələlərini həll edir.</p></details>
+<details class="master-task"><summary>9. IDE nədir?</summary><p><strong>Cavab:</strong> Kod redaktoru, sazlama və digər proqramlaşdırma alətlərini birləşdirən inteqrasiya olunmuş inkişaf mühitidir.</p></details>
+<details class="master-task"><summary>10. Əməliyyat sistemi ilə drayverin fərqi nədir?</summary><p><strong>Cavab:</strong> ƏS ümumi sistem resurslarını idarə edir; drayver konkret qurğu ilə işləmək üçün ƏS-yə vasitəçilik edir.</p></details>
+</section></details>
+<details class="master-lesson" id="master-lesson-08-02"><summary>Dərs 08.2 — Proqramlaşdırma dilləri və translyatorlar</summary>
+<section class="master-lesson-body">
+<h4>1. Proqramlaşdırma dili anlayışı</h4>
+<p><strong>Proqramlaşdırma dili</strong> kompüter üçün proqram və alqoritmləri müəyyən sintaksis və semantika qaydaları ilə ifadə etməyə imkan verən formal dildir. Sintaksis yazılış qaydalarını, semantika isə düzgün yazılmış konstruksiyaların mənasını müəyyən edir.</p>
+<p>Proqramın mənbə mətni proqramçı tərəfindən yazılır. Prosessor isə birbaşa maşın əmrlərini icra edir. Buna görə proqramlaşdırma dilində yazılmış kodun icrası üçün tərcümə, interpretasiya və ya virtual maşın kimi mexanizmlərdən istifadə olunur.</p>
+<h4>2. Proqramlaşdırma dillərinin səviyyələri</h4>
+<table class="master-table"><thead><tr><th>Səviyyə</th><th>Xüsusiyyət</th><th>Nümunə / izah</th></tr></thead><tbody>
+<tr><td>Maşın dili</td><td>Prosessorun birbaşa başa düşdüyü ikilik və ya prosessora xas əmrlər.</td><td>Əmrlər konkret prosessor arxitekturasından asılıdır.</td></tr>
+<tr><td>Assembler dili</td><td>Maşın əmrlərinə uyğun mnemonik işarələrdən istifadə edir.</td><td><code>MOV</code>, <code>ADD</code> kimi əmrlər; assembler vasitəsilə maşın koduna çevrilir.</td></tr>
+<tr><td>Yüksək səviyyəli dillər</td><td>İnsan düşüncəsinə daha yaxın, abstraksiyası yüksək sintaksisə malikdir.</td><td>Python, C, C++, Java, C#, Pascal və s.</td></tr>
+</tbody></table>
+<p>Yüksək səviyyəli dil proqramçının məhsuldarlığını və kodun oxunaqlığını artıra bilər. Lakin maşın koduna çevrilmə və icra üsulu dilin özündən və konkret reallaşdırmadan asılıdır.</p>
+<h4>3. Translyator nədir?</h4>
+<p><strong>Translyator</strong> proqramı bir dildən və ya təqdimat formasından digərinə çevirən proqram vasitəsidir. Ənənəvi təsnifatda əsas növləri assembler, kompilyator və interpretator kimi öyrənilir.</p>
+<table class="master-table"><thead><tr><th>Vasitə</th><th>İş prinsipi</th><th>Nəticə / xüsusiyyət</th></tr></thead><tbody>
+<tr><td><strong>Assembler</strong></td><td>Assembler dilindəki mnemonik əmrləri maşın əmrlərinə çevirir.</td><td>Obyekt və ya maşın kodu yarada bilər.</td></tr>
+<tr><td><strong>Kompilyator</strong></td><td>Mənbə proqramını bütöv proqram vahidi və ya modul üzrə təhlil edib hədəf koda çevirir.</td><td>Obyekt kodu, icra faylı və ya aralıq kod yarada bilər.</td></tr>
+<tr><td><strong>Interpretator</strong></td><td>Proqramın əmrlərini icra zamanı təhlil edib yerinə yetirir.</td><td>Ənənəvi modeldə ayrıca tam icra faylı yaratmadan işləyə bilər.</td></tr>
+</tbody></table>
+<p><strong>Vacib nüans:</strong> real müasir dillərdə hibrid yanaşmalar mövcuddur. Məsələn, kod əvvəlcə bayt-koda çevrilə, sonra virtual maşında interpretasiya və ya JIT kompilyasiya oluna bilər. Buna görə “hər kompilyator mütləq birbaşa prosessor kodu yaradır” və ya “interpretator heç vaxt aralıq koddan istifadə etmir” kimi mütləq fikirlər düzgün deyil.</p>
+<h4>4. Kompilyasiya mərhələləri</h4>
+<ol><li><strong>Leksik təhlil:</strong> simvollar tokenlərə — açar sözlərə, identifikatorlara, operatorlara və sabitlərə ayrılır.</li><li><strong>Sintaktik təhlil:</strong> tokenlərin dilin qrammatikasına uyğunluğu yoxlanır və sintaksis ağacı qurulur.</li><li><strong>Semantik təhlil:</strong> tiplər, dəyişənlərin elan olunması, uyğun əməliyyatlar və digər məna qaydaları yoxlanır.</li><li><strong>Aralıq təqdimat və optimallaşdırma:</strong> kodun daxili forması yaradılır və səmərələşdirilə bilər.</li><li><strong>Kod generasiyası:</strong> hədəf maşın və ya aralıq kod yaradılır.</li><li><strong>Əlaqələndirmə (linking):</strong> zəruri obyekt faylları və kitabxanalar birləşdirilir.</li></ol>
+<p>Bu mərhələlərin dəqiq sayı və ardıcıllığı kompilyatorun arxitekturasından asılı ola bilər. Leksik, sintaktik və semantik təhlil anlayışlarını bir-birindən fərqləndirmək vacibdir.</p>
+<h4>5. Proqram səhvlərinin növləri</h4>
+<ul><li><strong>Sintaksis səhvi:</strong> dilin yazılış qaydası pozulub. Məsələn, mötərizə bağlanmayıb.</li><li><strong>Semantik / tip səhvi:</strong> ifadənin mənası və ya verilənlərin tipi əməliyyata uyğun deyil.</li><li><strong>İcra zamanı səhv:</strong> proqram işləyərkən baş verir; məsələn, sıfıra bölmə və ya mövcud olmayan fayla müraciət.</li><li><strong>Məntiqi səhv:</strong> proqram işləyir, lakin alqoritm səhv qurulduğu üçün yanlış nəticə verir.</li></ul>
+<p><strong>Sazlama (debugging)</strong> səhvin səbəbini tapmaq və aradan qaldırmaq prosesidir. Test etmə proqramın davranışını yoxlayır; sazlama isə aşkarlanmış problemin kök səbəbini araşdırmağa kömək edir.</p>
+<h4>6. Kitabxana, modul və API</h4>
+<p><strong>Kitabxana</strong> proqramlarda təkrar istifadə olunan funksiyalar və komponentlər toplusudur. <strong>Modul</strong> proqramın ayrıca təşkil edilmiş hissəsidir. <strong>API</strong> proqram komponentlərinin bir-biri ilə necə əlaqə saxlamalı olduğunu müəyyən edən interfeys və qaydalar toplusudur. Bu vasitələr kodun təkrar istifadəsini və iri layihələrin bölünməsini asanlaşdırır.</p>
+<h4>7. Proqramlaşdırma dillərinin tətbiq sahələri</h4>
+<ul><li>Python — avtomatlaşdırma, məlumat analizi, elmi hesablamalar, veb və süni intellekt tətbiqləri.</li><li>C/C++ — sistem proqramlaşdırması, yüksək məhsuldarlıq tələb edən proqramlar və qurğular.</li><li>Java/C# — korporativ, server və masaüstü tətbiqlər.</li><li>JavaScript — brauzer və server tərəfli veb proqramlaşdırma.</li><li>SQL — verilənlər bazalarından sorğu ilə məlumat almaq və idarə etmək.</li></ul>
+<p>Bir dil yalnız bir sahə ilə məhdudlaşmır; tətbiq sahələri dilin ekosistemi, kitabxanaları və layihənin tələbləri ilə müəyyən edilir.</p>
+<h4>Özünü yoxla — Dərs 08.2</h4>
+<details class="master-task"><summary>1. Sintaksis nəyi müəyyən edir?</summary><p><strong>Cavab:</strong> Proqram konstruksiyalarının yazılış və quruluş qaydalarını.</p></details>
+<details class="master-task"><summary>2. Semantika nəyi ifadə edir?</summary><p><strong>Cavab:</strong> Düzgün yazılmış konstruksiyaların mənasını.</p></details>
+<details class="master-task"><summary>3. Assembler hansı dili maşın koduna çevirir?</summary><p><strong>Cavab:</strong> Assembler dilini.</p></details>
+<details class="master-task"><summary>4. Kompilyatorun əsas vəzifəsi nədir?</summary><p><strong>Cavab:</strong> Mənbə kodunu hədəf və ya aralıq koda çevirmək.</p></details>
+<details class="master-task"><summary>5. Interpretatorun ənənəvi iş prinsipi necədir?</summary><p><strong>Cavab:</strong> Əmrləri icra zamanı təhlil edib yerinə yetirir.</p></details>
+<details class="master-task"><summary>6. Leksik təhlil nə edir?</summary><p><strong>Cavab:</strong> Mənbə mətni tokenlərə ayırır.</p></details>
+<details class="master-task"><summary>7. Sintaksis ağacı hansı mərhələdə qurulur?</summary><p><strong>Cavab:</strong> Sintaktik təhlildə.</p></details>
+<details class="master-task"><summary>8. Proqram düzgün işləyir, lakin yanlış cavab verir. Bu hansı səhvdir?</summary><p><strong>Cavab:</strong> Məntiqi səhv.</p></details>
+<details class="master-task"><summary>9. Sıfıra bölmə adətən hansı səhv növünə nümunədir?</summary><p><strong>Cavab:</strong> İcra zamanı səhv.</p></details>
+<details class="master-task"><summary>10. Debugger nə üçündür?</summary><p><strong>Cavab:</strong> Proqramın icrasını addım-addım izləmək, dəyişənləri yoxlamaq və səhvləri araşdırmaq üçün.</p></details>
+</section></details>
+<details class="master-lesson" id="master-lesson-08-03"><summary>Dərs 08.3 — Kompüter virusları, zərərli proqramlar və antiviruslar</summary>
+<section class="master-lesson-body">
+<h4>1. Zərərli proqram anlayışı</h4>
+<p><strong>Zərərli proqram (malware)</strong> sistemə, verilənlərə və ya istifadəçiyə zərər vurmaq, icazəsiz giriş əldə etmək, məlumat toplamaq və ya sistemin işini pozmaq məqsədilə hazırlanmış proqram və ya kod komponentidir. Kompüter virusu zərərli proqramların yalnız bir növüdür; bütün zərərli proqramları virus adlandırmaq düzgün deyil.</p>
+<h4>2. Zərərli proqramların əsas növləri</h4>
+<table class="master-table"><thead><tr><th>Növ</th><th>Əsas xüsusiyyət</th><th>Fərqləndirici cəhət</th></tr></thead><tbody>
+<tr><td><strong>Virus</strong></td><td>Başqa fayla və ya proqram obyektinə qoşularaq çoxala bilər.</td><td>Çox vaxt yoluxmuş obyektin icrası ilə yayılır.</td></tr>
+<tr><td><strong>Qurd (worm)</strong></td><td>Özünü çoxaldaraq şəbəkə və sistemlər arasında yayıla bilər.</td><td>Yayılmaq üçün mütləq başqa fayla qoşulması tələb olunmur.</td></tr>
+<tr><td><strong>Troyan</strong></td><td>Faydalı və ya zərərsiz proqram kimi təqdim edilir, gizli zərərli funksiya daşıyır.</td><td>İstifadəçini aldatma və legitim proqram görüntüsü ilə əlaqəlidir.</td></tr>
+<tr><td><strong>Spyware</strong></td><td>İstifadəçi fəaliyyəti və məlumatları barədə gizli məlumat toplayır.</td><td>Məxfi müşahidə və məlumat toplama.</td></tr>
+<tr><td><strong>Adware</strong></td><td>İstənməyən reklamlar göstərir; bəzi formaları izləmə də apara bilər.</td><td>Reklam yönümlüdür; hər adware eyni dərəcədə zərərli deyil.</td></tr>
+<tr><td><strong>Ransomware</strong></td><td>Faylları şifrələyir və ya sistemə girişi məhdudlaşdıraraq ödəniş tələb edir.</td><td>Fidyə tələbi və məlumatın əlçatmaz edilməsi.</td></tr>
+<tr><td><strong>Rootkit</strong></td><td>Zərərli fəaliyyətin və ya imtiyazlı girişin gizlədilməsinə kömək edir.</td><td>Aşkarlanmanı çətinləşdirməyə yönəlir.</td></tr>
+<tr><td><strong>Keylogger</strong></td><td>Klaviatura daxilolmalarını qeydə alır.</td><td>Parol və digər yazılan məlumatların ələ keçirilməsi riski.</td></tr>
+<tr><td><strong>Bot / botnet</strong></td><td>Yoluxmuş qurğu uzaqdan idarə olunan şəbəkənin hissəsinə çevrilir.</td><td>Bir çox qurğunun koordinasiyalı idarəsi mümkündür.</td></tr>
+<tr><td><strong>Backdoor</strong></td><td>Adi autentifikasiya və nəzarət mexanizmlərindən yan keçən gizli giriş yaradır.</td><td>Sistemə gizli və icazəsiz giriş imkanı.</td></tr>
+</tbody></table>
+<h4>3. Virusların təsnifatı</h4>
+<p>Viruslar müxtəlif əlamətlərə görə təsnif edilir. Yoluxdurduğu obyektə görə fayl virusları, yükləmə sahəsi ilə əlaqəli viruslar və makro viruslar fərqləndirilə bilər. Davranışına görə rezident və qeyri-rezident, gizlənmə üsuluna görə stealth, polimorf və metamorf növlər qeyd olunur.</p>
+<ul><li><strong>Fayl virusu:</strong> icra olunan fayllara yoluxa bilər.</li><li><strong>Yükləmə virusu:</strong> sistemin yüklənmə mexanizmi ilə əlaqəli sahələri hədəfləyə bilər.</li><li><strong>Makro virusu:</strong> makro dəstəkləyən sənəd və şablonlardan istifadə edə bilər.</li><li><strong>Rezident virus:</strong> yaddaşda qalaraq sonrakı əməliyyatlara təsir edə bilər.</li><li><strong>Qeyri-rezident virus:</strong> yaddaşda daimi qalmaq əvəzinə yoluxdurma zamanı aktiv olur.</li><li><strong>Polimorf virus:</strong> aşkarlanmanı çətinləşdirmək üçün öz kod görünüşünü dəyişə bilər, funksional davranışını saxlayır.</li><li><strong>Metamorf virus:</strong> öz kod strukturunu dəyişə bilər; məqsəd imza əsaslı aşkarlanmanı çətinləşdirməkdir.</li></ul>
+<p>Bir zərərli proqram eyni vaxtda bir neçə təsnifat əlamətinə malik ola bilər. Təsnifatlar bir-birini istisna edən tək siyahı kimi qəbul edilməməlidir.</p>
+<h4>4. Zərərli proqramların yayılma yolları</h4>
+<ul><li>Etibarsız və ya saxta e-poçt əlavələri və keçidlər.</li><li>Rəsmi olmayan mənbələrdən endirilmiş proqram və çatlamış (cracked) tətbiqlər.</li><li>Yenilənməmiş əməliyyat sistemi və proqramlardakı zəifliklər.</li><li>Yoluxmuş çıxarıla bilən yaddaş daşıyıcıları.</li><li>Saxta texniki dəstək, sosial mühəndislik və istifadəçinin aldadılması.</li><li>Yanlış konfiqurasiya edilmiş uzaqdan giriş və zəif parollar.</li></ul>
+<h4>5. Antivirus proqramları</h4>
+<p><strong>Antivirus</strong> zərərli proqramları aşkarlamaq, bloklamaq, karantinə almaq və ya silmək üçün nəzərdə tutulmuş təhlükəsizlik proqramıdır. Müasir təhlükəsizlik paketləri antivirusla yanaşı veb müdafiə, davranış monitorinqi və digər funksiyaları da birləşdirə bilər.</p>
+<table class="master-table"><thead><tr><th>Metod</th><th>İş prinsipi</th><th>Məhdudiyyəti</th></tr></thead><tbody>
+<tr><td>İmza əsaslı aşkarlama</td><td>Məlum zərərli kodun rəqəmsal nümunələri ilə müqayisə edir.</td><td>Yeni və dəyişdirilmiş nümunələri təkbaşına tanımaya bilər.</td></tr>
+<tr><td>Evristik analiz</td><td>Şübhəli struktur və əmrləri qaydalar əsasında qiymətləndirir.</td><td>Yanlış müsbət nəticə verə bilər.</td></tr>
+<tr><td>Davranış analizi</td><td>Proqramın işləyərkən göstərdiyi davranışı müşahidə edir.</td><td>Resurs tələb edə və bəzən gec aşkarlaya bilər.</td></tr>
+<tr><td>Bulud reputasiyası</td><td>Fayl və ünvan barədə onlayn reputasiya məlumatlarından istifadə edir.</td><td>İnternet bağlantısı və xidmətin əlçatanlığı əhəmiyyətlidir.</td></tr>
+<tr><td>Sandbox</td><td>Şübhəli obyektin təcrid olunmuş mühitdə davranışını yoxlayır.</td><td>Bütün zərərli davranışlar məhdud sınaq şəraitində üzə çıxmaya bilər.</td></tr>
+</tbody></table>
+<h4>6. Karantin, aşkarlama və təmizləmə</h4>
+<p><strong>Karantin</strong> şübhəli faylın icrasını və digər obyektlərə təsirini məhdudlaşdıran təcrid vəziyyətidir. <strong>Silinmə</strong> faylın sistemdən çıxarılmasıdır. <strong>Müalicə</strong> yoluxmuş fayldan zərərli hissənin çıxarılıb faylın bərpa edilməsidir; hər faylda bu mümkün olmur. Şübhəli faylı dərhal açmaq və ya karantindən bərpa etmək təhlükəlidir.</p>
+<h4>7. Müdafiənin əsas prinsipləri</h4>
+<ul><li>Əməliyyat sistemi və tətbiqləri vaxtında yenilə.</li><li>Proqramları rəsmi və etibarlı mənbələrdən quraşdır.</li><li>Naməlum əlavələri və şübhəli keçidləri açma.</li><li>Gündəlik iş üçün administrator hüquqlarından istifadəni məhdudlaşdır.</li><li>Etibarlı antivirus və firewall istifadə et.</li><li>Mühüm məlumatların ayrıca və yoxlanmış ehtiyat nüsxəsini saxla.</li><li>Çoxfaktorlu autentifikasiyanı aktiv et və unikal parollardan istifadə et.</li></ul>
+<p><strong>Vacib:</strong> antivirus təhlükəsizliyin yalnız bir qatıdır. Yenilənmələr, ehtiyat nüsxələr, istifadəçi maarifləndirilməsi və giriş nəzarəti ilə birlikdə daha səmərəli müdafiə yaranır.</p>
+<h4>Özünü yoxla — Dərs 08.3</h4>
+<details class="master-task"><summary>1. Virusla qurdun əsas fərqi nədir?</summary><p><strong>Cavab:</strong> Virus adətən başqa fayl və ya obyektə qoşularaq yayılır; qurd isə özünü müstəqil çoxaldıb şəbəkə ilə yayıla bilər.</p></details>
+<details class="master-task"><summary>2. Troyan proqramının xarakterik xüsusiyyəti nədir?</summary><p><strong>Cavab:</strong> Özünü faydalı proqram kimi göstərərək gizli zərərli funksiya yerinə yetirməsi.</p></details>
+<details class="master-task"><summary>3. Faylları şifrələyib ödəniş tələb edən zərərli proqram hansıdır?</summary><p><strong>Cavab:</strong> Ransomware.</p></details>
+<details class="master-task"><summary>4. İstifadəçinin klaviatura daxilolmalarını qeydə alan proqram necə adlanır?</summary><p><strong>Cavab:</strong> Keylogger.</p></details>
+<details class="master-task"><summary>5. Rootkit-in əsas məqsədi nədir?</summary><p><strong>Cavab:</strong> Zərərli fəaliyyəti və ya imtiyazlı girişi gizlətmək.</p></details>
+<details class="master-task"><summary>6. İmza əsaslı antivirus aşkarlaması nəyə əsaslanır?</summary><p><strong>Cavab:</strong> Məlum zərərli kod nümunələrinin imzaları ilə müqayisəyə.</p></details>
+<details class="master-task"><summary>7. Evristik analiz nə üçün istifadə olunur?</summary><p><strong>Cavab:</strong> Məlum imza olmadan da şübhəli kod xüsusiyyətlərini qaydalar əsasında qiymətləndirmək üçün.</p></details>
+<details class="master-task"><summary>8. Karantin nədir?</summary><p><strong>Cavab:</strong> Şübhəli faylın təsirini məhdudlaşdırmaq üçün təcrid edilməsi.</p></details>
+<details class="master-task"><summary>9. Antivirus bütün hücumların qarşısını təkbaşına ala bilərmi?</summary><p><strong>Cavab:</strong> Xeyr. O, çoxqatlı təhlükəsizlik müdafiəsinin yalnız bir hissəsidir.</p></details>
+<details class="master-task"><summary>10. Makro virusu hansı obyektlərdən istifadə edə bilər?</summary><p><strong>Cavab:</strong> Makro dəstəkləyən sənəd və şablonlardan.</p></details>
+</section></details>
+<details class="master-lesson" id="master-lesson-08-04"><summary>Dərs 08.4 — Arxivləşdirmə, verilənlərin sıxlaşdırılması və proqram lisenziyaları</summary>
+<section class="master-lesson-body">
+<h4>1. Sıxlaşdırma nədir?</h4>
+<p><strong>Verilənlərin sıxlaşdırılması</strong> informasiyanın təqdimatını daha az yaddaş və ya ötürmə həcmi tələb edəcək şəkildə dəyişdirmə prosesidir. Məqsəd faylın ölçüsünü azaltmaq, saxlanma və ötürməni səmərəli etməkdir. Sıxlaşdırma alqoritmi məlumatın növündən asılı olaraq fərqli nəticə verə bilər.</p>
+<h4>2. İtkisiz və itkili sıxlaşdırma</h4>
+<table class="master-table"><thead><tr><th>Növ</th><th>Prinsip</th><th>Nümunə və tətbiq</th></tr></thead><tbody>
+<tr><td><strong>İtkisiz (lossless)</strong></td><td>Açıldıqdan sonra ilkin verilənlər tam bərpa olunur.</td><td>ZIP, GZIP, PNG, FLAC; mətn, proqram faylları və dəqiq bərpa tələb edən məlumatlar.</td></tr>
+<tr><td><strong>İtkili (lossy)</strong></td><td>Həcmi azaltmaq üçün bəzi məlumatlar geri qaytarılmayacaq şəkildə atılır və ya yaxınlaşdırılır.</td><td>JPEG, MP3, AAC, bir çox video kodlaşdırma üsulları.</td></tr>
+</tbody></table>
+<p><strong>İmtahan nüansı:</strong> ZIP və GZIP arxiv/sıxlaşdırma formatları itkisizdir; JPEG və MP3 tipik itkili sıxlaşdırma nümunələridir. PNG şəkil formatı itkisizdir. Eyni fayl üçün sıxlaşdırma səviyyəsi və nəticə faylın məzmunundan asılıdır.</p>
+<h4>3. Sıxlaşdırmanın əsas üsulları</h4>
+<ul><li><strong>Təkrarların kodlaşdırılması (RLE):</strong> ardıcıl təkrarlanan simvolları və ya qiymətləri say və simvol kimi saxlaya bilər. Məsələn, AAAAAA ardıcıllığı A6 kimi təqdim oluna bilər. Təkrar çox olduqda səmərəlidir, müxtəlif verilənlərdə isə həcmi artıra bilər.</li><li><strong>Huffman kodlaşdırması:</strong> tez-tez rast gəlinən simvollara daha qısa, nadir simvollara daha uzun kodlar verir. Prefiks kodları qurmaqla dekodlaşdırmanı birmənalı edir.</li><li><strong>Lüğət əsaslı üsullar:</strong> təkrarlanan ardıcıllıqları əvvəl yaradılmış lüğət istinadları ilə əvəz edir. LZ ailəsi bu yanaşmaya nümunədir.</li><li><strong>Transformasiya və kvantlaşdırma:</strong> xüsusilə multimedia sıxlaşdırmasında istifadə olunur; itkili üsullarda kvantlaşdırma bəzi dəqiqliyi azaldır.</li></ul>
+<h4>4. Sıxlaşdırma əmsalı və qənaət</h4>
+<p>Sıxlaşdırma əmsalını hesablamaq üçün bir neçə yazılış işlədilir; burada <strong>K = ilkin ölçü / sıxlaşdırılmış ölçü</strong> qəbul edirik. K&gt;1 olduqda fayl kiçilib. Yaddaşa qənaət faizi isə <strong>(ilkin ölçü − sıxlaşdırılmış ölçü) / ilkin ölçü × 100%</strong> düsturu ilə hesablanır.</p>
+<p><strong>Nümunə:</strong> 20 MB fayl 5 MB-a sıxlaşdırılıb. K=20/5=4, yəni ölçü 4 dəfə azalıb. Qənaət=(20−5)/20×100%=75%.</p>
+<p>Əgər sıxlaşdırılmış fayl ilkin fayldan böyükdürsə, K&lt;1 alınır və həmin nümunədə sıxlaşdırma həcmi azaltmayıb. Kiçik fayllarda arxiv başlıqları və əlavə məlumatlar səbəbindən bu mümkündür.</p>
+<h4>5. Arxivatorlar və arxiv faylı</h4>
+<p><strong>Arxivator</strong> fayl və qovluqları arxivə toplamaq, sıxlaşdırmaq və arxivdən çıxarmaq üçün istifadə olunan proqramdır. Arxiv bir neçə faylı vahid konteynerdə saxlaya, qovluq strukturunu qoruya və ötürməni asanlaşdıra bilər.</p>
+<ul><li><strong>ZIP:</strong> geniş yayılmış arxiv formatı; çoxsaylı proqramlar tərəfindən dəstəklənir.</li><li><strong>7Z:</strong> 7-Zip ekosistemində geniş istifadə olunan format; müxtəlif sıxlaşdırma alqoritmlərini dəstəkləyir.</li><li><strong>RAR:</strong> WinRAR ilə tanınan arxiv formatı.</li><li><strong>TAR:</strong> faylları arxiv konteynerində birləşdirir; özlüyündə mütləq sıxlaşdırma aparmır, GZIP və ya başqa alətlə birlikdə istifadə oluna bilər.</li><li><strong>GZIP:</strong> adətən bir fayl axınını sıxlaşdırır; TAR ilə birlikdə <code>.tar.gz</code> geniş yayılmışdır.</li></ul>
+<h4>6. Arxivləşdirmə əməliyyatları</h4>
+<ol><li>Fayl və qovluqları seç.</li><li>Arxiv formatını və sıxlaşdırma səviyyəsini müəyyən et.</li><li>Lazım gələrsə, arxivə parol və şifrələmə tətbiq et.</li><li>Arxivi yarat və ölçüsünü yoxla.</li><li>Arxivdən çıxarma zamanı faylları uyğun qovluğa bərpa et.</li><li>Vacib arxivləri ayrıca yoxla; arxivin mövcudluğu ehtiyat nüsxənin sağlam olmasına zəmanət vermir.</li></ol>
+<p><strong>Şifrələmə ilə sıxlaşdırmanı qarışdırma:</strong> sıxlaşdırma həcmi azaltmağa, şifrələmə isə məzmunu icazəsiz oxunmadan qorumağa xidmət edir. Bəzi arxiv formatları hər ikisini dəstəkləyir.</p>
+<h4>7. Proqram təminatının lisenziyalaşdırılması</h4>
+<p><strong>Lisenziya</strong> proqramdan hansı şərtlərlə istifadə, surətçıxarma, dəyişdirmə və yaymağın mümkün olduğunu müəyyən edən hüquqi razılaşma və ya hüquq şərtləridir. Proqramın pulsuz əldə olunması onun mütləq açıq mənbəli və ya sərbəst dəyişdirilə bilən olması demək deyil.</p>
+<table class="master-table"><thead><tr><th>Lisenziya / model</th><th>Əsas xüsusiyyət</th><th>Diqqət ediləcək məqam</th></tr></thead><tbody>
+<tr><td><strong>Proprietary (mülkiyyətçi)</strong></td><td>Müəllif və ya hüquq sahibi istifadə şərtlərini məhdudlaşdıra bilər.</td><td>Mənbə kodu adətən açıq olmur; istifadə lisenziya ilə tənzimlənir.</td></tr>
+<tr><td><strong>Freeware</strong></td><td>İstifadəçiyə ödənişsiz təqdim olunur.</td><td>Ödənişsiz olması mənbə kodunun açıq olması demək deyil.</td></tr>
+<tr><td><strong>Shareware / sınaq versiyası</strong></td><td>Proqram müəyyən müddət və ya məhdud funksiyalarla sınaq üçün verilir.</td><td>Tam istifadə üçün ödəniş və ya qeydiyyat tələb oluna bilər.</td></tr>
+<tr><td><strong>Open source</strong></td><td>Mənbə kodu lisenziyanın şərtləri ilə əldə edilə və dəyişdirilə bilər.</td><td>Yayılma və dəyişiklik şərtləri konkret lisenziyadan asılıdır.</td></tr>
+<tr><td><strong>Public domain</strong></td><td>Müəllif hüququ məhdudiyyətləri tətbiq olunmayan və ya hüquqlardan imtina edilmiş əsər.</td><td>Hüquqi status ölkə və konkret vəziyyətdən asılı ola bilər.</td></tr>
+</tbody></table>
+<h4>8. Piratçılıq və qanuni istifadə</h4>
+<p><strong>Proqram piratçılığı</strong> proqram təminatının hüquq sahibinin icazəsi və ya lisenziya şərtləri pozulmaqla surətinin çıxarılması, yayılması və istifadəsidir. Lisenziyasız nüsxə, saxta aktivləşdirmə vasitəsi və icazəsiz yayım hüquqi və təhlükəsizlik riskləri yarada bilər. Qanuni istifadə üçün proqramın lisenziya şərtlərini oxumaq, rəsmi mənbədən əldə etmək və istifadəçi/sayt/cihaz sayına dair məhdudiyyətlərə əməl etmək lazımdır.</p>
+<h4>9. Ehtiyat nüsxə və arxiv eyni deyil</h4>
+<p>Arxivləşdirmə faylları birləşdirmək və sıxlaşdırmaq üçün əlverişlidir. <strong>Ehtiyat nüsxə (backup)</strong> isə məlumat itkisindən sonra bərpa məqsədi daşıyır. Arxiv faylı bir nüsxə ola bilər, lakin ehtiyat nüsxə strategiyası ayrıca saxlanma yeri, versiyalaşdırma və bərpa sınağını da nəzərə almalıdır.</p>
+<h4>Özünü yoxla — Dərs 08.4</h4>
+<details class="master-task"><summary>1. İtkisiz sıxlaşdırmanın əsas xüsusiyyəti nədir?</summary><p><strong>Cavab:</strong> Açıldıqdan sonra ilkin verilənlər tam bərpa olunur.</p></details>
+<details class="master-task"><summary>2. JPEG hansı sıxlaşdırma növünə tipik nümunədir?</summary><p><strong>Cavab:</strong> İtkili sıxlaşdırma.</p></details>
+<details class="master-task"><summary>3. PNG itkilidir, yoxsa itkisiz?</summary><p><strong>Cavab:</strong> İtkisiz şəkil formatıdır.</p></details>
+<details class="master-task"><summary>4. 40 MB fayl 10 MB-a sıxlaşdırılıb. K əmsalını və qənaət faizini tapın.</summary><p><strong>Həll:</strong> K=40/10=4. Qənaət=(40−10)/40×100%=75%. <strong>Cavab: K=4, qənaət 75%.</strong></p></details>
+<details class="master-task"><summary>5. RLE hansı prinsipə əsaslanır?</summary><p><strong>Cavab:</strong> Ardıcıl təkrarlanan simvol və ya qiymətləri sayla birlikdə kodlaşdırır.</p></details>
+<details class="master-task"><summary>6. Huffman kodlaşdırmasında tez-tez rast gəlinən simvollara adətən hansı kod verilir?</summary><p><strong>Cavab:</strong> Daha qısa kodlar.</p></details>
+<details class="master-task"><summary>7. TAR formatı mütləq sıxlaşdırma aparırmı?</summary><p><strong>Cavab:</strong> Xeyr. Əsasən faylları arxiv konteynerində birləşdirir; sıxlaşdırma üçün GZIP kimi əlavə vasitə istifadə oluna bilər.</p></details>
+<details class="master-task"><summary>8. Şifrələmə ilə sıxlaşdırmanın fərqi nədir?</summary><p><strong>Cavab:</strong> Sıxlaşdırma həcmi azaldır; şifrələmə məzmunu icazəsiz oxunmadan qoruyur.</p></details>
+<details class="master-task"><summary>9. Freeware mütləq açıq mənbəli olurmu?</summary><p><strong>Cavab:</strong> Xeyr. Ödənişsiz istifadə mənbə kodunun açıq olması demək deyil.</p></details>
+<details class="master-task"><summary>10. Ehtiyat nüsxənin əsas məqsədi nədir?</summary><p><strong>Cavab:</strong> Məlumat itdikdə və ya zədələndikdə onu bərpa etmək.</p></details>
+</section></details>
+<h4>Ümumi mövzu yoxlaması — DİM üslubunda</h4>
+<details class="master-task"><summary>1. Sistem proqram təminatına aid olanları seçin: 1) Drayver 2) Word 3) Antivirus 4) Excel 5) Disk diaqnostika utiliti.</summary><p><strong>Cavab:</strong> 1, 3, 5. Word və Excel tətbiqi proqramlardır.</p></details>
+<details class="master-task"><summary>2. Tətbiqi proqram təminatına aid olanları seçin: 1) Access 2) Printer drayveri 3) CAD 4) Əməliyyat sistemi 5) Brauzer.</summary><p><strong>Cavab:</strong> 1, 3, 5.</p></details>
+<details class="master-task"><summary>3. İnstrumental proqram təminatının əsas təyinatı hansıdır?</summary><p><strong>Cavab:</strong> Proqramların yaradılması, tərcüməsi, sazlanması və müşayiəti üçün vasitələr təqdim etmək.</p></details>
+<details class="master-task"><summary>4. Proqramı maşın əmrlərinə çevirən vasitələrin düzgün uyğunluğunu göstərin: assembler, kompilyator, interpretator.</summary><p><strong>Cavab:</strong> Assembler assembler dilini maşın əmrlərinə çevirir; kompilyator mənbə kodunu hədəf/aralıq koda çevirir; interpretator əmrləri icra zamanı təhlil edib yerinə yetirir.</p></details>
+<details class="master-task"><summary>5. Aşağıdakılardan hansı məntiqi səhvdir?</summary><p><strong>Cavab:</strong> Proqramın sintaksis baxımından düzgün işləməsinə baxmayaraq yanlış nəticə hesablaması.</p></details>
+<details class="master-task"><summary>6. Virus, qurd və troyanı fərqləndirin.</summary><p><strong>Cavab:</strong> Virus başqa obyektə qoşularaq yayılır; qurd özünü müstəqil çoxaldıb yayıla bilir; troyan faydalı proqram görüntüsü altında zərərli funksiya daşıyır.</p></details>
+<details class="master-task"><summary>7. İmza əsaslı aşkarlamanın məhdudiyyəti nədir?</summary><p><strong>Cavab:</strong> Yeni və ya dəyişdirilmiş zərərli nümunənin imzası bazada olmadıqda aşkarlama çətinləşə bilər.</p></details>
+<details class="master-task"><summary>8. 64 MB fayl 16 MB-a sıxlaşdırılıb. K və qənaət faizini tapın.</summary><p><strong>Həll:</strong> K=64/16=4. Qənaət=(64−16)/64×100%=75%. <strong>Cavab: 4 dəfə, 75%.</strong></p></details>
+<details class="master-task"><summary>9. Hansı formatlar itkisiz sıxlaşdırma ilə əlaqələndirilir: ZIP, JPEG, PNG, MP3?</summary><p><strong>Cavab:</strong> ZIP və PNG.</p></details>
+<details class="master-task"><summary>10. Proqramın ödənişsiz olması onun açıq mənbəli olması deməkdirmi?</summary><p><strong>Cavab:</strong> Xeyr. Freeware ödənişsiz ola bilər, amma mənbə kodu qapalı qala bilər.</p></details>
+<details class="master-task"><summary>11. Arxivatorun funksiyalarını seçin: 1) Faylları bir arxivdə toplamaq 2) Faylları sıxlaşdırmaq 3) Prosessorun takt tezliyini artırmaq 4) Arxivdən çıxarmaq.</summary><p><strong>Cavab:</strong> 1, 2, 4. Arxivator prosessorun takt tezliyini artırmır.</p></details>
+<details class="master-task"><summary>12. Aşağıdakı uyğunluqlardan hansılar doğrudur: 1) Ransomware — məlumatı şifrələyib fidyə tələb edə bilər; 2) Keylogger — klaviatura daxilolmalarını qeydə alır; 3) Rootkit — reklam göstərmək üçün yaradılır.</summary><p><strong>Cavab:</strong> 1 və 2 doğrudur; 3 yanlışdır.</p></details>
+<details class="master-task"><summary>13. Kompilyatorun sintaktik təhlil mərhələsində əsasən nə yoxlanılır?</summary><p><strong>Cavab:</strong> Tokenlərin proqramlaşdırma dilinin qrammatikasına uyğun qurulması.</p></details>
+<details class="master-task"><summary>14. Sıxlaşdırılmış fayl ilkin fayldan böyük ola bilərmi?</summary><p><strong>Cavab:</strong> Bəli. Məlumat yaxşı sıxılmırsa, arxiv başlıqları və əlavə məlumatlar ölçünü artıra bilər.</p></details>
+<details class="master-task"><summary>15. Proqram təminatının qanuni istifadəsi üçün nə əsas götürülür?</summary><p><strong>Cavab:</strong> Hüquq sahibinin lisenziyası və istifadə şərtləri.</p></details>
+</details>
 <details class="dim-topic master-topic"><summary>09 · Əməliyyat sistemləri <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları.</li><li>Fayl, qovluq, fayl sistemi və istifadəçi interfeysi.</li><li>Proseslər, yaddaşın və qurğuların idarə olunması.</li></ul></details>
 <details class="dim-topic master-topic"><summary>10 · Microsoft Windows <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>İş masası, Start menyusu, tapşırıqlar paneli və pəncərələr.</li><li>File Explorer, fayl/qovluq əməliyyatları, axtarış və qısayollar.</li><li>Parametrlər, idarəetmə vasitələri və Windows 10/11 üzrə imtahan nüansları.</li></ul></details>
 <details class="dim-topic master-topic"><summary>11 · Kompüter qrafikasının əsasları <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Rastr, vektor və fraktal qrafika.</li><li>Piksel, ayırdetmə qabiliyyəti, rəng modelləri və rəng dərinliyi.</li><li>Qrafik fayl formatları və təsvirlərin yaddaş tutumu.</li></ul></details>
