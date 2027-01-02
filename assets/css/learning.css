@@ -519,3 +519,25 @@
 .hardware-feedback{font-size:.86rem;color:var(--muted);margin:10px 0 0}
 .hardware-feedback[data-state="correct"]{color:#8ce8bd}.hardware-feedback[data-state="incorrect"]{color:#ffb3a8}
 @media(max-width:560px){.master-visual-card{padding:13px}.hardware-map{min-height:160px}.hardware-quiz-controls{display:grid}.hardware-quiz-controls select{width:100%;min-width:0}}
+
+/* Word and Excel visual interface recognition activities */
+.office-visual-demo{margin:16px 0 4px;padding:17px;border:1px solid rgba(85,174,219,.26);border-radius:16px;background:linear-gradient(145deg,rgba(22,52,78,.48),rgba(10,27,44,.72))}
+.office-demo-head h4{margin:7px 0 5px;font-size:1.04rem}.office-demo-head p{font-size:.84rem;color:var(--muted);margin:0 0 12px}
+.office-ribbon{border:1px solid rgba(133,179,207,.28);border-radius:10px;overflow:hidden;background:#f3f5f7;color:#233447}
+.office-tabs{display:flex;gap:3px;flex-wrap:wrap;padding:7px;background:#e4eaf0}
+.office-tab{border:0;border-radius:5px;background:transparent;color:#31465a;padding:7px 13px;font-weight:700;cursor:pointer}
+.office-tab.active{background:#fff;color:#146b9c;box-shadow:0 1px 4px #8094a455}
+.office-groups{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.office-groups>div{display:flex;flex-direction:column;gap:7px;min-width:110px;padding:8px;border-right:1px solid #d0d9e2}
+.office-groups b{font-size:.79rem;color:#24465f}.office-groups span{font-size:.7rem;color:#4b6174}
+.office-check{margin-top:13px}.office-check label{display:block;font-weight:700;font-size:.88rem;margin-bottom:8px}
+.office-answer-row{display:flex;gap:8px;flex-wrap:wrap}
+.office-answer-row select{flex:1;min-width:140px;padding:9px;border-radius:8px;border:1px solid rgba(120,184,218,.38);background:#10283e;color:#e8f5ff}
+.office-feedback{font-size:.83rem;color:var(--muted);margin:9px 0 0}.office-feedback[data-state="correct"]{color:#8ce8bd}.office-feedback[data-state="incorrect"]{color:#ffb3a8}
+.excel-workspace{border:1px solid rgba(127,171,195,.28);border-radius:10px;overflow:hidden;background:#f5f8fa;color:#233447;padding:10px}
+.excel-name-box{display:inline-block;min-width:55px;padding:5px 10px;border:1px solid #aebdca;background:#fff;font-weight:700;font-size:.8rem}
+.excel-formula-label{display:inline-block;margin-left:10px;color:#607487;font-size:.75rem}.excel-formula{margin:7px 0 9px;padding:6px 9px;border:1px solid #c6d2dc;background:#fff;font-family:monospace;font-size:.82rem}
+.excel-grid-wrap{overflow-x:auto}.excel-grid{border-collapse:collapse;width:100%;font-size:.77rem;min-width:290px}
+.excel-grid th{background:#e5ebf0;color:#42596c;font-weight:700}.excel-grid th,.excel-grid td{border:1px solid #c7d2dc;padding:7px 10px;text-align:left;white-space:nowrap}
+.excel-grid td{background:#fff;cursor:pointer}.excel-grid td:hover{background:#e7f4fb}.excel-grid td.selected{outline:2px solid #1688bd;outline-offset:-2px;background:#e4f4fc}
+@media(max-width:560px){.office-visual-demo{padding:12px}.office-groups>div{min-width:calc(50% - 8px)}.office-answer-row{display:grid}.office-answer-row select{width:100%}}
