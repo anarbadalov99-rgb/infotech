@@ -627,3 +627,16 @@
 .algo-sim-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.algo-sim-controls label{font-weight:600}.algo-sim-controls select,.algo-sim-controls input{max-width:190px;padding:9px 11px;border:1px solid rgba(130,180,225,.35);border-radius:9px;background:#10243d;color:#eef7ff}
 .algo-trace{display:grid;gap:7px;margin-top:16px}.algo-trace-step{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.045);line-height:1.5}.algo-trace-step span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:rgba(58,181,235,.2);color:#8cddff;font-weight:700;font-size:12px}.algo-sim-note{font-size:13px}.algo-symbol-feedback.correct{border:1px solid #39b982}
 @media(max-width:700px){.algo-symbol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.algo-flow-line{flex-direction:column}.algo-sim-controls{align-items:stretch}.algo-sim-controls select,.algo-sim-controls input{max-width:none;width:100%}}
+
+/* Topic 07 interactive DİM assessment */
+.algo-quiz-card{margin:24px 0;padding:22px;border:1px solid rgba(65,183,242,.3);border-radius:18px;background:linear-gradient(145deg,rgba(19,48,82,.9),rgba(7,19,36,.96));color:var(--text,#eaf3ff)}
+.algo-quiz-card h4{margin:8px 0}.algo-quiz-card>p{line-height:1.6;color:var(--muted,#a9bdd5)}
+.algo-quiz-top{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:13px;font-weight:700}
+.algo-quiz-bar{height:7px;margin:9px 0 18px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.algo-quiz-bar span{display:block;width:0;height:100%;background:#41c5f2;transition:width .2s}
+.algo-quiz-card h5{font-size:16px;line-height:1.55;margin:12px 0}
+.algo-quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.algo-quiz-option{padding:12px;text-align:left;border:1px solid rgba(140,184,225,.25);border-radius:10px;background:rgba(255,255,255,.045);color:inherit;cursor:pointer}
+.algo-quiz-option:hover{border-color:#43bce9}.algo-quiz-option.is-correct{border-color:#31bf87;background:rgba(49,191,135,.14)}.algo-quiz-option.is-wrong{border-color:#ef7777;background:rgba(239,119,119,.12)}
+.algo-quiz-feedback{min-height:48px;padding:12px;margin:14px 0;border-radius:10px;background:rgba(255,255,255,.05);line-height:1.55}.algo-quiz-feedback.correct{border:1px solid #31bf87}.algo-quiz-feedback.incorrect{border:1px solid #e47d7d}
+.algo-quiz-actions{display:flex;gap:9px;flex-wrap:wrap}.algo-quiz-result{margin-top:12px;font-weight:700;color:#85d8ff}
+@media(max-width:600px){.algo-quiz-options{grid-template-columns:1fr}.algo-quiz-card{padding:16px}}
