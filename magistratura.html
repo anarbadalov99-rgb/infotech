@@ -235,6 +235,35 @@
     <p id="hardwarePartFeedback" class="hardware-feedback" aria-live="polite">Sxemə bax və cavabını seç.</p>
   </div>
 </div>
+
+<div class="master-visual-card" id="computer-generations">
+ <div class="master-visual-heading"><span class="dim-tag">DİM fəsil 2 · EHM-in tarixi inkişafı</span><h4>Elektron hesablama maşınlarının nəsilləri</h4><p>Nəsillər əsas elektron element bazasının inkişafına görə fərqləndirilir. Kartları seçərək əsas texnologiyanı və xüsusiyyətləri öyrən.</p></div>
+ <div class="computer-generation-tabs" role="group" aria-label="Kompüter nəsilləri">
+  <button type="button" class="computer-generation-tab active" data-generation="1">I nəsil</button><button type="button" class="computer-generation-tab" data-generation="2">II nəsil</button><button type="button" class="computer-generation-tab" data-generation="3">III nəsil</button><button type="button" class="computer-generation-tab" data-generation="4">IV nəsil</button>
+ </div>
+ <div class="computer-generation-panel" aria-live="polite"><div class="generation-era" id="generationEra">1940–1950-ci illərin sonu</div><h5 id="generationTech">Elektron lampalar</h5><p id="generationDescription">İri ölçülü, çox enerji sərf edən və istilik yaradan erkən elektron kompüterlərdə elektron lampalardan istifadə olunurdu.</p><div class="generation-visual" id="generationVisual"><span>ELEKTRON LAMPA</span><b>◉</b><small>Əsas element bazası</small></div></div>
+ <p class="generation-note">Tarix aralıqları təxmini və mənbələrə görə dəyişə bilər; imtahanda əsas fərqləndirici əlamət element bazasıdır.</p>
+</div>
+<div class="master-visual-card" id="computer-classification">
+ <div class="master-visual-heading"><span class="dim-tag">DİM fəsil 2 · EHM və fərdi kompüterlərin təsnifatı</span><h4>Kompüterləri hansı əlamətə görə təsnif edirik?</h4><p>Təsnifat meyarını seç. Eyni kompüter müxtəlif meyarlara əsasən fərqli qruplara aid edilə bilər.</p></div>
+ <div class="computer-class-tabs"><button type="button" class="computer-class-tab active" data-class="data">İş prinsipinə görə</button><button type="button" class="computer-class-tab" data-class="purpose">Təyinatına görə</button><button type="button" class="computer-class-tab" data-class="size">Ölçü və imkanlarına görə</button></div>
+ <div class="computer-class-panel" id="computerClassPanel" aria-live="polite"><b>Rəqəmsal (digital)</b><p>Verilənləri diskret qiymətlər, adətən ikilik kod şəklində emal edir. Müasir fərdi kompüterlərin böyük əksəriyyəti rəqəmsaldır.</p></div>
+ <div class="office-check"><label for="computerClassQuestion">Nümunə: yalnız konkret sənaye qurğusunu idarə etmək üçün hazırlanmış kompüter təyinatına görə hansı qrupa aiddir?</label><div class="office-answer-row"><select id="computerClassQuestion"><option value="">Cavabı seç</option><option value="general">Ümumi təyinatlı</option><option value="special">Xüsusi təyinatlı</option><option value="digital">Rəqəmsal</option></select><button type="button" class="lab-btn" id="checkComputerClass">Yoxla</button></div><p id="computerClassFeedback" class="office-feedback" aria-live="polite">Meyara diqqət et: sual kompüterin nə üçün istifadə olunduğunu soruşur.</p></div>
+</div>
+<div class="master-visual-card" id="memory-hierarchy-visual">
+ <div class="master-visual-heading"><span class="dim-tag">DİM fəsil 2 · Daxili və xarici yaddaş</span><h4>Yaddaş qurğularını müqayisə et</h4><p>Yaddaş qurğularını təyinatına, sürətinə, tutumuna və enerjidən asılı olub-olmamasına görə fərqləndir.</p></div>
+ <div class="memory-compare-grid">
+  <div class="memory-compare memory-volatile"><b>Əsas / daxili yaddaş</b><div class="memory-device"><strong>Registr</strong><small>CPU daxilində, çox kiçik və çox sürətli</small></div><div class="memory-device"><strong>Keş</strong><small>CPU və RAM arasında sürətli bufer</small></div><div class="memory-device"><strong>RAM</strong><small>İşləyən proqramlar; enerji kəsildikdə məzmun itir</small></div><div class="memory-device"><strong>ROM / firmware</strong><small>Enerjidən asılı olmayan yaddaş</small></div></div>
+  <div class="memory-compare memory-persistent"><b>Xarici / uzunmüddətli yaddaş</b><div class="memory-device"><strong>HDD</strong><small>Maqnit disk; mexaniki hissələr</small></div><div class="memory-device"><strong>SSD</strong><small>Flash yaddaş; mexaniki hissə yoxdur</small></div><div class="memory-device"><strong>USB / yaddaş kartı</strong><small>Daşına bilən flash yaddaş</small></div><div class="memory-device"><strong>CD / DVD</strong><small>Optik daşıyıcılar</small></div></div>
+ </div>
+ <div class="memory-rule"><b>Yadda saxla:</b> RAM — işləyən proqramların müvəqqəti iş sahəsi; HDD/SSD — faylların uzunmüddətli saxlanması. “Daxili/xarici yaddaş” bölgüsü dərslik təsnifatına əsaslanır; keş və registrlər prosessor yaddaş iyerarxiyasının hissələridir.</div>
+</div>
+<div class="master-visual-card" id="peripheral-classifier">
+ <div class="master-visual-heading"><span class="dim-tag">DİM fəsil 2 · Periferiya qurğuları</span><h4>Qurğunu funksiyasına görə qruplaşdır</h4><p>Hər qurğunun əsas funksiyasını seç. Bəzi qurğular birdən çox funksiya daşıya bilər; burada ən tipik funksiyası soruşulur.</p></div>
+ <div class="peripheral-question"><span class="peripheral-counter" id="peripheralCounter">1 / 6</span><b id="peripheralDevice">Klaviatura</b><p id="peripheralHint">İstifadəçi mətn və əmrləri kompüterə daxil edir.</p></div>
+ <div class="peripheral-options"><button type="button" class="peripheral-option" data-kind="input">Giriş qurğusu</button><button type="button" class="peripheral-option" data-kind="output">Çıxış qurğusu</button><button type="button" class="peripheral-option" data-kind="storage">Yaddaş qurğusu</button><button type="button" class="peripheral-option" data-kind="both">Giriş-çıxış</button></div>
+ <p id="peripheralFeedback" class="office-feedback" aria-live="polite">Uyğun qrupu seç.</p><button type="button" class="lab-btn" id="nextPeripheral" disabled>Növbəti qurğu</button>
+</div>
 <div class="master-lesson-grid">
 <details open><summary>1. Kompüter arxitekturası və iş prinsipi</summary><p><strong>Hardware</strong> kompüterin fiziki, toxunula bilən hissələridir. Kompüter sistemi aparat təminatı, proqram təminatı və verilənlərin qarşılıqlı fəaliyyəti ilə işləyir.</p><p>Klassik fon Neyman arxitekturasında proqram əmrləri və verilənlər ümumi yaddaşda saxlanıla bilər. Prosessor yaddaşdan əmri götürür, onu dekodlaşdırır və icra edir; nəticə registrdə, yaddaşda və ya çıxış qurğusunda əks oluna bilər. Bu ardıcıllıq “əmri götür — dekodlaşdır — icra et” (fetch–decode–execute) dövrü kimi tanınır.</p><p>Əsas funksional hissələr: mərkəzi prosessor (CPU), əsas yaddaş, giriş qurğuları, çıxış qurğuları və onları əlaqələndirən sistem magistralları.</p></details>
 <details><summary>2. Sistem bloku və ana plata</summary><p><strong>Sistem bloku</strong> masaüstü kompüterdə əsas daxili komponentləri yerləşdirən korpusdur. Onun daxilində ana plata, CPU, RAM modulları, yaddaş qurğuları, enerji bloku, soyutma sistemi və lazım gəldikdə genişlənmə kartları yerləşir.</p><p><strong>Ana plata (motherboard)</strong> komponentlərin qoşulduğu əsas lövhədir. Prosessor yuvası (socket), RAM yuvaları, genişlənmə slotları, yaddaş interfeysləri, çipset və enerji konnektorları onun əsas elementlərindəndir. Komponentlərin uyğunluğu ana platanın soketinə, yaddaş standartına, ölçüsünə və dəstəklədiyi interfeyslərə bağlıdır.</p><p><strong>BIOS/UEFI</strong> kompüter işə düşərkən ilkin aparat yoxlamasını və yükləmə prosesinin başlanmasını təmin edən firmware mühitidir. POST ilkin özünü yoxlama prosesidir.</p></details>
@@ -1024,6 +1053,39 @@ vlan 20
  }));
  if(next)next.addEventListener('click',()=>{index=(index+1)%cases.length;showCase();});
  showCase();
+})();
+</script>
+
+<script>
+(function(){
+ const generations={
+  1:['1940–1950-ci illərin sonu','Elektron lampalar','İri ölçülü, çox enerji sərf edən və istilik yaradan erkən elektron kompüterlərdə elektron lampalardan istifadə olunurdu.','ELEKTRON LAMPA','◉'],
+  2:['1950-ci illərin sonu – 1960-cı illər','Tranzistorlar','Tranzistorlar elektron lampaları əvəz etdi: qurğular kiçildi, enerji sərfi və istilik azaldı, etibarlılıq yüksəldi.','TRANZİSTOR','▰'],
+  3:['1960-cı illərin ortası – 1970-ci illər','İnteqral sxemlər','Bir neçə elektron komponent bir yarımkeçirici kristalda birləşdirildi. Ölçü və qiymət azaldı, məhsuldarlıq artdı.','İNTEQRAL SXEM','▦'],
+  4:['1970-ci illərdən etibarən','Mikroprosessorlar','Prosessorun əsas funksiyaları bir və ya bir neçə mikroçipdə reallaşdırıldı. Fərdi kompüterlərin geniş yayılması sürətləndi.','MİKROPROSESSOR','▥']
+ };
+ document.querySelectorAll('[data-generation]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-generation]').forEach(x=>x.classList.toggle('active',x===b));const d=generations[b.dataset.generation];document.getElementById('generationEra').textContent=d[0];document.getElementById('generationTech').textContent=d[1];document.getElementById('generationDescription').textContent=d[2];document.getElementById('generationVisual').innerHTML='<span>'+d[3]+'</span><b>'+d[4]+'</b><small>Əsas element bazası</small>';}));
+ const classes={
+  data:['Rəqəmsal (digital)','Verilənləri diskret qiymətlər, adətən ikilik kod şəklində emal edir. Müasir fərdi kompüterlərin böyük əksəriyyəti rəqəmsaldır.'],
+  purpose:['Ümumi təyinatlı və xüsusi təyinatlı','Ümumi təyinatlı kompüterlər müxtəlif məsələləri həll edir. Xüsusi təyinatlı kompüterlər konkret işi və ya idarəetmə funksiyasını yerinə yetirmək üçün hazırlanır.'],
+  size:['Superkompüter, böyük və kiçik sistemlər, mikrokompüter','Klassik təsnifatlarda hesablama gücü, ölçü və istifadə sahəsinə görə fərqli siniflər ayrılır. Fərdi masaüstü kompüter və noutbuk mikrokompüter nümunələridir.']
+ };
+ document.querySelectorAll('[data-class]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-class]').forEach(x=>x.classList.toggle('active',x===b));const d=classes[b.dataset.class];document.getElementById('computerClassPanel').innerHTML='<b>'+d[0]+'</b><p>'+d[1]+'</p>';}));
+ const cq=document.getElementById('computerClassQuestion'),cb=document.getElementById('checkComputerClass'),cf=document.getElementById('computerClassFeedback');
+ if(cb)cb.addEventListener('click',()=>{cf.textContent=!cq.value?'Əvvəlcə cavab seç.':cq.value==='special'?'Düzgündür! Konkret sənaye tapşırığı xüsusi təyinat deməkdir.':'Düzgün cavab Xüsusi təyinatlı-dır. Sual istifadə məqsədinə görə təsnifatı soruşur.';cf.dataset.state=cq.value?(cq.value==='special'?'correct':'incorrect'):'neutral';});
+ const peripherals=[
+  ['Klaviatura','İstifadəçi mətn və əmrləri kompüterə daxil edir.','input','Giriş qurğusu'],
+  ['Monitor','Emal olunmuş mətn və təsvir istifadəçiyə göstərilir.','output','Çıxış qurğusu'],
+  ['USB flash yaddaş','Fayllar qurğuda saxlanır və kompüterə köçürülür.','storage','Yaddaş qurğusu'],
+  ['Sensor ekran','Ekranda məlumat göstərilir və toxunuş qəbul edilir.','both','Giriş-çıxış qurğusu'],
+  ['Mikrofon','Səs kompüterə daxil edilir.','input','Giriş qurğusu'],
+  ['Printer','Elektron sənəd kağız üzərində çap edilir.','output','Çıxış qurğusu']
+ ];
+ let pi=0,done=false;
+ const pd=document.getElementById('peripheralDevice'),ph=document.getElementById('peripheralHint'),pc=document.getElementById('peripheralCounter'),pf=document.getElementById('peripheralFeedback'),pn=document.getElementById('nextPeripheral');
+ function renderPeripheral(){const d=peripherals[pi];pd.textContent=d[0];ph.textContent=d[1];pc.textContent=(pi+1)+' / '+peripherals.length;pf.textContent='Uyğun qrupu seç.';pf.dataset.state='neutral';pn.disabled=true;pn.textContent=pi===peripherals.length-1?'Yenidən başla':'Növbəti qurğu';done=false;document.querySelectorAll('[data-kind]').forEach(x=>{x.disabled=false;x.classList.remove('active');});}
+ document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{if(done)return;done=true;const d=peripherals[pi],ok=b.dataset.kind===d[2];document.querySelectorAll('[data-kind]').forEach(x=>{x.disabled=true;if(x===b)x.classList.add('active');});pf.textContent=(ok?'Düzgündür! ':'Düzgün cavab: '+d[3]+'. ')+d[0]+' — '+d[1];pf.dataset.state=ok?'correct':'incorrect';pn.disabled=false;}));
+ pn.addEventListener('click',()=>{pi=(pi+1)%peripherals.length;renderPeripheral();});renderPeripheral();
 })();
 </script>
 <script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
