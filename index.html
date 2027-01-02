@@ -1863,7 +1863,213 @@ h1 { color: navy; }
 </div>
 </section></details>
 </details>
-<details class="dim-topic master-topic"><summary>07 · Alqoritmləşdirmənin əsasları <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Alqoritm, xassələri, icraçı və komandalar sistemi.</li><li>Alqoritmin təsvir üsulları və blok-sxemlər.</li><li>Xətti, budaqlanan və dövri alqoritmlər; iz və nəticə hesablamaları.</li></ul></details>
+<details class="dim-topic master-topic"><summary>07 · Alqoritmləşdirmənin əsasları <span class="lesson-ready">3 dərs hazırdır</span></summary>
+<p class="master-intro">Bu mövzu InfoTech-in öyrənmə ardıcıllığında 07-ci, DİM-in magistratura vəsaitində isə 3-cü mövzuya uyğundur. Məqsəd alqoritmi anlamaq, onu düzgün təsvir etmək, blok-sxemləri oxumaq və verilmiş alqoritmin nəticəsini addım-addım hesablamaqdır.</p>
+<ul><li>Alqoritm anlayışı, məsələnin kompüterdə həlli mərhələləri, icraçı və komandalar sistemi.</li><li>Alqoritmin xassələri və təsvir üsulları, blok-sxemlərin işarələri.</li><li>Xətti, budaqlanan və dövri strukturlar; iz cədvəlləri, dəyişənlər və nəticə hesablamaları.</li></ul>
+<details class="master-lesson" id="master-lesson-07-01"><summary>Dərs 07.1 — Alqoritm anlayışı, xassələri və təsvir üsulları</summary>
+<section class="master-lesson-body">
+<h4>1. Alqoritm nədir?</h4>
+<p><strong>Alqoritm</strong> müəyyən tip məsələnin həlli üçün icra olunmalı dəqiq, sonlu və ardıcıl göstərişlər toplusudur. Alqoritm yalnız kompüterə aid deyil: yemək resepti, cihazın işə salınma qaydası və riyazi məsələnin həll addımları da alqoritmik xarakter daşıya bilər.</p>
+<p>Alqoritm məsələnin özündən fərqlənir: məsələ nəyi tapmağı tələb edir, alqoritm isə nəticəyə hansı addımlarla çatmağı göstərir. Eyni məsələni müxtəlif alqoritmlərlə həll etmək mümkündür.</p>
+<h4>2. Məsələnin kompüterdə həllinin mərhələləri</h4>
+<ol><li><strong>Məsələnin qoyuluşu:</strong> giriş verilənləri, tələb olunan nəticə və məhdudiyyətlər müəyyən edilir.</li><li><strong>Riyazi və ya məntiqi model:</strong> məsələ düstur, qayda və əlaqələrlə ifadə olunur.</li><li><strong>Alqoritmin qurulması:</strong> həll addımları və onların ardıcıllığı müəyyən edilir.</li><li><strong>Proqramlaşdırma:</strong> alqoritm proqramlaşdırma dilində yazılır.</li><li><strong>Yoxlama və sazlama:</strong> proqram test verilənləri ilə yoxlanır, səhvlər aradan qaldırılır.</li><li><strong>İcra və nəticələrin təhlili:</strong> proqram işlədilir, nəticə qiymətləndirilir.</li></ol>
+<p><strong>Yadda saxla:</strong> alqoritm proqramdan əvvəl gəlir. Proqram alqoritmin konkret proqramlaşdırma dilində ifadəsidir.</p>
+<h4>3. Alqoritmin əsas xassələri</h4>
+<table class="master-table"><thead><tr><th>Xassə</th><th>Məzmunu</th><th>Nümunə və yaddaş qeydi</th></tr></thead><tbody>
+<tr><td><strong>Diskretlik</strong></td><td>Həll prosesi ayrı-ayrı, bir-birindən seçilən addımlardan ibarət olmalıdır.</td><td>Əvvəl ədədləri daxil et, sonra cəmi hesabla, sonda nəticəni göstər.</td></tr>
+<tr><td><strong>Müəyyənlik (determinlik)</strong></td><td>Hər addım birmənalı olmalı, eyni vəziyyətdə icraçı üçün aydın göstəriş verməlidir.</td><td>“Bir az artır” qeyri-dəqiqdir; “x qiymətini 1 vahid artır” konkretdir.</td></tr>
+<tr><td><strong>Kütləvilik</strong></td><td>Alqoritm yalnız bir konkret giriş üçün deyil, nəzərdə tutulmuş eyni tipli məsələlərin hamısı üçün yararlı olmalıdır.</td><td>İki ədədin cəmini hesablayan alqoritm müxtəlif a və b qiymətləri ilə işləməlidir.</td></tr>
+<tr><td><strong>Nəticəlilik (sonluluq)</strong></td><td>Alqoritm sonlu sayda addımdan sonra dayanmalı və nəticə verməlidir.</td><td>Şərti heç vaxt dəyişməyən sonsuz dövr nəticəlilik prinsipini pozur.</td></tr>
+</tbody></table>
+<p><strong>İmtahan nüansı:</strong> diskretlik addımların ayrılığını, müəyyənlik addımların birmənalılığını, kütləvilik eyni tipli müxtəlif girişlərə tətbiqi, nəticəlilik isə sonlu müddətdə dayanmağı bildirir. Bu anlayışları bir-biri ilə qarışdırma.</p>
+<h4>4. İcraçı və komandalar sistemi</h4>
+<p><strong>İcraçı</strong> alqoritmin göstərişlərini yerinə yetirən şəxs, qurğu və ya proqram mühitidir. İcraçının <strong>komandalar sistemi</strong> onun başa düşdüyü və yerinə yetirə bildiyi bütün əmrlər toplusudur. Məsələn, robot yalnız “irəli get”, “sağa dön” və “dayan” komandalarını tanıyırsa, ona “sol yuxarıdakı qutunu götür” demək üçün bu əmri sadə komandalarla dəqiqləşdirmək lazımdır.</p>
+<p>İcraçının imkanları məhduddur: alqoritm həmin icraçının komandalar sisteminə uyğun qurulmalıdır. İcraçının işləyə bildiyi vəziyyətlər və obyektlər onun mühitini təşkil edir.</p>
+<h4>5. Alqoritmin təsvir üsulları</h4>
+<ul><li><strong>Sözlə (təbii dildə):</strong> addımlar adi dildə izah edilir. Oxunması asandır, lakin uzun və mürəkkəb məsələlərdə qeyri-dəqiqlik yarana bilər.</li><li><strong>Qrafik üsul (blok-sxem):</strong> əməliyyatlar standart həndəsi fiqurlarla və istiqamət oxları ilə göstərilir.</li><li><strong>Alqoritmik dil və psevdokod:</strong> əmrlər proqramlaşdırma dilinə bənzər, lakin daha sadə və dildən asılı olmayan yazılışla verilir.</li><li><strong>Proqramlaşdırma dilində:</strong> alqoritm kompüterdə icra edilə bilən sintaksis qaydaları ilə yazılır.</li></ul>
+<h4>6. Blok-sxemin əsas işarələri</h4>
+<table class="master-table"><thead><tr><th>Fiqur</th><th>Adı</th><th>İstifadəsi</th></tr></thead><tbody>
+<tr><td>Oval / yumru künclü terminator</td><td>Başlanğıc / Son</td><td>Alqoritmin başlanmasını və tamamlanmasını göstərir.</td></tr>
+<tr><td>Düzbucaqlı</td><td>Proses</td><td>Hesablama və mənimsətmə əməliyyatları: <code>s=a+b</code>.</td></tr>
+<tr><td>Paraleloqram</td><td>Daxiletmə / Xaricetmə</td><td>Verilənlərin daxil edilməsi və nəticənin çıxarılması.</td></tr>
+<tr><tr><td>Romb</td><td>Şərt</td><td>Məntiqi şərtin yoxlanması; adətən “Bəli” və “Xeyr” çıxışları olur.</td></tr>
+<tr><td>Ox</td><td>İdarəetmə xətti</td><td>İcra ardıcıllığının istiqamətini göstərir.</td></tr>
+<tr><tr><td>Kiçik dairə / birləşdirici</td><td>Birləşdirici</td><td>Blok-sxemin müxtəlif hissələrində axını əlaqələndirir.</td></tr>
+</tbody></table>
+<p>Blok-sxemdə rombun iki çıxışı şərtin nəticəsinə uyğun ayrılır. Şərt doğru olduqda bir qol, yanlış olduqda digər qol seçilir. Oxların istiqamətini izləmədən sxemi oxumaq olmaz.</p>
+<h4>7. Sadə nümunə: iki ədədin cəmi</h4>
+<p><strong>Verilir:</strong> a və b. <strong>Tapılsın:</strong> s=a+b.</p>
+<ol><li>Başla.</li><li>a və b qiymətlərini daxil et.</li><li>s=a+b hesabla.</li><li>s nəticəsini göstər.</li><li>Son.</li></ol>
+<p>Psevdokod:</p><pre><code>BAŞLA
+  DAXİL ET a, b
+  s ← a + b
+  ÇIXIŞ s
+SON</code></pre>
+<p>a=7, b=−2 olduqda s=7+(−2)=5. Burada giriş verilənləri a və b, çıxış veriləni isə s-dir.</p>
+<h4>8. Dəyişən, sabit və mənimsətmə</h4>
+<p><strong>Dəyişən</strong> icra zamanı qiyməti dəyişə bilən adlı yaddaş sahəsidir. <strong>Sabit</strong> isə alqoritmin gedişində dəyişməyən qiymətdir. <code>x ← 5</code> yazılışı x dəyişəninə 5 qiymətinin mənimsədilməsini bildirir.</p>
+<p><code>x ← x + 1</code> bərabərlik deyil, mənimsətmə əmridir: əvvəlki x qiymətinin üzərinə 1 əlavə olunur və yeni nəticə yenidən x-də saxlanılır. Məsələn, x=4 idisə, əmrdən sonra x=5 olur.</p>
+<h4>Özünü yoxla — Dərs 07.1</h4>
+<details class="master-task"><summary>1. Alqoritm nədir?</summary><p><strong>Cavab:</strong> Müəyyən tip məsələnin həlli üçün icra olunan dəqiq, sonlu və ardıcıl göstərişlər toplusudur.</p></details>
+<details class="master-task"><summary>2. Addımların ayrı-ayrı mərhələlərdən ibarət olması hansı xassədir?</summary><p><strong>Cavab:</strong> Diskretlik.</p></details>
+<details class="master-task"><summary>3. Eyni tipli məsələlərin müxtəlif giriş qiymətləri üçün yararlılıq hansı xassədir?</summary><p><strong>Cavab:</strong> Kütləvilik.</p></details>
+<details class="master-task"><summary>4. Hər addımın birmənalı olması nə adlanır?</summary><p><strong>Cavab:</strong> Müəyyənlik (determinlik).</p></details>
+<details class="master-task"><summary>5. Sonlu sayda addımdan sonra nəticənin alınması hansı xassədir?</summary><p><strong>Cavab:</strong> Nəticəlilik (sonluluq).</p></details>
+<details class="master-task"><summary>6. Blok-sxemdə hesablama hansı fiqurla göstərilir?</summary><p><strong>Cavab:</strong> Düzbucaqlı proses bloku ilə.</p></details>
+<details class="master-task"><summary>7. Şərt hansı fiqurla göstərilir?</summary><p><strong>Cavab:</strong> Rombla.</p></details>
+<details class="master-task"><summary>8. Verilənlərin daxil edilməsi və nəticənin çıxarılması hansı fiqurdur?</summary><p><strong>Cavab:</strong> Paraleloqram.</p></details>
+<details class="master-task"><summary>9. İcraçı və komandalar sistemi nə deməkdir?</summary><p><strong>Cavab:</strong> İcraçı əmrləri yerinə yetirən subyektdir; komandalar sistemi isə onun tanıdığı və icra edə bildiyi əmrlərin toplusudur.</p></details>
+<details class="master-task"><summary>10. x=8 olduqda x ← x−3 əmrindən sonra x neçə olar?</summary><p><strong>Cavab:</strong> 5. Əvvəlki qiymətdən 3 çıxılır və nəticə yenidən x-ə yazılır.</p></details>
+</section></details>
+<details class="master-lesson" id="master-lesson-07-02"><summary>Dərs 07.2 — Alqoritmin tipik strukturları</summary>
+<section class="master-lesson-body">
+<h4>1. Xətti alqoritm</h4>
+<p><strong>Xətti strukturda</strong> əmrlər ardıcıl yerinə yetirilir; şərtə görə qol seçimi və təkrarlanan dövr yoxdur. Hər addımdan sonra növbəti addıma keçilir.</p>
+<p>Nümunə: düzbucaqlının eni a və uzunluğu b verilib. Perimetr <code>P=2(a+b)</code> düsturu ilə hesablanır.</p>
+<pre><code>BAŞLA
+  DAXİL ET a, b
+  P ← 2 * (a + b)
+  ÇIXIŞ P
+SON</code></pre>
+<p>a=4, b=7 olduqda P=2×(4+7)=22.</p>
+<h4>2. Budaqlanan alqoritm</h4>
+<p><strong>Budaqlanan strukturda</strong> şərtin nəticəsindən asılı olaraq icra istiqaməti seçilir. Şərt məntiqi ifadədir və doğru (True) və ya yanlış (False) qiymət alır.</p>
+<ul><li><strong>Natamam budaqlanma:</strong> şərtin yalnız bir nəticəsi üçün ayrıca əməliyyat göstərilir; digər halda həmin əməliyyat buraxılır.</li><li><strong>Tam budaqlanma:</strong> şərtin həm doğru, həm də yanlış nəticəsi üçün fərqli əməliyyatlar nəzərdə tutulur.</li></ul>
+<p>Nümunə — ədədin müsbət və ya müsbət olmadığını yoxlama:</p>
+<pre><code>BAŞLA
+  DAXİL ET x
+  ƏGƏR x > 0 İSƏ
+      ÇIXIŞ "Müsbət"
+  ƏKS HALDA
+      ÇIXIŞ "Müsbət deyil"
+  SON
+SON</code></pre>
+<p>x=6 üçün birinci qol, x=0 və x=−4 üçün ikinci qol seçilir. Diqqət: <code>x ≥ 0</code> ilə <code>x > 0</code> eyni şərt deyil; bərabərlik sərhəd qiymətinin hansı qola düşdüyünü dəyişir.</p>
+<h4>3. Mürəkkəb şərtlər</h4>
+<p>Şərtlər <strong>VƏ (AND)</strong>, <strong>VƏ YA (OR)</strong> və <strong>DEYİL (NOT)</strong> məntiqi əməliyyatları ilə birləşdirilə bilər.</p>
+<table class="master-table"><thead><tr><th>A</th><th>B</th><th>A VƏ B</th><th>A VƏ YA B</th></tr></thead><tbody>
+<tr><td>Yanlış</td><td>Yanlış</td><td>Yanlış</td><td>Yanlış</td></tr>
+<tr><td>Yanlış</td><td>Doğru</td><td>Yanlış</td><td>Doğru</td></tr>
+<tr><td>Doğru</td><td>Yanlış</td><td>Yanlış</td><td>Doğru</td></tr>
+<tr><td>Doğru</td><td>Doğru</td><td>Doğru</td><td>Doğru</td></tr>
+</tbody></table>
+<p><code>NOT A</code> A-nın əks qiymətini verir. Məsələn, <code>x≥1 VƏ x≤5</code> şərti x-in [1;5] aralığında olmasını yoxlayır.</p>
+<h4>4. Dövri alqoritm</h4>
+<p><strong>Dövr</strong> müəyyən əmrlər qrupunun şərtdən və ya sayğacdan asılı olaraq təkrar icra edilməsidir. Təkrarlanan əmrlər qrupu dövrün <strong>gövdəsi</strong> adlanır.</p>
+<ul><li><strong>Ön şərtli dövr:</strong> şərt gövdədən əvvəl yoxlanır. Şərt başlanğıcdan yanlış olarsa, gövdə heç icra edilməyə bilər. Bir çox dildə <code>while</code> buna nümunədir.</li><li><strong>Son şərtli dövr:</strong> şərt gövdədən sonra yoxlanır; buna görə gövdə ən azı bir dəfə icra olunur. Bir çox dildə <code>do...while</code> buna nümunədir.</li><li><strong>Parametrli dövr:</strong> təkrarların sayı və ya sayğacın başlanğıc, son və addım qiymətləri əvvəlcədən müəyyən edilir. <code>for</code> tipli dövr nümunədir.</li></ul>
+<p><strong>Vacib:</strong> dövrün bitməsi üçün idarəedici dəyişən və ya vəziyyət şərtin dəyişməsinə səbəb olmalıdır. Əks halda sonsuz dövr yarana bilər.</p>
+<h4>5. Dövrün addımının və sərhədinin təhlili</h4>
+<p>Məsələn, <code>i=1</code>-dən başlayaraq <code>i≤5</code> şərti ödənənədək hər dəfə <code>i←i+2</code> icra edilirsə, i qiymətləri 1, 3, 5 olur. Növbəti qiymət 7-dir və 7≤5 yanlış olduğundan dövr dayanır. Deməli, gövdə 3 dəfə icra olunub.</p>
+<p>Əgər şərt <code>i&lt;5</code> olsaydı, qiymətlər 1 və 3 olardı; 5 sərhəd qiyməti daxil edilməzdi.</p>
+<h4>6. Daxil edilmiş (iç-içə) dövrlər</h4>
+<p>Bir dövrün gövdəsində başqa dövr yerləşirsə, buna iç-içə dövr deyilir. Xarici dövrün hər bir iterasiyasında daxili dövr öz təkrarlarını yerinə yetirir. Xarici dövr 3, daxili dövr 4 dəfə işləyirsə və daxili dövr hər xarici iterasiyada tam başa çatırsa, daxili gövdə ümumilikdə 3×4=12 dəfə icra edilir.</p>
+<h4>7. Alt alqoritm</h4>
+<p><strong>Alt alqoritm</strong> əsas alqoritmdə bir neçə dəfə istifadə oluna bilən, ayrıca adlandırılmış əmrlər qrupudur. O, təkrarlanan hissələrin yenidən yazılmasını azaldır, quruluşu anlaşıqlı edir. Alt alqoritmə verilən giriş qiymətləri parametr, geri qaytardığı nəticə isə çıxış ola bilər.</p>
+<h4>8. Üç əsas strukturun müqayisəsi</h4>
+<table class="master-table"><thead><tr><th>Struktur</th><th>İdarəetmə prinsipi</th><th>Tipik nümunə</th></tr></thead><tbody>
+<tr><td>Xətti</td><td>Əmrlər ardıcıl icra olunur.</td><td>İki ədədin cəmini hesablamaq.</td></tr>
+<tr><td>Budaqlanan</td><td>Şərtin nəticəsinə görə qol seçilir.</td><td>Ədədin müsbət olub-olmadığını yoxlamaq.</td></tr>
+<tr><td>Dövri</td><td>Əmrlər qrupu təkrar icra olunur.</td><td>1-dən N-ə qədər ədədlərin cəmini tapmaq.</td></tr>
+</tbody></table>
+<h4>Özünü yoxla — Dərs 07.2</h4>
+<details class="master-task"><summary>1. Əmrlərin ardıcıl və şərtsiz icrası hansı strukturdur?</summary><p><strong>Cavab:</strong> Xətti struktur.</p></details>
+<details class="master-task"><summary>2. Şərtin hər iki nəticəsi üçün ayrıca əməliyyat verilirsə, budaqlanma necə adlanır?</summary><p><strong>Cavab:</strong> Tam budaqlanma.</p></details>
+<details class="master-task"><summary>3. Şərtin yalnız bir nəticəsi üçün əməliyyat nəzərdə tutulursa?</summary><p><strong>Cavab:</strong> Natamam budaqlanma.</p></details>
+<details class="master-task"><summary>4. Dövrün təkrar icra olunan əmrlər qrupu necə adlanır?</summary><p><strong>Cavab:</strong> Dövrün gövdəsi.</p></details>
+<details class="master-task"><summary>5. Ön şərtli dövrün gövdəsi sıfır dəfə icra oluna bilərmi?</summary><p><strong>Cavab:</strong> Bəli. Şərt ilk yoxlamada yanlış olarsa, gövdəyə daxil olunmur.</p></details>
+<details class="master-task"><summary>6. Son şərtli dövrün gövdəsi minimum neçə dəfə icra olunur?</summary><p><strong>Cavab:</strong> Bir dəfə.</p></details>
+<details class="master-task"><summary>7. İç-içə dövr nədir?</summary><p><strong>Cavab:</strong> Bir dövrün gövdəsində başqa dövrün yerləşməsidir.</p></details>
+<details class="master-task"><summary>8. 1-dən 9-a qədər i←i+2 addımı ilə gedən dövrün i qiymətləri hansılardır?</summary><p><strong>Cavab:</strong> 1, 3, 5, 7, 9. Şərt i≤9 olduqda beş qiymət alınır.</p></details>
+<details class="master-task"><summary>9. Dövrün idarəedici dəyişəni dəyişmirsə hansı problem yarana bilər?</summary><p><strong>Cavab:</strong> Şərt daim doğru qalarsa sonsuz dövr yarana bilər.</p></details>
+<details class="master-task"><summary>10. 4 təkrarlı xarici və hər dəfə 3 təkrarlı daxili dövrdə daxili gövdə neçə dəfə işləyir?</summary><p><strong>Cavab:</strong> 4×3=12 dəfə.</p></details>
+</section></details>
+<details class="master-lesson" id="master-lesson-07-03"><summary>Dərs 07.3 — Alqoritmlərin izlənməsi, iz cədvəli və həll nümunələri</summary>
+<section class="master-lesson-body">
+<h4>1. Alqoritmi izləmək nədir?</h4>
+<p>Verilmiş alqoritmin nəticəsini tapmaq üçün əmrləri göstərilən ardıcıllıqla icra edib dəyişənlərin qiymətlərini hər addımdan sonra qeyd etmək lazımdır. Bu üsul <strong>izləmə (trace)</strong> adlanır. Ən etibarlı üsul iz cədvəli qurmaqdır.</p>
+<p>İz cədvəlində dəyişənlərin hər biri üçün ayrıca sütun açılır. Mənimsətmə əmri icra olunduqda yalnız uyğun dəyişənin yeni qiyməti yazılır; digər dəyişənlərin qiyməti dəyişmirsə, olduğu kimi qalır.</p>
+<h4>2. Nümunə 1 — ardıcıl mənimsətmə</h4>
+<pre><code>a ← 4
+b ← a + 3
+a ← b - 2
+c ← a + b</code></pre>
+<table class="master-table"><thead><tr><th>Addım</th><th>a</th><th>b</th><th>c</th><th>İzah</th></tr></thead><tbody>
+<tr><td>1</td><td>4</td><td>—</td><td>—</td><td>a-ya 4 mənimsədilir.</td></tr>
+<tr><td>2</td><td>4</td><td>7</td><td>—</td><td>b=4+3.</td></tr>
+<tr><td>3</td><td>5</td><td>7</td><td>—</td><td>a=7−2.</td></tr>
+<tr><td>4</td><td>5</td><td>7</td><td>12</td><td>c=5+7.</td></tr>
+</tbody></table>
+<p><strong>Nəticə:</strong> a=5, b=7, c=12. Əmrlərin sırası dəyişdirilsə, nəticə də dəyişə bilər.</p>
+<h4>3. Nümunə 2 — şərtli alqoritm</h4>
+<pre><code>x ← 12
+ƏGƏR x MOD 2 = 0 İSƏ
+    y ← x / 2
+ƏKS HALDA
+    y ← 3 * x
+ÇIXIŞ y</code></pre>
+<p>12 MOD 2=0 olduğuna görə şərt doğrudur və y=12/2=6 alınır. Əgər x=7 olsaydı, şərt yanlış olardı və y=3×7=21 hesablanardı.</p>
+<h4>4. Nümunə 3 — cəmin dövrlə hesablanması</h4>
+<p>1-dən 4-ə qədər natural ədədlərin cəmini hesablayaq:</p>
+<pre><code>S ← 0
+i ← 1
+NƏ QƏDƏR i ≤ 4:
+    S ← S + i
+    i ← i + 1
+ÇIXIŞ S</code></pre>
+<table class="master-table"><thead><tr><th>İterasiya</th><th>Dövrə girişdə i</th><th>S hesablanandan sonra</th><th>i artırıldıqdan sonra</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>0+1=1</td><td>2</td></tr>
+<tr><td>2</td><td>2</td><td>1+2=3</td><td>3</td></tr>
+<tr><td>3</td><td>3</td><td>3+3=6</td><td>4</td></tr>
+<tr><td>4</td><td>4</td><td>6+4=10</td><td>5</td></tr>
+</tbody></table>
+<p>i=5 olduqda 5≤4 şərti yanlışdır və dövr dayanır. <strong>Cavab: S=10.</strong></p>
+<h4>5. Nümunə 4 — addımın iki olması</h4>
+<pre><code>S ← 0
+i ← 2
+NƏ QƏDƏR i ≤ 8:
+    S ← S + i
+    i ← i + 2</code></pre>
+<p>i qiymətləri 2, 4, 6, 8 olur. S=2+4+6+8=20. Dövr 4 dəfə işləyir. Addım 2 olduğuna görə 3, 5, 7 qiymətləri dövrə daxil olmur.</p>
+<h4>6. Nümunə 5 — şərtli maksimumun tapılması</h4>
+<p>a, b, c ədədlərinin maksimumunu tapmaq üçün əvvəl M=a götürülür. Əgər b&gt;M olarsa M=b edilir; sonra c&gt;M olarsa M=c edilir. Sonda M ən böyük qiyməti saxlayır.</p>
+<pre><code>M ← a
+ƏGƏR b > M İSƏ M ← b
+ƏGƏR c > M İSƏ M ← c
+ÇIXIŞ M</code></pre>
+<p>a=−2, b=5, c=3 olduqda M əvvəl −2, sonra 5 olur; 3&gt;5 şərti yanlış olduğuna görə M=5 qalır.</p>
+<h4>7. MOD və tam bölmə əməliyyatları</h4>
+<p><code>a MOD b</code> bölməsindən alınan qalığı, <code>a DIV b</code> isə tam bölmənin tam hissəsini ifadə edir (istifadə olunan dilin mənfi ədədlər üçün qaydasını ayrıca nəzərə almaq lazımdır). Məsələn, 17 DIV 5=3, 17 MOD 5=2. Ədədin cütlüyünü yoxlamaq üçün <code>n MOD 2 = 0</code> şərti istifadə olunur.</p>
+<h4>8. Alqoritm təhlilində tipik səhvlər</h4>
+<ul><li>Şərtin sərhədini səhv oxumaq: <code>&lt;</code> və <code>≤</code> fərqlidir.</li><li>Dövrün gövdəsində əmrlərin ardıcıllığını dəyişmək.</li><li>Sayğacın artırılmasını və ya azaldılmasını unutmaq.</li><li>Dövrün son iterasiyasından sonra şərti bir daha yoxlamamaq.</li><li><code>MOD</code> qalığı ilə <code>DIV</code> tam bölməsini qarışdırmaq.</li><li>Mənimsətməni riyazi bərabərlik kimi qəbul etmək.</li><li>Şərt doğru olduqda hansı budağın icra edildiyini səhv seçmək.</li></ul>
+<h4>9. Praktik tapşırıqlar — addım-addım cavablar</h4>
+<details class="master-task"><summary>Tapşırıq 1. x=5; x←x+4; x←x×2. Son x qiymətini tap.</summary><p><strong>Həll:</strong> x=5; sonra x=5+4=9; sonda x=9×2=18. <strong>Cavab: 18.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 2. a=10; b=3; c=a DIV b; d=a MOD b. c və d-ni tap.</summary><p><strong>Həll:</strong> 10 DIV 3=3, 10 MOD 3=1. <strong>Cavab: c=3, d=1.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 3. S=0; i=1; i≤5 olduqca S←S+i, i←i+1. S-ni tap.</summary><p><strong>Həll:</strong> S=1+2+3+4+5=15. <strong>Cavab: 15.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 4. S=0; i=2; i&lt;10 olduqca S←S+i, i←i+3. S-ni tap.</summary><p><strong>Həll:</strong> i=2, 5, 8. S=2+5+8=15. Sonra i=11 olur və 11&lt;10 yanlışdır. <strong>Cavab: 15.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 5. n=14 olarsa n MOD 2 nəticəsi nədir və ədəd cütdürmü?</summary><p><strong>Həll:</strong> 14-ün 2-yə bölünməsindən qalıq 0-dır. <strong>Cavab: 0; ədəd cütdür.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 6. x=−3; əgər x&gt;0 olarsa y=1, əks halda y=0. y-ni tap.</summary><p><strong>Həll:</strong> −3&gt;0 yanlışdır, buna görə əks halda qolu icra edilir. <strong>Cavab: y=0.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 7. S=1; i=1; i≤4 olduqca S←S×2, i←i+1. S-ni tap.</summary><p><strong>Həll:</strong> Başlanğıc S=1. Dörd təkrardan sonra S=2, 4, 8, 16 olur. <strong>Cavab: 16.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 8. a=8, b=11, c=−2. Maksimumu tapmaq alqoritminin nəticəsi nədir?</summary><p><strong>Həll:</strong> M=8; b&gt;M olduğundan M=11; c&gt;M yanlışdır. <strong>Cavab: 11.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 9. i=10-dan başlayaraq i≥4 olduqca i←i−2. Dövr gövdəsi neçə dəfə işləyər?</summary><p><strong>Həll:</strong> Dövrə giriş qiymətləri 10, 8, 6, 4 olur. Sonra i=2 və 2≥4 yanlışdır. <strong>Cavab: 4 dəfə.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 10. S=0; i=1; i≤3 olduqca S←S+i×2, i←i+1. S-ni tap.</summary><p><strong>Həll:</strong> S=2+4+6=12. <strong>Cavab: 12.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 11. x=3, y=4. Əgər x&lt;y və y&lt;6 olarsa z=1, əks halda z=0. z-ni tap.</summary><p><strong>Həll:</strong> 3&lt;4 doğrudur və 4&lt;6 doğrudur. VƏ əməliyyatında hər iki şərt doğru olduğuna görə <strong>z=1.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 12. S=0; i=1; i≤3 olduqca j=1-dən 2-yə qədər S←S+1. S neçə olar?</summary><p><strong>Həll:</strong> Xarici dövr 3, daxili dövr hər dəfə 2 dəfə işləyir. S hər icrada 1 artır. 3×2=6 icra. <strong>Cavab: S=6.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 13. a=6; b=2; a←a+b; b←a−b. Son a və b-ni tap.</summary><p><strong>Həll:</strong> Birinci əmrdən sonra a=8, b=2. İkinci əmrdə b=8−2=6. <strong>Cavab: a=8, b=6.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 14. i=1; i&lt;5 şərti ilə i←i+2. Dövr gövdəsi neçə dəfə icra olunur?</summary><p><strong>Həll:</strong> i=1 şərti doğrudur; sonra i=3 olur və şərt doğrudur; sonra i=5 olur və 5&lt;5 yanlışdır. <strong>Cavab: 2 dəfə.</strong></p></details>
+<details class="master-task"><summary>Tapşırıq 15. S=0; i=5; i&gt;0 olduqca S←S+i, i←i−2. S-ni tap.</summary><p><strong>Həll:</strong> i=5, 3, 1 qiymətlərində S=5+3+1=9. Sonra i=−1 və şərt yanlış olur. <strong>Cavab: 9.</strong></p></details>
+<h4>10. DİM üslubunda mövzu yoxlaması</h4>
+<details class="master-task"><summary>1. Alqoritmin xassələrinə aid düzgün uyğunluğu seçin: 1) Diskretlik 2) Müəyyənlik 3) Kütləvilik 4) Nəticəlilik. A) Sonlu addımda dayanma B) Addımların ayrılığı C) Müxtəlif eyni tipli girişlər üçün tətbiq D) Birmənalı göstəriş.</summary><p><strong>Cavab:</strong> 1–B, 2–D, 3–C, 4–A.</p></details>
+<details class="master-task"><summary>2. Blok-sxem fiqurlarını uyğunlaşdırın: 1) Romb 2) Paraleloqram 3) Düzbucaqlı. A) Hesablama B) Şərt C) Giriş/çıxış.</summary><p><strong>Cavab:</strong> 1–B, 2–C, 3–A.</p></details>
+<details class="master-task"><summary>3. Hansı strukturda əmrlər şərtsiz ardıcıl yerinə yetirilir?</summary><p><strong>Cavab:</strong> Xətti struktur.</p></details>
+<details class="master-task"><summary>4. Son şərtli dövrün əsas fərqi nədir?</summary><p><strong>Cavab:</strong> Şərt gövdədən sonra yoxlanır və gövdə ən azı bir dəfə icra olunur.</p></details>
+<details class="master-task"><summary>5. S=0; i=1; i≤4 olduqca S←S+i; i←i+1. Dövr bitdikdə S neçədir?</summary><p><strong>Cavab:</strong> 10.</p></details>
+<details class="master-task"><summary>6. 23 DIV 4 və 23 MOD 4 qiymətlərini tapın.</summary><p><strong>Cavab:</strong> 23 DIV 4=5; 23 MOD 4=3.</p></details>
+<details class="master-task"><summary>7. x=5 üçün (x&gt;3 VƏ x&lt;5) şərtinin nəticəsi nədir?</summary><p><strong>Cavab:</strong> Yanlış. x&gt;3 doğrudur, lakin 5&lt;5 yanlışdır; VƏ üçün hər iki hissə doğru olmalıdır.</p></details>
+<details class="master-task"><summary>8. i=2-dən başlayıb i≤10 olduqca i←i+4 əmri icra edilirsə, gövdə neçə dəfə işləyər?</summary><p><strong>Cavab:</strong> 3 dəfə: i=2, 6, 10.</p></details>
+<details class="master-task"><summary>9. x=9; y=2; x←x DIV y; y←x MOD y. Son x və y qiymətləri?</summary><p><strong>Cavab:</strong> x=4, sonra y=4 MOD 2=0. Nəticə x=4, y=0.</p></details>
+<details class="master-task"><summary>10. Xarici dövr 5, daxili dövr 4 dəfə təkrarlanırsa, daxili gövdə neçə dəfə icra olunur?</summary><p><strong>Cavab:</strong> 5×4=20 dəfə.</p></details>
+</section></details>
+</details>
 <details class="dim-topic master-topic"><summary>08 · Proqram təminatı və onun təsnifatı <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Sistem, tətbiqi və instrumental proqram təminatı.</li><li>Translyatorlar, kompilyator və interpretator.</li><li>Proqramların quraşdırılması, lisenziyalar və utilitlər.</li></ul></details>
 <details class="dim-topic master-topic"><summary>09 · Əməliyyat sistemləri <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları.</li><li>Fayl, qovluq, fayl sistemi və istifadəçi interfeysi.</li><li>Proseslər, yaddaşın və qurğuların idarə olunması.</li></ul></details>
 <details class="dim-topic master-topic"><summary>10 · Microsoft Windows <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>İş masası, Start menyusu, tapşırıqlar paneli və pəncərələr.</li><li>File Explorer, fayl/qovluq əməliyyatları, axtarış və qısayollar.</li><li>Parametrlər, idarəetmə vasitələri və Windows 10/11 üzrə imtahan nüansları.</li></ul></details>
