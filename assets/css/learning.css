@@ -866,3 +866,14 @@
 .mini-ppt-body{display:flex;gap:10px;height:84px;padding:7px}.mini-thumbs{width:28%;padding:5px;background:#fff;border:1px solid #c4cfdd;line-height:1.6}.mini-slide{flex:1;padding:12px;background:#fff;border:1px solid #c4cfdd}.mini-slide b{color:#2563eb}.mini-access-nav{float:left;width:32%;height:112px;padding:8px;background:#dce6f3;line-height:2}.mini-access-grid{margin-left:35%;padding:7px;background:#fff;display:grid;gap:7px}.mini-access-grid div{font-weight:700;color:#2563eb}.mini-access-grid span{border-bottom:1px solid #dbe3ef}
 .office-recognition-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line,#dbe3ef)}
 @media(max-width:700px){.office-recognition-grid{grid-template-columns:1fr}.office-recognition-total{align-items:flex-start;flex-direction:column}}
+
+/* Office command-path practice */
+.office-command-suite{margin:24px 0;padding:clamp(16px,3vw,26px);border:1px solid var(--line,#dbe3ef);border-radius:18px;background:var(--surface,#fff)}
+.office-command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.office-command-card{padding:16px;border:1px solid var(--line,#dbe3ef);border-radius:14px;background:var(--card,#fff);min-width:0}
+.office-command-card h4{margin:0 0 9px}.office-command-card p{line-height:1.55}
+.office-command-card label{display:block;font-weight:650;margin:12px 0 6px}
+.office-command-card select{width:100%;min-height:42px;padding:8px;border:1px solid var(--line,#cbd5e1);border-radius:8px;background:var(--surface,#fff);color:inherit}
+.office-command-card button{padding:9px 14px;border:0;border-radius:8px;background:var(--accent,#2563eb);color:#fff;font-weight:650;cursor:pointer}
+.office-command-card button:disabled{opacity:.55;cursor:default}
+@media(max-width:700px){.office-command-grid{grid-template-columns:1fr}}
