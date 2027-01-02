@@ -527,6 +527,32 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="lab-status" id="dc01EventFeedback" aria-live="polite">Addımı seç, əmri və gözlənilən logu nəzərdən keçir.</div>
 <div class="lab-warning">Event ID-lərin görünməsi audit alt-kateqoriyalarının, Windows Server versiyasının və domain controller siyasətinin konfiqurasiyasından asılıdır. Audit logunda hadisə tapılmırsa, əvvəlcə audit siyasətini, log vaxtını, hostu və filtr şərtlərini yoxla.</div>
 </div>
+<div class="net-card" id="gpoHardeningLab" style="margin:18px 0">
+<h3>GPO Security Hardening — DC01 və domen mühitinin qorunması</h3>
+<p class="lab-help">Bu modul GPO təhlükəsizlik parametrlərini planlamaq və yoxlamaq üçündür. Dəyişiklikləri əvvəlcə ayrıca test OU/GPO-da sına; domen səviyyəsində parol və hesab kilidlənməsi siyasətləri geniş təsir göstərə bilər.</p>
+<div class="lab-warning"><strong>Vacib:</strong> Lockout həddini həddən artıq aşağı seçmək hesabların kütləvi kilidlənməsinə səbəb ola bilər. RDP-ni söndürmək və ya firewall qaydalarını sərtləşdirmək uzaqdan idarəetməni kəsə bilər. Əvvəlcə konsol çıxışı, geri qaytarma planı və təsdiqlənmiş dəyişiklik pəncərəsi olmalıdır.</div>
+<label for="hardeningControl" style="display:block;margin-top:12px">Yoxlanacaq təhlükəsizlik nəzarəti</label>
+<select id="hardeningControl" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="password">Parol siyasəti</option><option value="lockout">Account Lockout Policy</option><option value="rdp">RDP və Network Level Authentication</option><option value="firewall">Windows Defender Firewall</option><option value="uac">UAC və administrator imtiyazları</option><option value="smb">SMB təhlükəsizliyi</option>
+</select>
+<div id="hardeningGuide" class="lab-status" aria-live="polite"></div>
+<h4 style="margin-top:14px">GPO yolu və yoxlama əmri</h4>
+<p class="lab-help" id="hardeningPath"></p>
+<pre class="lab-output" id="hardeningCommand"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyHardeningCommand" type="button">Yoxlama əmrini kopyala</button></div>
+<div class="lab-status" id="hardeningCopyStatus" aria-live="polite">Əmrlər yalnız vəziyyəti oxuyur; GPO dəyişdirmir.</div>
+<h4 style="margin-top:14px">Tətbiqdən əvvəl yoxlama siyahısı</h4>
+<div id="hardeningChecklist" class="lab-status"></div>
+<label for="hardeningDecision" style="display:block;margin-top:12px">Ssenari üzrə düzgün yanaşma</label>
+<select id="hardeningDecision" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Cavab seç...</option>
+<option value="test">Əvvəl test GPO/OU-da tətbiq et, nəticəni gpresult ilə yoxla və geri qaytarma planını saxla</option>
+<option value="domain">Parametri dərhal Default Domain Policy-də dəyiş və bütün serverləri yenidən başlat</option>
+<option value="disable">Problem ehtimalına görə bütün təhlükəsizlik nəzarətlərini söndür</option>
+</select>
+<button class="lab-btn" id="checkHardeningDecision" type="button">Cavabı yoxla</button>
+<div class="lab-status" id="hardeningFeedback" aria-live="polite">Nəzarətin təsirini nəzərə alaraq cavab seç.</div>
+</div>
 <div class="net-card" style="margin:18px 0">
 <h3>Linux auth.log analizi</h3>
 <p class="lab-help">Aşağıdakı sətirlər sintetik Ubuntu/Debian tipli auth.log nümunələridir. Onları zaman ardıcıllığı və istifadəçi kontekstində təhlil et.</p>
