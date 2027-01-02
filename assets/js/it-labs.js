@@ -329,3 +329,39 @@ document.getElementById('checkDc01Event').addEventListener('click',()=>{
   out.textContent=chosen===expected?'Düzgün seçimdir. İndi Subject hesabı, Target/Object DN, DC hostu və timestamp sahələrini yoxla.':'Bu addım üçün uyğun əsas hadisə '+expected+'-dir. Audit siyasəti və uyğun SACL olmadan bəzi hadisələr qeydə alınmaya bilər.';
  }
 });
+
+/* GPO security-hardening guide: read-only verification commands only. */
+const hardeningControls={
+ password:{guide:'Domain hesabları üçün parol uzunluğu, mürəkkəblik, tarixçə və maksimum yaş siyasətini təşkilatın riskinə uyğun müəyyən et. Domain Password Policy adətən domen səviyyəsində tətbiq olunur; konkret OU üçün ayrıca Fine-Grained Password Policy (PSO) tələb oluna bilər.',path:'Group Policy Management → Forest → Domains → techcompany.local → Default Domain Policy (və ya təsdiqlənmiş domain-level GPO) → Computer Configuration → Policies → Windows Settings → Security Settings → Account Policies → Password Policy',command:'Import-Module ActiveDirectory\nGet-ADDefaultDomainPasswordPolicy | Format-List MinPasswordLength,ComplexityEnabled,PasswordHistoryCount,MaxPasswordAge,MinPasswordAge',check:'Dəyişiklikdən əvvəl cari siyasəti ixrac et/qeyd et; parol siyasətinin domenə təsirini və PSO prioritetini yoxla; istifadəçilərə kommunikasiya planı hazırla.'},
+ lockout:{guide:'Hesab kilidlənmə həddi, müşahidə pəncərəsi və kilid müddəti birlikdə qiymətləndirilməlidir. Çox aşağı hədd hücumçuya hesabları qəsdən kilidləmək imkanı verə bilər. Xidmət hesabları və köhnə saxlanmış etimadnamələri də nəzərə al.',path:'Group Policy Management → uyğun domain-level GPO → Computer Configuration → Policies → Windows Settings → Security Settings → Account Policies → Account Lockout Policy',command:'Import-Module ActiveDirectory\nGet-ADDefaultDomainPasswordPolicy | Format-List LockoutThreshold,LockoutDuration,LockoutObservationWindow',check:'Helpdesk unlock proseduru, monitorinq alertləri, xidmət hesabları və rollback addımları hazır olmalıdır.'},
+ rdp:{guide:'RDP-ni yalnız ehtiyac olan hostlarda və idarəetmə şəbəkəsindən əlçatan et. Network Level Authentication aktiv olmalıdır; RDP-ni internetə birbaşa açma. Firewall scope-u təsdiqlənmiş admin subnetləri ilə məhdudlaşdır.',path:'Computer Configuration → Policies → Administrative Templates → Windows Components → Remote Desktop Services → Remote Desktop Session Host → Security',command:'Get-ItemProperty "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp" -Name UserAuthentication,SecurityLayer -ErrorAction SilentlyContinue\nGet-NetFirewallRule -DisplayGroup "Remote Desktop" -ErrorAction SilentlyContinue | Select-Object DisplayName,Enabled,Profile',check:'Dəyişiklikdən əvvəl out-of-band/console çıxışı və ikinci idarəetmə sessiyası təsdiqlə; mövcud RDP bağlantısını kəsmə riski var.'},
+ firewall:{guide:'Domain, Private və Public profillərini ayrıca nəzərdən keçir. Default inbound davranışını, aktiv qaydaları və tətbiq istisnalarını yoxla. Bütün inbound trafikə icazə vermək əvəzinə zəruri xidmətlər üçün məhdud qaydalar saxla.',path:'Computer Configuration → Policies → Windows Settings → Security Settings → Windows Defender Firewall with Advanced Security',command:'Get-NetFirewallProfile | Select-Object Name,Enabled,DefaultInboundAction,DefaultOutboundAction\nGet-NetFirewallRule -Enabled True | Group-Object Direction,Action | Select-Object Name,Count',check:'Əvvəl test hostunda yoxla; DNS, AD, DHCP, idarəetmə və tətbiq asılılıqlarını təsdiqlə; uzaqdan idarəetmənin bloklanmadığına əmin ol.'},
+ uac:{guide:'Gündəlik iş üçün standart istifadəçi hesablarından istifadə et. Administrator hüquqlarını rol və ehtiyac əsasında ver; UAC bildirişlərini söndürməklə problemi həll etməyə çalışma. GPO Security Options və User Account Control parametrlərini nəzərdən keçir.',path:'Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options; həmçinin Computer Configuration → Policies → Windows Settings → Security Settings → Restricted Groups / Group Policy Preferences',command:'Get-ItemProperty "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" | Select-Object EnableLUA,ConsentPromptBehaviorAdmin,PromptOnSecureDesktop\nGet-LocalGroupMember -Group Administrators',check:'Təcili break-glass hesabı təhlükəsiz saxlanmalı və audit edilməlidir; administrator qrupundan üzvləri təsdiqsiz silmə.'},
+ smb:{guide:'SMBv1-i müasir mühitlərdə söndürmək və SMB signing/encryption tələblərini uyğunluq və performans testindən sonra tətbiq etmək olar. Köhnə NAS və tətbiqlərlə uyğunluğu əvvəlcədən yoxla.',path:'Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options; SMB signing parametrləri və Windows Features/SMB Server konfiqurasiyası',command:'Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol,EnableSMB2Protocol,EnableSecuritySignature,RequireSecuritySignature\nGet-SmbClientConfiguration | Select-Object EnableSecuritySignature,RequireSecuritySignature',check:'SMBv1 asılılığı, NAS/printer və köhnə tətbiqləri inventarlaşdır; server və client tələblərini ayrı yoxla; dəyişiklikdən sonra fayl paylaşımını test et.'}
+};
+const hardeningControl=document.getElementById('hardeningControl');
+function loadHardeningControl(){
+ const c=hardeningControls[hardeningControl.value];
+ document.getElementById('hardeningGuide').textContent=c.guide;
+ document.getElementById('hardeningPath').textContent=c.path;
+ document.getElementById('hardeningCommand').textContent=c.command;
+ document.getElementById('hardeningChecklist').textContent=c.check;
+ document.getElementById('hardeningCopyStatus').textContent='Əmr yalnız vəziyyəti oxuyur; GPO dəyişdirmir.';
+ document.getElementById('hardeningDecision').value='';
+ document.getElementById('hardeningFeedback').textContent='Nəzarətin təsirini nəzərə alaraq cavab seç.';
+}
+hardeningControl.addEventListener('change',loadHardeningControl);
+loadHardeningControl();
+document.getElementById('copyHardeningCommand').addEventListener('click',()=>{
+ const value=document.getElementById('hardeningCommand').textContent;
+ const status=document.getElementById('hardeningCopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Yoxlama əmri kopyalandı. Bu əmrlər konfiqurasiyanı dəyişmir.';}).catch(()=>{status.textContent='Kopyalama alınmadı; əmri əl ilə seçib kopyala.';});
+ }else{status.textContent='Brauzer kopyalama API-sini dəstəkləmir; əmri əl ilə seçib kopyala.';}
+});
+document.getElementById('checkHardeningDecision').addEventListener('click',()=>{
+ const choice=document.getElementById('hardeningDecision').value;
+ const out=document.getElementById('hardeningFeedback');
+ if(!choice){out.textContent='Əvvəlcə yanaşma seç.';return;}
+ out.textContent=choice==='test'?'Düzgündür. Test GPO/OU, dəyişiklik təsdiqi, gpresult ilə yoxlama və rollback planı təhlükəsiz tətbiqin əsas hissələridir.':'Bu yanaşma risklidir. Geniş domen siyasətini dərhal dəyişmək və ya nəzarətləri söndürmək xidmət kəsintisi və təhlükəsizlik boşluğu yarada bilər.';
+});
