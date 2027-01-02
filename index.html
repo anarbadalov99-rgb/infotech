@@ -41,7 +41,7 @@
       background: rgba(7, 17, 31, .84);
       border-bottom: 1px solid var(--line);
     }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position:relative; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.35rem; font-weight: 850; letter-spacing: -.6px; }
     .brand-mark {
       width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px;
@@ -261,12 +261,14 @@
       .about-panel { grid-template-columns: 1fr; }
       .profile-frame { max-width: 240px; }
     }
-    @media (max-width: 620px) {
-      .container { width: min(100% - 28px, 1160px); }
+    @media (max-width: 980px) {
       .nav { min-height: 68px; }
-      .menu-btn { display: inline-flex; }
-      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 17px 22px 22px; flex-direction: column; align-items: flex-start; gap: 15px; background: #09182a; border-bottom: 1px solid var(--line); }
+      .menu-btn { display: inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:42px; font-size:1.15rem; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index:60; max-height:calc(100vh - 82px); overflow-y:auto; padding: 16px 18px 20px; flex-direction: column; align-items: stretch; gap: 3px; background: rgba(9,24,42,.98); border:1px solid var(--line); border-top:0; border-radius:0 0 15px 15px; box-shadow:0 18px 35px rgba(0,0,0,.32); backdrop-filter:blur(16px); }
+      .nav-links a { display:flex; align-items:center; min-height:43px; padding:9px 10px; border-radius:9px; }
+      .nav-links a:hover,.nav-links a:focus-visible { background:rgba(56,213,232,.08); }
       .nav-links.open { display: flex; }
+
       h1 { letter-spacing: -1.7px; }
       .hero { padding: 55px 0 45px; }
       .hero-visual { min-height: 280px; }
@@ -379,7 +381,7 @@
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="InfoTech ana səhifə"><span class="brand-mark">IT</span><span>Info<span>Tech</span></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menyunu aç" aria-expanded="false">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menyunu aç" aria-controls="navLinks" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
         <a href="#home">Ana səhifə</a>
         <a href="#topics">İstiqamətlər</a>
@@ -2116,12 +2118,24 @@ vlan 20
     menuBtn.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Menyunu bağla' : 'Menyunu aç');
+      menuBtn.textContent = isOpen ? '✕' : '☰';
     });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
+    const closeNav = () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Menyunu aç');
+      menuBtn.textContent = '☰';
+    };
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        closeNav();
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (navLinks.classList.contains('open') && !navLinks.contains(event.target) && !menuBtn.contains(event.target)) closeNav();
     });
     document.getElementById('year').textContent = new Date().getFullYear();
 
