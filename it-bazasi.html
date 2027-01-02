@@ -500,6 +500,33 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 </div>
 <div class="lab-warning">İstehsalat domenində audit siyasətini dəyişməzdən əvvəl səlahiyyət, dəyişiklik təsdiqi, log həcmi, SIEM ötürülməsi və geri qaytarma planını yoxla. Real istifadəçi məlumatlarını təlim qeydlərinə köçürmə.</div>
 </div>
+<div class="net-card" id="dc01PracticeLab" style="margin:18px 0">
+<h3>DC01 real laboratoriya — Active Directory dəyişikliklərinin auditi</h3>
+<p class="lab-help">Bu addımları yalnız öz təcrid olunmuş <strong>techcompany.local</strong> təlim domenində icra et. Məqsəd test obyektləri yaratmaq, dəyişiklikləri Event Viewer-də tapmaq və nəticəni sənədləşdirməkdir. Əmrlər bu veb səhifədə icra olunmur.</p>
+<div class="lab-warning">Əvvəlcə DC01 snapshot/backup-ını yoxla, test OU-dan istifadə et, mövcud istifadəçi və qruplara toxunma. Güclü parolu real parol kimi bu səhifəyə yazma; nümunə parol əvəzinə öz mühitində təhlükəsiz şəkildə daxil et.</div>
+<label for="dc01Step" style="display:block;margin-top:12px">Laboratoriya addımı</label>
+<select id="dc01Step" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="ou">1 · Test OU yarat</option>
+<option value="user">2 · Test istifadəçi yarat</option>
+<option value="group">3 · Test qrupuna üzv əlavə et</option>
+<option value="gpo">4 · Audit GPO-nun tətbiqini yoxla</option>
+<option value="logs">5 · Security loglarını axtar</option>
+</select>
+<div id="dc01StepGuide" class="lab-status" aria-live="polite"></div>
+<h4 style="margin-top:14px">PowerShell nümunəsi</h4>
+<pre class="lab-output" id="dc01StepCommand">Import-Module ActiveDirectory</pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyDc01Command" type="button">Əmri kopyala</button></div>
+<div class="lab-status" id="dc01CopyStatus" aria-live="polite">Əmr yalnız öz test domenində istifadə üçündür.</div>
+<h4 style="margin-top:14px">Event Viewer-də yoxlama</h4>
+<p class="lab-help" id="dc01EventHint">Event Viewer → Windows Logs → Security</p>
+<label for="dc01EventChoice">Gözlənilən əsas Event ID</label>
+<select id="dc01EventChoice" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="">Event ID seç...</option><option value="4720">4720 — User account created</option><option value="4728">4728 — Member added to global group</option><option value="5136">5136 — Directory object modified</option><option value="4738">4738 — User account changed</option><option value="none">Bu addım birbaşa Security event yaratmır</option>
+</select>
+<button class="lab-btn" id="checkDc01Event" type="button">Yoxla</button>
+<div class="lab-status" id="dc01EventFeedback" aria-live="polite">Addımı seç, əmri və gözlənilən logu nəzərdən keçir.</div>
+<div class="lab-warning">Event ID-lərin görünməsi audit alt-kateqoriyalarının, Windows Server versiyasının və domain controller siyasətinin konfiqurasiyasından asılıdır. Audit logunda hadisə tapılmırsa, əvvəlcə audit siyasətini, log vaxtını, hostu və filtr şərtlərini yoxla.</div>
+</div>
 <div class="net-card" style="margin:18px 0">
 <h3>Linux auth.log analizi</h3>
 <p class="lab-help">Aşağıdakı sətirlər sintetik Ubuntu/Debian tipli auth.log nümunələridir. Onları zaman ardıcıllığı və istifadəçi kontekstində təhlil et.</p>
