@@ -140,6 +140,24 @@
 <details class="master-lesson-entry"><summary>Dərs 05.1 · İnformatika, informasiya və informasiya prosesləri</summary>
 <section class="master-lesson" id="master-lesson-05-01">
 <div class="master-lesson-head"><div><span class="dim-tag">Nəzəriyyə + nümunələr + praktika</span><h3>İnformatika və informasiyanın əsasları</h3><p>İnformatikanın predmeti, informasiya və verilən fərqi, informasiya xassələri, prosesləri, təqdimetmə formaları, informasiya sistemləri və mühafizəsi.</p></div><span class="course-level">Dərs 1 / 2</span></div>
+<div class="master-visual-card" id="information-process-map">
+ <div class="master-visual-heading"><span class="dim-tag">DİM fəsil 1 · İnformasiya prosesləri</span><h4>İnformasiya proseslərinin ardıcıllığı</h4><p>DİM proqramında əsas proseslər: toplanma, saxlanma, emal və ötürülmə. Aşağıdakı nümunədə hər mərhələni seçərək izahına bax.</p></div>
+ <div class="info-process-flow" role="group" aria-label="İnformasiya proseslərinin dörd mərhələsi">
+  <button type="button" class="info-process-step active" data-info-step="collect"><span>01</span><b>Toplanma</b><small>Məlumatı əldə et</small></button><span class="info-process-arrow">→</span>
+  <button type="button" class="info-process-step" data-info-step="store"><span>02</span><b>Saxlanma</b><small>Məlumatı qoruyub saxla</small></button><span class="info-process-arrow">→</span>
+  <button type="button" class="info-process-step" data-info-step="process"><span>03</span><b>Emal</b><small>Məlumatı dəyişdir / hesabla</small></button><span class="info-process-arrow">→</span>
+  <button type="button" class="info-process-step" data-info-step="transfer"><span>04</span><b>Ötürülmə</b><small>Qəbulediciyə çatdır</small></button>
+ </div>
+ <div class="info-process-explain" aria-live="polite"><b id="infoProcessTitle">Toplanma</b><p id="infoProcessText">Müəllim şagirdlərin qiymətlərini elektron jurnala daxil edir. İnformasiya mənbədən əldə olunur.</p></div>
+ <div class="office-check"><label for="infoProcessQuestion">DİM tipli situasiya: elektron jurnalda şagirdlərin orta balının hesablanması hansı informasiya prosesidir?</label><div class="office-answer-row"><select id="infoProcessQuestion"><option value="">Proses seç</option><option value="collect">Toplanma</option><option value="store">Saxlanma</option><option value="process">Emal</option><option value="transfer">Ötürülmə</option></select><button type="button" class="lab-btn" id="checkInfoProcess">Yoxla</button></div><p id="infoProcessFeedback" class="office-feedback" aria-live="polite">Situasiyanı oxu və uyğun prosesi seç.</p></div>
+</div>
+<div class="master-visual-card" id="information-properties-map">
+ <div class="master-visual-heading"><span class="dim-tag">DİM fəsil 1 · İnformasiyanın əsas xassələri</span><h4>İnformasiyanın xassələrini situasiyadan müəyyən et</h4><p>Eyni məlumat bir neçə xassəyə malik ola bilər. Tapşırıqda vurğulanan əsas xüsusiyyəti seç.</p></div>
+ <div class="info-property-case"><span class="info-case-label">Situasiya</span><p id="infoPropertyScenario">Məktəbin elanında dərsin başlanma vaxtı düzgün göstərilib və real cədvələ uyğundur.</p></div>
+ <div class="info-property-options" role="group" aria-label="İnformasiya xassəsi seçimi"><button type="button" class="info-property-option active" data-property="accuracy">Doğruluq</button><button type="button" class="info-property-option" data-property="relevance">Aktuallıq</button><button type="button" class="info-property-option" data-property="completeness">Dolğunluq</button><button type="button" class="info-property-option" data-property="clarity">Aydınlıq</button></div>
+ <p id="infoPropertyExplain" class="office-feedback" aria-live="polite">Doğruluq — məlumatın gerçək vəziyyətə uyğun olmasıdır.</p>
+ <div class="office-check"><button type="button" class="lab-btn" id="nextInfoProperty">Növbəti situasiya</button></div>
+</div>
 <div class="master-lesson-grid">
 <details open><summary>1. İnformatika elmi və onun predmeti</summary><p><strong>İnformatika</strong> informasiyanın alınması, toplanması, saxlanması, emalı, ötürülməsi, axtarışı və istifadəsinin üsullarını, vasitələrini və qanunauyğunluqlarını öyrənir. Kompüter informatikanın əsas texniki vasitələrindən biridir, lakin informatika yalnız kompüter qurğularının öyrənilməsi demək deyil.</p><p>İnformatikanın əsas istiqamətlərinə nəzəri informatika, hesablama texnikası, proqramlaşdırma, informasiya sistemləri, kompüter şəbəkələri və informasiya texnologiyaları daxildir.</p><div class="master-example"><strong>Yadda saxla:</strong> kompüter — texniki vasitə; proqram — əmrlər toplusu; informasiya — emal olunan məzmun; informatika — bu prosesləri öyrənən sahədir.</div></details>
 <details><summary>2. İnformasiya, verilən və bilik</summary><p><strong>İnformasiya</strong> qəbul edən üçün məna daşıyan, qeyri-müəyyənliyi azaldan məlumatdır. <strong>Verilən</strong> informasiyanın kompüterdə saxlanması, emalı və ötürülməsi üçün müəyyən formatda kodlaşdırılmış təqdimatıdır. <strong>Bilik</strong> isə mənimsənilmiş, əlaqələndirilmiş və qərarvermədə tətbiq oluna bilən informasiyadır.</p><p>Məsələn, “25” sadəcə verilən ola bilər. “Sinifdə 25 şagird var” konteksti ona məna verir. Sinif otağının ölçüsünü nəzərə alıb oturacaq planı hazırlamaq isə həmin informasiyadan biliyə əsaslanan istifadədir.</p><p>Verilənlər mətn, ədəd, tarix, məntiqi qiymət, şəkil, səs və video formasında təqdim edilə bilər.</p></details>
@@ -973,6 +991,39 @@ vlan 20
   f.textContent=!q.value?'Əvvəlcə cavab seç.':q.value==='53'?'Doğrudur! 110101₂ = 32 + 16 + 4 + 1 = 53₁₀.':'Düzgün cavab 53-dür: 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 1×1 = 53.';
   f.dataset.state=q.value?(q.value==='53'?'correct':'incorrect'):'neutral';
  });
+})();
+</script>
+
+<script>
+(function(){
+ const processData={
+  collect:['Toplanma','Müəllim şagirdlərin qiymətlərini elektron jurnala daxil edir. İnformasiya mənbədən əldə olunur.'],
+  store:['Saxlanma','Daxil edilmiş qiymətlər elektron jurnalda və verilənlər bazasında qorunur.'],
+  process:['Emal','Sistem qiymətləri toplayır, çeşidləyir və orta balı hesablayır.'],
+  transfer:['Ötürülmə','Nəticə elektron jurnal vasitəsilə şagirdə və ya valideynə çatdırılır.']
+ };
+ document.querySelectorAll('[data-info-step]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-info-step]').forEach(x=>x.classList.toggle('active',x===btn));
+  const d=processData[btn.dataset.infoStep];document.getElementById('infoProcessTitle').textContent=d[0];document.getElementById('infoProcessText').textContent=d[1];
+ }));
+ const qb=document.getElementById('checkInfoProcess'),q=document.getElementById('infoProcessQuestion'),f=document.getElementById('infoProcessFeedback');
+ if(qb&&q&&f)qb.addEventListener('click',()=>{f.textContent=!q.value?'Əvvəlcə proses seç.':q.value==='process'?'Doğrudur! Orta balın hesablanması informasiyanın emalıdır.':'Düzgün cavab Emal-dır: hesablamanın aparılması mövcud informasiyanı emal edir.';f.dataset.state=q.value?(q.value==='process'?'correct':'incorrect'):'neutral';});
+ const cases=[
+  {text:'Məktəbin elanında dərsin başlanma vaxtı düzgün göstərilib və real cədvələ uyğundur.',key:'accuracy',name:'Doğruluq',explain:'Doğruluq — məlumatın gerçək vəziyyətə uyğun olmasıdır.'},
+  {text:'Keçən ilin dərs cədvəli doğrudur, lakin bu tədris ili üçün artıq istifadə edilə bilməz.',key:'relevance',name:'Aktuallıq',explain:'Aktuallıq — informasiyanın cari vaxtda əhəmiyyətini və istifadə yararlılığını saxlamasıdır.'},
+  {text:'Müraciətdə problemin səbəbi və həlli üçün lazım olan bütün əsas məlumatlar qeyd olunub.',key:'completeness',name:'Dolğunluq',explain:'Dolğunluq — məsələni anlamaq və həll etmək üçün kifayət qədər məlumatın olmasıdır.'},
+  {text:'Texniki təlimat sadə və anlaşıqlı dildə yazılıb, istifadəçi addımları səhvsiz başa düşür.',key:'clarity',name:'Aydınlıq',explain:'Aydınlıq — informasiyanın qəbul edən şəxs tərəfindən düzgün başa düşülə bilməsidir.'}
+ ];
+ let index=0,selected='accuracy';
+ const scenario=document.getElementById('infoPropertyScenario'),explain=document.getElementById('infoPropertyExplain'),next=document.getElementById('nextInfoProperty');
+ function showCase(){const item=cases[index];scenario.textContent=item.text;explain.textContent=item.explain;selected=item.key;document.querySelectorAll('[data-property]').forEach(x=>x.classList.toggle('active',x.dataset.property===selected));}
+ document.querySelectorAll('[data-property]').forEach(btn=>btn.addEventListener('click',()=>{
+  const item=cases[index];selected=btn.dataset.property;document.querySelectorAll('[data-property]').forEach(x=>x.classList.toggle('active',x===btn));
+  explain.textContent=selected===item.key?'Doğrudur! '+item.explain:'Bu situasiyada əsas xassə '+item.name+'-dur. '+item.explain;
+  explain.dataset.state=selected===item.key?'correct':'incorrect';
+ }));
+ if(next)next.addEventListener('click',()=>{index=(index+1)%cases.length;showCase();});
+ showCase();
 })();
 </script>
 <script src="assets/js/navigation.js"></script><script src="assets/js/magistratura.js"></script></body></html>
