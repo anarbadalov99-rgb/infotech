@@ -2069,6 +2069,97 @@ NƏ QƏDƏR i ≤ 8:
 <details class="master-task"><summary>9. x=9; y=2; x←x DIV y; y←x MOD y. Son x və y qiymətləri?</summary><p><strong>Cavab:</strong> x=4, sonra y=4 MOD 2=0. Nəticə x=4, y=0.</p></details>
 <details class="master-task"><summary>10. Xarici dövr 5, daxili dövr 4 dəfə təkrarlanırsa, daxili gövdə neçə dəfə icra olunur?</summary><p><strong>Cavab:</strong> 5×4=20 dəfə.</p></details>
 </section></details>
+
+<details class="master-lesson" id="master-lesson-07-04"><summary>Dərs 07.4 — Tipik alqoritmik məsələlər və imtahan strategiyası</summary>
+<section class="master-lesson-body">
+<h4>1. Hesablama alqoritmlərinin ümumi quruluşu</h4>
+<p>Hesablama məsələlərində əvvəlcə giriş verilənləri, sonra hesablanacaq kəmiyyətlər və sonda nəticənin çıxışı müəyyən edilir. Düsturun düzgün seçilməsi kifayət etmir: dəyişənlərin ilkin qiymətləri, əmrlərin ardıcıllığı və mümkün sərhəd halları da yoxlanmalıdır.</p>
+<p><strong>İş prinsipi:</strong> verilənləri daxil et → ilkin qiymətləri təyin et → hesablamaları apar → nəticəni çıxar. Məsələn, üç ədədin ədədi ortası üçün <code>orta ← (a+b+c)/3</code> yazılır. Bölmənin tam və ya həqiqi ədəd nəticəsi verməsi istifadə olunan dilin tip qaydalarından asılıdır.</p>
+<h4>2. Cəmin və sayın hesablanması</h4>
+<p>Bir neçə elementin cəmini tapmaq üçün cəm dəyişəni başlanğıcda 0-a bərabər götürülür. Şərti ödəyən elementlərin sayını hesablamaq üçün sayğac başlanğıcda 0 olur və hər uyğun elementdə 1 artırılır.</p>
+<pre><code>S ← 0
+say ← 0
+i ← 1
+NƏ QƏDƏR i ≤ N:
+    ƏGƏR A[i] MOD 2 = 0 İSƏ
+        S ← S + A[i]
+        say ← say + 1
+    i ← i + 1</code></pre>
+<p>Bu nümunə A massivindəki cüt ədədlərin cəmini və sayını hesablayır. Massiv və indekslər barədə sual verildikdə indeksin 0-dan, yoxsa 1-dən başladığını mütləq müəyyən et; tapşırıqda göstərilən qaydanı əsas götür.</p>
+<h4>3. Ən böyük və ən kiçik elementin tapılması</h4>
+<p>Maksimumu tapmaq üçün ilk element ilkin maksimum kimi götürülür. Sonrakı elementlər bir-bir müqayisə olunur; daha böyük element tapıldıqda maksimum dəyişdirilir. Minimum üçün müqayisə işarəsi əksinə çevrilir.</p>
+<pre><code>max ← A[1]
+i ← 2
+NƏ QƏDƏR i ≤ N:
+    ƏGƏR A[i] > max İSƏ max ← A[i]
+    i ← i + 1</code></pre>
+<p><strong>Niyə max=0 götürülmür?</strong> Massivdə bütün ədədlər mənfi ola bilər. max=0 götürülsə, düzgün olmayan nəticə alınar. İlk elementdən başlamaq daha etibarlıdır; massiv boşdursa, bu hal ayrıca yoxlanmalıdır.</p>
+<h4>4. Faktorialın hesablanması</h4>
+<p>Natural n üçün faktorial <code>n! = 1×2×...×n</code> kimi təyin olunur, <code>0! = 1</code>. Hasil dəyişəni 1-dən başlanır, çünki vurma üçün neytral element 1-dir.</p>
+<pre><code>F ← 1
+i ← 1
+NƏ QƏDƏR i ≤ n:
+    F ← F * i
+    i ← i + 1
+ÇIXIŞ F</code></pre>
+<p>n=4 olduqda F ardıcıl 1, 2, 6, 24 qiymətlərini alır. Deməli, 4!=24. n=0 üçün dövr işləməsə də F=1 qalır.</p>
+<h4>5. Rəqəmlərlə işləmə: son rəqəm və rəqəmlərin cəmi</h4>
+<p>Onluq natural ədədin son rəqəmi <code>n MOD 10</code>, son rəqəmi silməklə alınan tam hissə isə <code>n DIV 10</code> olur. Bu iki əməliyyat ədədin rəqəmlərini sağdan sola təhlil etməyə imkan verir.</p>
+<pre><code>S ← 0
+NƏ QƏDƏR n > 0:
+    r ← n MOD 10
+    S ← S + r
+    n ← n DIV 10
+ÇIXIŞ S</code></pre>
+<p>n=352 olduqda rəqəmlər 2, 5, 3 ardıcıllığı ilə alınır; cəm 10-dur. n=0 halı üçün bu alqoritm ayrıca nəzərə alınmalıdır: rəqəmlər cəmi 0-dır.</p>
+<h4>6. Dövrün dəqiq sayını müəyyən etmək</h4>
+<p>Dövrün neçə dəfə işlədiyini taparkən yalnız başlanğıc və son qiymətə baxmaq kifayət deyil. Şərt yoxlanmasının yeri, sərhəd işarəsi, addımın işarəsi və sayğacın hansı əmrdən sonra dəyişməsi vacibdir.</p>
+<table class="master-table"><thead><tr><th>Başlanğıc</th><th>Şərt</th><th>Addım</th><th>Gövdənin icra olunduğu sayğac qiymətləri</th><th>Say</th></tr></thead><tbody>
+<tr><td>1</td><td>i≤7</td><td>i←i+2</td><td>1, 3, 5, 7</td><td>4</td></tr>
+<tr><td>2</td><td>i&lt;10</td><td>i←i+3</td><td>2, 5, 8</td><td>3</td></tr>
+<tr><td>10</td><td>i≥4</td><td>i←i−2</td><td>10, 8, 6, 4</td><td>4</td></tr>
+<tr><td>5</td><td>i&gt;5</td><td>i←i−1</td><td>Heç biri</td><td>0</td></tr>
+</tbody></table>
+<h4>7. İç-içə dövrlərdə ümumi təkrar sayı</h4>
+<p>Xarici dövrün hər iterasiyasında daxili dövr başdan sona qədər işləyirsə, ümumi icra sayı çox vaxt təkrar saylarının hasilinə bərabər olur. Məsələn, xarici dövr 3, daxili dövr 4 dəfə işləyirsə, daxili gövdə 12 dəfə icra olunur. Daxili dövrün sərhədləri xarici sayğacdan asılıdırsa, hər xarici iterasiya üçün ayrıca saymaq lazımdır.</p>
+<h4>8. Dəyişənlərin yerlərinin dəyişdirilməsi</h4>
+<p>İki dəyişənin qiymətini itirmədən dəyişmək üçün əlavə müvəqqəti dəyişəndən istifadə etmək olar:</p>
+<pre><code>temp ← a
+a ← b
+b ← temp</code></pre>
+<p>a=3, b=8 olduqda əmrlərdən sonra a=8, b=3 olur. Birbaşa <code>a←b; b←a</code> yazmaq düzgün deyil: birinci əmrdən sonra a-nın əvvəlki qiyməti itir.</p>
+<h4>9. Blok-sxem və psevdokodun yoxlanması</h4>
+<ul><li>Başlanğıc və son bloklarının olub-olmadığını yoxla.</li><li>Daxiletmə və xaricetmə əmrlərinin uyğun blokda verildiyini müəyyən et.</li><li>Şərt blokundan çıxan bütün budaqları izlə; “Bəli/Xeyr” istiqamətlərini qarışdırma.</li><li>Dövrə qayıdan oxun hansı əmrdən sonra şərtə çatdığını yoxla.</li><li>Hər mümkün budağın nəticəyə aparıb-aparmadığını və sonsuz dövr yaranıb-yaranmadığını qiymətləndir.</li></ul>
+<h4>10. İmtahan zamanı alqoritmi izləmək üçün üsul</h4>
+<ol><li>Giriş verilənlərini və soruşulan nəticəni ayır.</li><li>Bütün dəyişənləri siyahıya al və ilkin qiymətlərini yaz.</li><li>Əmrləri məhz verilən ardıcıllıqla icra et.</li><li>Hər şərtin doğru və ya yanlış olduğunu ayrıca qeyd et.</li><li>Dövrün hər iterasiyasını ayrıca sətirdə iz cədvəlinə yaz.</li><li>Dövr dayandıqdan sonra yekun dəyişən qiymətlərini oxu.</li><li>Cavabın məntiqli olub-olmadığını ilkin verilənlərlə yoxla.</li></ol>
+<h4>11. Əlavə həll nümunələri</h4>
+<details class="master-task"><summary>Nümunə 1. n=5 üçün faktorial alqoritminin nəticəsini tapın.</summary><p><strong>Həll:</strong> F=1. i=1 olduqda F=1; i=2 olduqda F=2; i=3 olduqda F=6; i=4 olduqda F=24; i=5 olduqda F=120. <strong>Cavab: 120.</strong></p></details>
+<details class="master-task"><summary>Nümunə 2. n=481 üçün rəqəmlərin cəmini tapın.</summary><p><strong>Həll:</strong> 481 MOD 10=1, qalan hissə 48; 48 MOD 10=8, qalan hissə 4; 4 MOD 10=4. Cəm 1+8+4=13. <strong>Cavab: 13.</strong></p></details>
+<details class="master-task"><summary>Nümunə 3. A=[−4, 7, 2, 9, −1] olduqda maksimum və minimumu tapın.</summary><p><strong>Həll:</strong> İlk elementdən max=min=−4 götürülür. 7 gəldikdə max=7; 2 dəyişiklik etmir; 9 gəldikdə max=9; −1 gəldikdə min=−1. <strong>Cavab: max=9, min=−4.</strong></p></details>
+<details class="master-task"><summary>Nümunə 4. S=0; i=3; i≤15 olduqca S←S+i; i←i+3. S və təkrar sayını tapın.</summary><p><strong>Həll:</strong> i=3, 6, 9, 12, 15. S=3+6+9+12+15=45. <strong>Cavab: S=45, 5 təkrar.</strong></p></details>
+<details class="master-task"><summary>Nümunə 5. a=12, b=5 üçün temp dəyişəni ilə yerləri dəyişdikdən sonra nəticə nədir?</summary><p><strong>Həll:</strong> temp=12; a=5; b=12. <strong>Cavab: a=5, b=12.</strong></p></details>
+<h4>12. DİM üslubunda əlavə tapşırıqlar — izahlı cavablar</h4>
+<details class="master-task"><summary>1. S=0; i=2; i≤8 olduqca S←S+i; i←i+2. Dövr neçə dəfə işləyir və S neçədir?</summary><p><strong>Həll:</strong> i=2, 4, 6, 8. Dörd iterasiya; S=2+4+6+8=20. <strong>Cavab: 4 dəfə, S=20.</strong></p></details>
+<details class="master-task"><summary>2. x=17 olduqda x DIV 5 və x MOD 5 qiymətlərini tapın.</summary><p><strong>Həll:</strong> 17=5×3+2. <strong>Cavab: DIV=3, MOD=2.</strong></p></details>
+<details class="master-task"><summary>3. S=1; i=1; i≤3 olduqca S←S×(i+1). S-nin son qiyməti nədir?</summary><p><strong>Həll:</strong> i=1: S=2; i=2: S=6; i=3: S=24. <strong>Cavab: 24.</strong></p></details>
+<details class="master-task"><summary>4. n=246 üçün rəqəmlərin hasilini hesablayın.</summary><p><strong>Həll:</strong> Rəqəmlər 2, 4 və 6-dır. 2×4×6=48. <strong>Cavab: 48.</strong></p></details>
+<details class="master-task"><summary>5. i=20-dən başlayaraq i&gt;8 olduqca i←i−3. Dövr neçə dəfə işləyir?</summary><p><strong>Həll:</strong> Şərt doğru olduğu qiymətlər 20, 17, 14, 11-dir. Sonra i=8 olur və 8&gt;8 yanlışdır. <strong>Cavab: 4 dəfə.</strong></p></details>
+<details class="master-task"><summary>6. Xarici dövr 1-dən 4-ə, daxili dövr 1-dən 3-ə qədər artırsa, daxili gövdə neçə dəfə icra edilir?</summary><p><strong>Həll:</strong> Xarici 4, daxili 3 dəfə işləyir. 4×3=12. <strong>Cavab: 12 dəfə.</strong></p></details>
+<details class="master-task"><summary>7. x=9; y=4; x←x−y; y←x+y. Son x və y-ni tapın.</summary><p><strong>Həll:</strong> Birinci əmrdən sonra x=5, y=4. İkinci əmrdən sonra y=5+4=9. <strong>Cavab: x=5, y=9.</strong></p></details>
+<details class="master-task"><summary>8. A=[3, 8, 2, 8, 5] massivində 8-ə bərabər elementlərin sayı neçədir?</summary><p><strong>Həll:</strong> 8 qiyməti iki dəfə rast gəlinir. <strong>Cavab: 2.</strong></p></details>
+<details class="master-task"><summary>9. A=[4, −2, 6, 1] massivinin elementlərinin cəmini tapın.</summary><p><strong>Həll:</strong> 4+(−2)+6+1=9. <strong>Cavab: 9.</strong></p></details>
+<details class="master-task"><summary>10. n=0 üçün faktorial alqoritmində F=1 başlanğıcı saxlanılır və i=1-dən i≤n dövrü qurulur. Nəticə nədir?</summary><p><strong>Həll:</strong> 1≤0 yanlış olduğuna görə dövr işləmir; F dəyişmədən 1 qalır. <strong>Cavab: 0!=1.</strong></p></details>
+<details class="master-task"><summary>11. x=6 üçün (x&gt;2 VƏ x&lt;6) ifadəsinin qiymətini müəyyən edin.</summary><p><strong>Həll:</strong> 6&gt;2 doğrudur, 6&lt;6 yanlışdır. VƏ əməliyyatının nəticəsi yanlışdır. <strong>Cavab: False.</strong></p></details>
+<details class="master-task"><summary>12. x=6 üçün (x&gt;2 VƏ YA x&lt;6) ifadəsinin qiymətini müəyyən edin.</summary><p><strong>Həll:</strong> 6&gt;2 doğrudur, 6&lt;6 yanlışdır. VƏ YA əməliyyatında ən azı bir doğru ifadə kifayətdir. <strong>Cavab: True.</strong></p></details>
+<details class="master-task"><summary>13. S=0; i=1; i≤5 olduqca S←S+2×i. S-ni tapın.</summary><p><strong>Həll:</strong> S=2+4+6+8+10=30. <strong>Cavab: 30.</strong></p></details>
+<details class="master-task"><summary>14. a=−7, b=−3, c=−9 olduqda maksimumu tapmaq üçün M=a başlanır və b, c ilə müqayisə edilir. Nəticə nədir?</summary><p><strong>Həll:</strong> M=−7. −3&gt;−7 olduğuna görə M=−3; −9&gt;−3 yanlışdır. <strong>Cavab: −3.</strong></p></details>
+<details class="master-task"><summary>15. i=1-dən i≤10 şərti ilə i←i+4 əmri icra olunur. Dövrün gövdəsində i hansı qiymətləri alır?</summary><p><strong>Həll:</strong> 1, 5, 9. Sonra i=13 olur və şərt yanlışdır. <strong>Cavab: 1, 5, 9; 3 dəfə.</strong></p></details>
+<details class="master-task"><summary>16. S=0; i=10; i≥1 olduqca S←S+i; i←i DIV 2. S-ni tapın.</summary><p><strong>Həll:</strong> i=10: S=10; i=5: S=15; i=2: S=17; i=1: S=18; sonra i=0 və dövr dayanır. <strong>Cavab: 18.</strong></p></details>
+<details class="master-task"><summary>17. A=[−5, −2, −8] massivində maksimumu 0-dan başlatmaq nə üçün səhvdir?</summary><p><strong>Həll:</strong> Bütün elementlər mənfidir. 0 massivdə yoxdur və maksimum kimi qaytarılması yanlışdır. İlk element −5 ilkin maksimum götürülməlidir. <strong>Cavab:</strong> maksimum −2-dir.</p></details>
+<details class="master-task"><summary>18. Bir dövr 6 dəfə, onun daxilindəki dövr isə hər dəfə 2 dəfə işləyirsə, daxili əmrlər neçə dəfə icra olunur?</summary><p><strong>Həll:</strong> 6×2=12. <strong>Cavab: 12 dəfə.</strong></p></details>
+<details class="master-task"><summary>19. x=5; y=2; z=x MOD y; x=x DIV y. Son z və x qiymətləri nədir?</summary><p><strong>Həll:</strong> z=5 MOD 2=1; x=5 DIV 2=2. <strong>Cavab: z=1, x=2.</strong></p></details>
+<details class="master-task"><summary>20. Dövrün əvvəlində şərt yoxlanılır və ilk yoxlamada yanlış alınır. Gövdə neçə dəfə icra olunur?</summary><p><strong>Cavab:</strong> 0 dəfə. Bu, ön şərtli dövrün xüsusiyyətidir.</p></details>
+</section></details>
 </details>
 <details class="dim-topic master-topic"><summary>08 · Proqram təminatı və onun təsnifatı <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Sistem, tətbiqi və instrumental proqram təminatı.</li><li>Translyatorlar, kompilyator və interpretator.</li><li>Proqramların quraşdırılması, lisenziyalar və utilitlər.</li></ul></details>
 <details class="dim-topic master-topic"><summary>09 · Əməliyyat sistemləri <span class="lesson-ready">Planlaşdırılıb</span></summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları.</li><li>Fayl, qovluq, fayl sistemi və istifadəçi interfeysi.</li><li>Proseslər, yaddaşın və qurğuların idarə olunması.</li></ul></details>
