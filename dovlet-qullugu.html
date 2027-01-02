@@ -120,7 +120,86 @@
 </div></details>
 <details class="lesson-detail quiz-detail"><summary>12 suallıq mövzu testi · Cavab və izahlarla</summary><div class="lesson-body"><p>Hər sualda bir düzgün cavab var. Cavabları seçdikdən sonra nəticəni yoxla.</p><div id="civilTopic2Quiz"></div><div class="quiz-actions"><button type="button" id="civilTopic2Check">Nəticəni yoxla</button><button type="button" id="civilTopic2Reset" class="secondary">Sıfırla</button></div><div id="civilTopic2Result" class="quiz-result" aria-live="polite"></div></div></details>
 </article>
-<article class="topic" data-groups="AB AC"><div class="topic-top"><span class="num">03</span><h3>Alqoritmləşdirmə vasitələri (Brainware)</h3></div><div class="scope"><span>AB · AC</span><span>BA · BB daxil deyil</span></div><p>Məsələnin həlli mərhələləri, alqoritm xassələri və əsas alqoritmik strukturlar.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Məsələnin kompüterdə həll mərhələləri</li><li>Alqoritmin müəyyənliyi, diskretliyi, nəticəliliyi və kütləviliyi</li><li>Blok-sxem və digər təsvir üsulları</li><li>Xətti, budaqlanan və dövri strukturlar</li></ul></details></article>
+<article class="topic" data-groups="AB AC">
+<div class="topic-top"><span class="num">03</span><h3>Alqoritmləşdirmə vasitələri (Brainware)</h3></div>
+<div class="scope"><span>AB · AC</span><span>BA · BB daxil deyil</span></div>
+<p>Problemin kompüter vasitəsilə həlli, alqoritmin qurulması, təsvir üsulları və əsas alqoritmik strukturlar.</p>
+<details class="lesson-detail"><summary>Ətraflı dərs materialı · Nəzəriyyə, nümunələr və praktik tapşırıqlar</summary><div class="lesson-body">
+<h4>3.1. Məsələnin kompüterdə həll mərhələləri</h4>
+<p>Kompüterdə məsələ həlli yalnız proqramın yazılmasından ibarət deyil. Əvvəlcə problem dəqiq anlaşılmalı, verilənlər və tələb olunan nəticə müəyyənləşdirilməli, sonra həll üsulu seçilməlidir.</p>
+<ol><li><strong>Məsələnin qoyuluşu:</strong> məqsəd, giriş verilənləri, çıxış nəticəsi və məhdudiyyətlər müəyyən edilir.</li><li><strong>Riyazi və məntiqi model:</strong> real proses sadələşdirilərək düstur, qayda və əlaqələrlə ifadə olunur.</li><li><strong>Alqoritmin qurulması:</strong> həll addımları ardıcıllıqla planlaşdırılır.</li><li><strong>Proqramlaşdırma:</strong> alqoritm proqramlaşdırma dilində kodlaşdırılır.</li><li><strong>Testləşdirmə və sazlama:</strong> müxtəlif girişlər yoxlanılır, səhvlər tapılıb aradan qaldırılır.</li><li><strong>Nəticələrin təhlili və tətbiq:</strong> nəticənin düzgünlüyü, səmərəliliyi və məsələyə uyğunluğu qiymətləndirilir.</li></ol>
+<div class="lesson-callout"><strong>Yadda saxla:</strong> alqoritm proqramdan əvvəl gəlir. Proqram alqoritmin konkret proqramlaşdırma dilində ifadəsidir. Eyni alqoritm müxtəlif dillərdə reallaşdırıla bilər.</div>
+<h4>3.2. Alqoritm anlayışı və əsas xassələri</h4>
+<p><strong>Alqoritm</strong> müəyyən sinfə aid məsələlərin həllinə aparan, icraçı üçün aydın və sonlu addımlar ardıcıllığıdır.</p>
+<div class="process-grid">
+<div><strong>Müəyyənlik (determinlik)</strong><p>Hər addım birmənalı şərh olunur; eyni vəziyyətdə icraçı nə etməli olduğunu dəqiq bilir.</p></div>
+<div><strong>Diskretlik</strong><p>Həll ayrı-ayrı, ardıcıl addımlara bölünür.</p></div>
+<div><strong>Nəticəlilik</strong><p>Alqoritm sonlu sayda addımdan sonra nəticə verməli və ya həllin olmadığını bildirməlidir.</p></div>
+<div><strong>Kütləvilik</strong><p>Alqoritm yalnız bir nümunə üçün deyil, müəyyən giriş şərtlərini ödəyən məsələlər sinfi üçün yararlı olmalıdır.</p></div>
+</div>
+<p><strong>Əlavə vacib xüsusiyyətlər:</strong> alqoritmin icraçının imkanlarına uyğun olması (anlaşıqlılıq), addımların yerinə yetirilə bilməsi (icraolunma) və resurslardan səmərəli istifadə etməsi.</p>
+<h4>3.3. İcraçı, əmrlər sistemi və verilənlər</h4>
+<p><strong>İcraçı</strong> alqoritmin əmrlərini yerinə yetirən şəxs, qurğu və ya proqram mühitidir. İcraçının başa düşdüyü əmrlərin toplusu onun <strong>əmrlər sistemi</strong> adlanır. Məsələn, robot yalnız dönmək, irəliləmək və dayanmaq əmrlərini dəstəkləyirsə, ona bu sistemdən kənar əmr vermək mümkün deyil.</p>
+<p>Alqoritm giriş verilənlərini qəbul edir, onların üzərində əməliyyatlar aparır və çıxış nəticəsi yaradır. Dəyişən verilənin yaddaşda saxlanması üçün istifadə edilən adlandırılmış sahədir. Dəyişənin qiyməti icra zamanı dəyişə bilər.</p>
+<h4>3.4. Alqoritmin təsvir üsulları</h4>
+<table class="lesson-table"><thead><tr><th>Üsul</th><th>Xüsusiyyət</th><th>Üstün və zəif tərəf</th></tr></thead><tbody>
+<tr><td><strong>Sözlə təsvir</strong></td><td>Addımlar təbii dildə yazılır.</td><td>Asan başa düşülür, lakin uzun və qeyri-dəqiq ola bilər.</td></tr>
+<tr><td><strong>Qrafik təsvir (blok-sxem)</strong></td><td>Əməliyyatlar standart fiqurlar və oxlarla göstərilir.</td><td>Axını vizual göstərir; mürəkkəb sxem böyüyə bilər.</td></tr>
+<tr><td><strong>Alqoritmik/psevdokod</strong></td><td>Proqramlaşdırma dilindən asılı olmayan strukturlaşdırılmış yazılış.</td><td>Məntiqi koddan əvvəl yoxlamağa əlverişlidir.</td></tr>
+<tr><td><strong>Proqramlaşdırma dili</strong></td><td>Alqoritm kompüterdə icra edilə bilən koda çevrilir.</td><td>İcra oluna bilər, lakin dilin sintaksisini bilmək tələb olunur.</td></tr>
+</tbody></table>
+<h4>3.5. Blok-sxemin əsas elementləri</h4>
+<div class="process-grid">
+<div><strong>Oval — Başla / Bitir</strong><p>Alqoritmin başlanğıc və son nöqtəsini bildirir.</p></div>
+<div><strong>Düzbucaqlı — Proses</strong><p>Hesablama, mənimsətmə və digər əməliyyatlar.</p></div>
+<div><strong paralelo><strong>Paraleloqram — Giriş / Çıxış</strong><p>Verilənlərin daxil edilməsi və nəticənin çıxarılması.</p></div>
+<div><strong>Romb — Şərt</strong><p>Məntiqi şərtin yoxlanılması; nəticəyə görə budaqlanma.</p></div>
+<div><strong>Ox — İdarəetmə xətti</strong><p>Addımların icra istiqamətini göstərir.</p></div>
+<div><strong>Birləşdirici</strong><p>Sxemin müxtəlif hissələri arasında keçid yaratmağa kömək edir.</p></div>
+</div>
+<div class="lesson-callout"><strong>İmtahan nüansı:</strong> romb şərtin yoxlanılması üçündür; düzbucaqlı isə əməliyyat blokudur. Giriş/çıxış üçün paraleloqramdan istifadə edilir.</div>
+<h4>3.6. Xətti alqoritmik struktur</h4>
+<p>Əmrlər heç bir şərt və dövr olmadan ardıcıl icra edilirsə, xətti struktur alınır. Məsələn, düzbucaqlının sahəsini hesablamaq:</p>
+<pre class="lesson-code">Başla
+  a, b daxil et
+  S = a * b
+  S-ni çap et
+Bitir</pre>
+<p>a=5, b=3 olduqda S=15 alınır. Addımların ardıcıllığı dəyişdirilərsə, nəticə səhv və ya mənasız ola bilər.</p>
+<h4>3.7. Budaqlanan alqoritmik struktur</h4>
+<p>Şərtin nəticəsindən asılı olaraq müxtəlif əmrlərdən biri seçilirsə, budaqlanma yaranır. Şərt doğru (True) və ya yanlış (False) qiymət alır.</p>
+<pre class="lesson-code">Başla
+  x daxil et
+  Əgər x mod 2 = 0 isə
+      "Cüt" çap et
+  Əks halda
+      "Tək" çap et
+Bitir</pre>
+<p>x=8 üçün birinci budaq, x=7 üçün ikinci budaq icra olunur. Tam budaqlanmada həm doğru, həm yanlış hal üçün əmrlər verilir; natamam budaqlanmada bir hal üçün ayrıca əməl göstərilməyə bilər.</p>
+<h4>3.8. Dövri alqoritmik struktur</h4>
+<p>Eyni əmrlər qrupu müəyyən şərt ödənənədək və ya sayğac müəyyən həddə çatanadək təkrar icra olunursa, dövr yaranır.</p>
+<ul><li><strong>Sayğaclı dövr:</strong> təkrarların sayı əvvəlcədən məlum olduqda əlverişlidir.</li><li><strong>Şərt əvvəl yoxlanılan dövr:</strong> şərt ödənmirsə, dövrün gövdəsi heç icra olunmaya bilər.</li><li><strong>Şərt sonda yoxlanılan dövr:</strong> gövdə ən azı bir dəfə icra olunur, sonra şərt yoxlanılır.</li></ul>
+<pre class="lesson-code">Başla
+  s = 0
+  i = 1
+  i ≤ 5 olduğu müddətdə:
+      s = s + i
+      i = i + 1
+  s-ni çap et
+Bitir</pre>
+<p>Nəticə 1+2+3+4+5=15-dir. Dövrün dayandırılması üçün idarəedici dəyişən və ya şərt düzgün yenilənməlidir.</p>
+<h4>3.9. İç-içə dövrlər və idarəetmə strukturlarının birləşməsi</h4>
+<p>Bir dövrün daxilində başqa dövr yerləşə bilər. Xarici dövrün hər təkrarı zamanı daxili dövr öz tam icra dövrünü yerinə yetirir. Məsələn, 3 sətir və 4 sütundan ibarət cədvəl yaratmaq üçün xarici dövr sətirləri, daxili dövr sütunları idarə edə bilər.</p>
+<p>Real alqoritmlərdə xətti, budaqlanan və dövri strukturlar birlikdə istifadə olunur. Strukturlaşdırılmış yanaşma alqoritmi oxunaqlı, yoxlanıla bilən və sazlanması asan edir.</p>
+<h4>3.10. Alqoritmin düzgünlüyü, testləşdirmə və səhvlər</h4>
+<ul><li><strong>Sintaksis səhvi:</strong> proqramlaşdırma dilinin yazılış qaydası pozulur.</li><li><strong>Məntiqi səhv:</strong> proqram icra olunur, lakin yanlış nəticə verir.</li><li><strong>İcra vaxtı səhvi:</strong> icra zamanı sıfıra bölmə və ya mövcud olmayan obyektə müraciət kimi problem yaranır.</li></ul>
+<p>Testlər adi halları, sərhəd qiymətlərini və qeyri-adi girişləri əhatə etməlidir. Məsələn, müsbət, mənfi və sıfır qiymətlər üçün ayrıca yoxlama aparmaq məqsədəuyğundur.</p>
+<h4>3.11. Praktik tapşırıqlar</h4>
+<ol><li>a=7, b=4 olduqda S=a×b düsturunun nəticəsini hesabla.</li><li>x=13 üçün cüt/tək alqoritminin hansı budağı seçəcəyini müəyyən et.</li><li>1-dən 4-ə qədər ədədlərin cəmini hesablayan dövrün nəticəsini tap.</li><li>Blok-sxemdə şərt üçün istifadə edilən fiquru və giriş/çıxış fiqurunu fərqləndir.</li><li>Dövrün sayğacı artırılmadıqda hansı təhlükənin yarana biləcəyini izah et.</li></ol>
+<div class="lesson-callout"><strong>Yekun:</strong> alqoritmin xassələri onun keyfiyyətini, təsvir üsulları yazılış formasını, xətti/budaqlanan/dövri strukturlar isə idarəetmə məntiqini müəyyən edir.</div>
+</div></details>
+<details class="lesson-detail quiz-detail"><summary>12 suallıq mövzu testi · Cavab və izahlarla</summary><div class="lesson-body"><p>Hər sualda bir düzgün cavab var. Cavabları seçdikdən sonra nəticəni yoxla.</p><div id="civilTopic3Quiz"></div><div class="quiz-actions"><button type="button" id="civilTopic3Check">Nəticəni yoxla</button><button type="button" id="civilTopic3Reset" class="secondary">Sıfırla</button></div><div id="civilTopic3Result" class="quiz-result" aria-live="polite"></div></div></details>
+</article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">04</span><h3>Proqram təminatı (Software)</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Sistem, tətbiqi və instrumental proqram təminatı, viruslar və verilənlərin sıxlaşdırılması.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Sistem və tətbiqi proqram təminatının növləri</li><li>İnstrumental vasitələr və proqramlaşdırma alətləri</li><li>Kompüter virusları və antiviruslar</li><li>Arxivləşdirmə və sıxlaşdırma</li></ul></details></article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">05</span><h3>Əməliyyat sistemləri</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>ƏS-in funksiyaları, növləri, fayl sistemləri, fayl və kataloqların idarəsi.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Əməliyyat sisteminin təyinatı və funksiyaları</li><li>MS-DOS, UNIX, Linux, macOS, Windows, Android və iOS</li><li>Fayl, fayl sistemi və kataloq anlayışları</li><li>Fayl və kataloqların əsas xarakteristikaları</li></ul></details></article>
 <article class="topic" data-groups="AB AC BA BB"><div class="topic-top"><span class="num">06</span><h3>Microsoft Windows 11 Pro, 25H2</h3></div><div class="scope"><span class="all">AB · AC · BA · BB</span></div><p>Windows 11 interfeysi, pəncərələr, File Explorer, fayl əməliyyatları və Settings.</p><details><summary>Əhatə olunan altmövzular</summary><ul><li>Desktop, Start Menu, Taskbar və Fluent dizaynı</li><li>Fayl, qovluq, qısayol və pəncərələr</li><li>Snap Layouts, çoxmonitorlu iş və Clipboard</li><li>File Explorer, axtarış maskaları (*, ?), Settings</li><li>Paint, Notepad və Xbox Game Bar</li></ul></details></article>
@@ -203,5 +282,28 @@ const letters="ABCD";
 host.innerHTML=qs.map((q,i)=>'<section class="quiz-question" data-q="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4>'+q.o.map((v,j)=>'<label class="quiz-option"><input type="radio" name="civilTopic2Q'+i+'" value="'+j+'"><span><b>'+letters[j]+'.</b> '+v+'</span></label>').join("")+'<div class="quiz-explanation" hidden></div></section>').join("");
 document.getElementById("civilTopic2Check").addEventListener("click",()=>{let score=0,answered=0;qs.forEach((q,i)=>{const card=host.querySelector('[data-q="'+i+'"]'),chosen=card.querySelector('input:checked'),box=card.querySelector(".quiz-explanation");if(chosen)answered++;const ok=chosen&&Number(chosen.value)===q.a;if(ok)score++;box.hidden=false;box.className="quiz-explanation "+(ok?"correct":"incorrect");box.innerHTML="<b>"+(ok?"Düzgün":"Doğru cavab: "+letters[q.a])+".</b> "+q.e;});document.getElementById("civilTopic2Result").textContent="Nəticə: "+score+" / "+qs.length+" · Cavablandırılıb: "+answered+" / "+qs.length;});
 document.getElementById("civilTopic2Reset").addEventListener("click",()=>{host.querySelectorAll("input").forEach(x=>x.checked=false);host.querySelectorAll(".quiz-explanation").forEach(x=>{x.hidden=true;x.textContent="";x.className="quiz-explanation";});document.getElementById("civilTopic2Result").textContent="";});
+})();
+</script>
+<script>
+(function(){
+const host=document.getElementById("civilTopic3Quiz"); if(!host)return;
+const qs=[
+{q:"Alqoritmin hansı xassəsi addımların birmənalı olmasını tələb edir?",o:["Diskretlik","Müəyyənlik","Kütləvilik","Nəticəlilik"],a:1,e:"Müəyyənlik (determinlik) hər addımın dəqiq və birmənalı olmasını tələb edir."},
+{q:"Alqoritmin ayrı-ayrı addımlardan təşkil olunması hansı xassədir?",o:["Diskretlik","Kütləvilik","Nəticəlilik","Anlaşıqlılıq"],a:0,e:"Diskretlik həll prosesinin ayrı-ayrı addımlara bölünməsidir."},
+{q:"Alqoritmin sonlu addımdan sonra nəticə verməsi hansı xassədir?",o:["Müəyyənlik","Kütləvilik","Nəticəlilik","Diskretlik"],a:2,e:"Nəticəlilik alqoritmin sonlu sayda addımdan sonra nəticəyə çatmasını nəzərdə tutur."},
+{q:"Müəyyən sinfə aid məsələlərin həllində istifadə olunma hansı xassədir?",o:["Kütləvilik","Diskretlik","Dövrilik","Müəyyənlik"],a:0,e:"Kütləvilik alqoritmin bir məsələ nümunəsi deyil, eyni tipli məsələlər sinfi üçün yararlı olmasıdır."},
+{q:"Blok-sxemdə şərtin yoxlanılması hansı fiqurla göstərilir?",o:["Oval","Düzbucaqlı","Paraleloqram","Romb"],a:3,e:"Romb qərar/şərt blokudur və çıxışlar şərtin nəticəsinə görə ayrılır."},
+{q:"Verilənlərin daxil edilməsi və nəticənin çıxarılması üçün hansı fiqur istifadə olunur?",o:["Paraleloqram","Romb","Oval","Düzbucaqlı"],a:0,e:"Blok-sxemdə giriş/çıxış əməliyyatları paraleloqramla göstərilir."},
+{q:"Əmrlər ardıcıl, şərtsiz və təkrarsız icra edilirsə, struktur hansıdır?",o:["Dövri","Xətti","Budaqlanan","Rekursiv"],a:1,e:"Xətti strukturda əmrlər ardıcıllıqla bir dəfə icra olunur."},
+{q:"Şərtin nəticəsinə əsasən iki mümkün yoldan birinin seçilməsi nədir?",o:["Xətti struktur","Dövr","Budaqlanma","Sazlama"],a:2,e:"Budaqlanma şərtin doğru və ya yanlış olmasına görə icra yolunu seçir."},
+{q:"Dövrün gövdəsi şərt yoxlanmazdan əvvəl ən azı bir dəfə icra olunursa, bu hansı dövrdür?",o:["Şərti əvvəl yoxlanan","Şərti sonda yoxlanan","Sayğacsız xətti","Budaqlanan"],a:1,e:"Şərti sonda yoxlanan dövrdə gövdə ən azı bir dəfə yerinə yetirilir."},
+{q:"s=0; i=1; i≤4 olduqca s=s+i və i=i+1. s-in yekun qiyməti neçədir?",o:["4","6","10","15"],a:2,e:"s=1+2+3+4=10. Dövr dörd dəfə icra olunur."},
+{q:"Dövrün idarəedici dəyişəni yenilənməz və şərt həmişə doğru qalarsa nə baş verə bilər?",o:["Dövr sonsuz davam edə bilər","Alqoritm mütləq dayanacaq","Dəyişən avtomatik artacaq","Blok-sxem xətti olacaq"],a:0,e:"Şərt dəyişmədikdə dövrün dayanma şərti yaranmaya və sonsuz dövr baş verə bilər."},
+{q:"Proqram işləyir, lakin yanlış cavab verirsə, ən uyğun səhv növü hansıdır?",o:["Sintaksis səhvi","Məntiqi səhv","Yalnız kompilyator xətası","Avadanlıq xətası"],a:1,e:"Məntiqi səhvdə proqram icra olunsa da, alqoritmin məntiqi düzgün qurulmadığı üçün nəticə yanlışdır."}
+];
+const letters="ABCD";
+host.innerHTML=qs.map((q,i)=>'<section class="quiz-question" data-q="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4>'+q.o.map((v,j)=>'<label class="quiz-option"><input type="radio" name="civilTopic3Q'+i+'" value="'+j+'"><span><b>'+letters[j]+'.</b> '+v+'</span></label>').join("")+'<div class="quiz-explanation" hidden></div></section>').join("");
+document.getElementById("civilTopic3Check").addEventListener("click",()=>{let score=0,answered=0;qs.forEach((q,i)=>{const card=host.querySelector('[data-q="'+i+'"]'),chosen=card.querySelector('input:checked'),box=card.querySelector(".quiz-explanation");if(chosen)answered++;const ok=chosen&&Number(chosen.value)===q.a;if(ok)score++;box.hidden=false;box.className="quiz-explanation "+(ok?"correct":"incorrect");box.innerHTML="<b>"+(ok?"Düzgün":"Doğru cavab: "+letters[q.a])+".</b> "+q.e;});document.getElementById("civilTopic3Result").textContent="Nəticə: "+score+" / "+qs.length+" · Cavablandırılıb: "+answered+" / "+qs.length;});
+document.getElementById("civilTopic3Reset").addEventListener("click",()=>{host.querySelectorAll("input").forEach(x=>x.checked=false);host.querySelectorAll(".quiz-explanation").forEach(x=>{x.hidden=true;x.textContent="";x.className="quiz-explanation";});document.getElementById("civilTopic3Result").textContent="";});
 })();
 </script></body></html>
