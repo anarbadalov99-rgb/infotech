@@ -751,3 +751,11 @@
 
 /* DİM hardware architecture matching cards */
 .hardware-architecture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.hardware-architecture-grid article{padding:12px;border:1px solid #315875;border-radius:10px;background:#0b243a}.hardware-architecture-grid strong{color:#8ce2ec}.hardware-architecture-grid p{margin:5px 0 0;color:#c4d9e8;font-size:.92rem;line-height:1.55}@media(max-width:760px){.hardware-architecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.hardware-architecture-grid{grid-template-columns:1fr}}
+
+/* DİM open-answer practice · Magistratura topics 05–09 */
+.dim-open-practice{margin:22px 0;padding:20px;border:1px solid rgba(81,190,220,.28);border-radius:16px;background:linear-gradient(145deg,rgba(15,43,68,.96),rgba(8,25,43,.96));box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.dim-open-head{margin-bottom:16px}.dim-open-tag{display:inline-block;margin-bottom:7px;color:#79ddeb;font-size:.72rem;font-weight:800;letter-spacing:.09em}.dim-open-head h4{margin:0 0 6px;color:#f1f7fc}.dim-open-head p{margin:0;color:#a9c0d2;font-size:.92rem;line-height:1.6}
+.dim-open-question{padding:15px 0;border-top:1px solid rgba(142,184,210,.16)}.dim-open-question label{display:block;color:#e8f2fa;font-weight:650;line-height:1.55}.dim-open-question label span{display:block;margin-top:3px;color:#8faec4;font-size:.8rem;font-weight:400}
+.dim-open-row{display:flex;gap:9px;margin-top:10px}.dim-open-row input{flex:1;min-width:0;padding:11px 13px;border:1px solid #345872;border-radius:9px;background:#071a2c;color:#f4f8fb;font:inherit}.dim-open-row input:focus{outline:2px solid #45bad0;outline-offset:1px}.dim-open-row input::placeholder{color:#7895aa}
+.dim-open-row .lab-btn{flex:0 0 auto;white-space:nowrap}.dim-open-feedback{margin:9px 0 0;padding:0;color:#b6cbd9;font-size:.9rem;line-height:1.6}.dim-open-feedback:empty{display:none}.dim-open-feedback[data-state="correct"]{color:#8ce3b1}.dim-open-feedback[data-state="incorrect"]{color:#ffc18e}.dim-open-feedback[data-state="neutral"]{color:#a9c0d2}
+@media(max-width:520px){.dim-open-practice{padding:14px}.dim-open-row{flex-direction:column}.dim-open-row .lab-btn{width:100%}}
