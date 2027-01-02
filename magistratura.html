@@ -1016,7 +1016,7 @@ vlan 20
  ];
  let index=0,selected='accuracy';
  const scenario=document.getElementById('infoPropertyScenario'),explain=document.getElementById('infoPropertyExplain'),next=document.getElementById('nextInfoProperty');
- function showCase(){const item=cases[index];scenario.textContent=item.text;explain.textContent=item.explain;selected=item.key;document.querySelectorAll('[data-property]').forEach(x=>x.classList.toggle('active',x.dataset.property===selected));}
+ function showCase(){const item=cases[index];scenario.textContent=item.text;explain.textContent='Əsas xassəni müəyyən et və uyğun cavabı seç.';explain.dataset.state='neutral';selected='';document.querySelectorAll('[data-property]').forEach(x=>x.classList.remove('active'));}
  document.querySelectorAll('[data-property]').forEach(btn=>btn.addEventListener('click',()=>{
   const item=cases[index];selected=btn.dataset.property;document.querySelectorAll('[data-property]').forEach(x=>x.classList.toggle('active',x===btn));
   explain.textContent=selected===item.key?'Doğrudur! '+item.explain:'Bu situasiyada əsas xassə '+item.name+'-dur. '+item.explain;
