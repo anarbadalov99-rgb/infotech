@@ -500,6 +500,31 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 </div>
 <div class="lab-warning">İstehsalat domenində audit siyasətini dəyişməzdən əvvəl səlahiyyət, dəyişiklik təsdiqi, log həcmi, SIEM ötürülməsi və geri qaytarma planını yoxla. Real istifadəçi məlumatlarını təlim qeydlərinə köçürmə.</div>
 </div>
+<div class="net-card" id="adUserLifecycleLab" style="margin:18px 0">
+<h3>Active Directory — istifadəçi hesabının həyat dövrü</h3>
+<p class="lab-help">Helpdesk və Junior System Administrator işində ən çox rast gəlinən əməliyyatları öz <strong>techcompany.local</strong> test domenində məşq et: hesab yarat, aktiv/deaktiv et, parolu sıfırla, kilidi aç, qrup üzvlüyünü idarə et və audit jurnalında təsdiqlə.</p>
+<div class="lab-warning"><strong>Təhlükəsizlik:</strong> yalnız test OU və test hesablarından istifadə et. Domain Admin hesabı ilə gündəlik əməliyyat aparma. Parolu səhifəyə daxil etmə; aşağıdakı əmrlər təhlükəsiz interaktiv giriş istəyir. Bu modul əmrləri icra etmir.</div>
+<label for="adLifecycleAction" style="display:block;margin-top:12px">Əməliyyat</label>
+<select id="adLifecycleAction" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="create">1 · Test istifadəçi yarat</option><option value="disable">2 · Hesabı deaktiv et</option><option value="enable">3 · Hesabı aktiv et</option><option value="reset">4 · Parolu sıfırla</option><option value="unlock">5 · Hesab kilidini aç</option><option value="groupAdd">6 · Qrupa əlavə et</option><option value="groupRemove">7 · Qrupdan çıxar</option><option value="audit">8 · Audit hadisələrini araşdır</option>
+</select>
+<div class="lab-status" id="adLifecycleGuide" aria-live="polite"></div>
+<h4 style="margin-top:14px">PowerShell nümunəsi</h4>
+<pre class="lab-output" id="adLifecycleCommand"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyAdLifecycleCommand" type="button">Əmrləri kopyala</button></div>
+<div class="lab-status" id="adLifecycleCopyStatus" aria-live="polite">Əmrlər yalnız göstərilir; test DC/RSAT PowerShell-də öz mühitinə uyğunlaşdır.</div>
+<h4 style="margin-top:14px">Audit sübutu</h4>
+<p class="lab-help" id="adLifecycleAuditHint"></p>
+<label for="adLifecycleEvent">Hadisə ID-si seç</label>
+<select id="adLifecycleEvent" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Hadisə seç...</option><option value="4720">4720 — istifadəçi yaradıldı</option><option value="4722">4722 — hesab aktiv edildi</option><option value="4725">4725 — hesab deaktiv edildi</option><option value="4724">4724 — parol sıfırlama cəhdi</option><option value="4740">4740 — hesab kilidləndi</option><option value="4728">4728 — global security group-a üzv əlavə edildi</option><option value="4729">4729 — global security group-dan üzv çıxarıldı</option><option value="4738">4738 — istifadəçi hesabı dəyişdirildi</option></select>
+<button class="lab-btn" id="checkAdLifecycleEvent" type="button">Hadisəni yoxla</button>
+<div class="lab-status" id="adLifecycleEventFeedback" aria-live="polite">Əməliyyata uyğun hadisəni seç.</div>
+<h4 style="margin-top:14px">Audit qeydi</h4>
+<textarea id="adLifecycleEvidence" class="lab-editor" style="min-height:90px" placeholder="Ticket ID, test hesabı, əməliyyat, təsdiq edən şəxs, vaxt, Event ID və nəticə..."></textarea>
+<button class="lab-btn" id="checkAdLifecycleEvidence" type="button" style="margin-top:10px">Qeydi yoxla</button>
+<div class="lab-status" id="adLifecycleEvidenceFeedback" aria-live="polite">Real parol, MFA kodu və lazımsız şəxsi məlumat yazma.</div>
+<div class="lab-warning">Event Viewer yolu: Windows Logs → Security. Audit hadisələrinin yaranması DC-də uyğun Account Management audit siyasətinin aktiv olmasından asılıdır. Hadisədə Subject (əməliyyatı edən), Target Account (hədəf), vaxt və nəticəni yoxla. 4724 parol sıfırlama cəhdini göstərir, yeni parolun istifadəçiyə çatdırıldığını və ya girişin uğurlu olduğunu yox.</div>
+</div>
 <div class="net-card" id="dc01PracticeLab" style="margin:18px 0">
 <h3>DC01 real laboratoriya — Active Directory dəyişikliklərinin auditi</h3>
 <p class="lab-help">Bu addımları yalnız öz təcrid olunmuş <strong>techcompany.local</strong> təlim domenində icra et. Məqsəd test obyektləri yaratmaq, dəyişiklikləri Event Viewer-də tapmaq və nəticəni sənədləşdirməkdir. Əmrlər bu veb səhifədə icra olunmur.</p>
