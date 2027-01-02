@@ -375,6 +375,50 @@
       .master-syllabus .master-topic>summary .lesson-ready,.master-lesson-entry>summary .lesson-ready{margin-left:0}
     }
 
+
+
+    /* Mobile refinement: spacing, overflow and touch targets */
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 74px; }
+      .container { width: min(100% - 28px, 1160px); }
+      section { padding: 46px 0; }
+      .hero { padding: 54px 0 48px; }
+      .hero-grid { gap: 24px; }
+      h1 { font-size: clamp(2.15rem, 10vw, 3.25rem); letter-spacing: -1.5px; line-height: 1.1; }
+      h2 { font-size: clamp(1.65rem, 7.5vw, 2.25rem); letter-spacing: -.7px; }
+      .topic-card, .resource-card, .course-card { padding: 18px; }
+      .about-panel { padding: 17px; gap: 20px; border-radius: 20px; }
+      .stats { gap: 8px; }
+      .stat { font-size: .8rem; padding: 9px 11px; }
+      .roadmap { gap: 10px; }
+      .road-step { padding: 16px 14px; }
+      .lab-shell { padding: 13px; }
+      .lab-tabs, .lab-actions, .builder-toolbar { gap: 7px; }
+      .lab-tab, .lab-btn, .builder-toolbar button { min-height: 42px; padding: 9px 11px; }
+      .master-lesson { padding: 15px; border-radius: 17px; }
+      .master-lesson-grid { gap: 10px; }
+      .net-results { grid-template-columns: 1fr 1fr; }
+      .topo-card, .builder-card { padding: 14px; }
+      .lesson-table-wrap { max-width: 100%; }
+      .lesson-content pre, pre, .lab-output, .terminal-screen { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
+      .lesson-content img, .about-panel img, .hero img { max-width: 100%; height: auto; }
+    }
+    @media (max-width: 380px) {
+      .container { width: calc(100% - 24px); }
+      .brand { gap: 8px; font-size: 1.15rem; }
+      .brand-mark { width: 35px; height: 35px; }
+      .nav { gap: 10px; }
+      .menu-btn { padding: 7px 10px; }
+      .net-results { grid-template-columns: 1fr; }
+      .dim-topic-expanded>summary { gap: 8px; }
+      .lesson-ready { white-space: normal; text-align: center; }
+    }
+    .container, .hero-grid, .topics, .resources, .roadmap, .about-panel,
+    .course-grid, .lab-layout, .net-grid, .master-grid, .master-lesson-grid,
+    .path-grid, .builder-connect, .topo-controls { min-width: 0; }
+    .lesson-table-wrap, .table-wrap { max-width: 100%; overflow-x: auto; }
+    .lesson-content, .about-text, .topic-card, .resource-card, .course-card,
+    .road-step, .master-card { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
