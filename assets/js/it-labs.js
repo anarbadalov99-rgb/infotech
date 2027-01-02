@@ -855,3 +855,61 @@ nc -vz <MANAGER_ADDRESS> 1517
  $("copyWazuhSiemCode")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.textContent);$("wazuhSiemCopyStatus").textContent="Mətn kopyalandı. Token və ünvanları təhlükəsiz saxla.";}catch(e){$("wazuhSiemCopyStatus").textContent="Kopyalama alınmadı; mətni əl ilə seç."; }});
  $("checkWazuhSiemAnswer")?.addEventListener("click",()=>{$("wazuhSiemFeedback").textContent=$("wazuhSiemAnswer").value==="investigate"?"Düzgün! Rule ID, agent, fayl yolu, vaxt və dəyişiklik kontekstini yoxla; dəyişiklik sahibindən təsdiq al.":"Bu qərar tələskəndir. Əvvəl alert-i və dəyişiklik kontekstini araşdır, sonra təsdiqlənmiş müdafiə addımını seç.";});
 })();
+
+/* Interactive DHCP DORA and DNS query simulators */
+(function(){
+ const $=id=>document.getElementById(id);
+ const dhcpSteps=[
+  {name:"DISCOVER",detail:"Klient DHCP server tapmaq üçün şəbəkəyə DHCPDISCOVER broadcast mesajı göndərir. Hələ IP icarəsi yoxdur."},
+  {name:"OFFER",detail:"DHCP server boş ünvan hovuzundan 192.168.56.101 ünvanını və subnet, gateway, DNS kimi parametrləri təklif edir."},
+  {name:"REQUEST",detail:"Klient seçdiyi təklifi DHCPREQUEST mesajı ilə bildirir. Digər DHCP serverlərə başqa təklifin qəbul edilmədiyi məlum olur."},
+  {name:"ACKNOWLEDGE",detail:"Server DHCPACK ilə icarəni təsdiqləyir. Klient 192.168.56.101 ünvanını və təqdim olunan şəbəkə parametrlərini istifadə edə bilər."}
+ ];
+ const dhcpStart=$("startDhcpSimulation"),dhcpNext=$("nextDhcpStep"),dhcpReset=$("resetDhcpSimulation");
+ const dhcpStatus=$("dhcpSimulationStatus"),dhcpDetail=$("dhcpSimulationDetail"),lease=$("dhcpLeaseResult");
+ if(dhcpStart&&dhcpNext&&dhcpReset&&dhcpStatus&&dhcpDetail&&lease){
+  let step=-1;
+  const cards=[...document.querySelectorAll("[data-dhcp-step]")];
+  function paint(){
+   cards.forEach((card,i)=>{card.style.borderColor=i===step?"#0284c7":"";card.style.background=i===step?"#e0f2fe":"";card.style.opacity=i<=step?"1":".58";});
+   if(step<0){dhcpStatus.textContent="Hazırdır. Prosesi başlat və DORA mərhələlərini izlə.";dhcpDetail.textContent="Mərhələnin izahı burada görünəcək.";lease.hidden=true;dhcpNext.disabled=true;dhcpStart.disabled=false;return;}
+   dhcpStatus.textContent="DHCP mərhələsi "+(step+1)+"/4: "+dhcpSteps[step].name;
+   dhcpDetail.textContent=dhcpSteps[step].detail;
+   dhcpNext.disabled=step===3;dhcpStart.disabled=step<3;
+   lease.hidden=step!==3;
+   if(step===3)dhcpStatus.textContent="DHCP prosesi uğurla tamamlandı — klient IP icarəsi aldı.";
+  }
+  dhcpStart.addEventListener("click",()=>{step=0;paint();});
+  dhcpNext.addEventListener("click",()=>{if(step>=0&&step<3){step++;paint();}});
+  dhcpReset.addEventListener("click",()=>{step=-1;paint();});
+  paint();
+ }
+ const queryButton=$("runDnsQuery"),clearButton=$("clearDnsQuery"),nameInput=$("dnsQueryName"),typeSelect=$("dnsQueryType"),queryStatus=$("dnsQueryStatus"),queryResult=$("dnsQueryResult"),queryExplanation=$("dnsQueryExplanation");
+ if(queryButton&&clearButton&&nameInput&&typeSelect&&queryStatus&&queryResult&&queryExplanation){
+  const records={
+   "dc01.techcompany.local":{A:["192.168.56.10"],PTR:["dc01.techcompany.local"],AAAA:[],CNAME:[],MX:[],NS:["dc01.techcompany.local"],TXT:[],SRV:[]},
+   "techcompany.local":{A:["192.168.56.10"],AAAA:[],CNAME:[],MX:[],NS:["dc01.techcompany.local"],TXT:[],SRV:[]},
+   "www.example.com":{A:["93.184.216.34"],AAAA:["2606:2800:220:1:248:1893:25c8:1946"],CNAME:[],MX:[],NS:[],TXT:[],SRV:[]},
+   "example.com":{A:["93.184.216.34"],AAAA:["2606:2800:220:1:248:1893:25c8:1946"],CNAME:[],MX:["0 ."],NS:["a.iana-servers.net","b.iana-servers.net"],TXT:["v=spf1 -all"],SRV:[]},
+   "_ldap._tcp.dc._msdcs.techcompany.local":{A:[],AAAA:[],CNAME:[],MX:[],NS:[],TXT:[],SRV:["0 100 389 dc01.techcompany.local."]}
+  };
+  const explanations={A:"A rekordu host adını IPv4 ünvanına uyğunlaşdırır.",AAAA:"AAAA rekordu host adını IPv6 ünvanına uyğunlaşdırır.",CNAME:"CNAME başqa canonical host adına alias yaradır.",MX:"MX rekordu domenin poçt serverini və prioritetini göstərir.",PTR:"PTR reverse DNS sorğusunda IP ünvanını host adına uyğunlaşdırır.",SRV:"SRV rekordu xidmətin host, port, prioritet və çəkisini göstərir.",NS:"NS rekordu DNS zonasının səlahiyyətli ad serverlərini göstərir.",TXT:"TXT rekordu DNS zonasında mətn məlumatı saxlayır."};
+  function runQuery(){
+   const name=nameInput.value.trim().toLowerCase().replace(/\.$/,""),type=typeSelect.value;
+   if(!name){queryStatus.textContent="Xəta: əvvəlcə domen və ya host adı daxil et.";queryResult.textContent="Sorğu göndərilmədi.";return;}
+   const row=records[name],answers=row?.[type]||[];
+   queryExplanation.textContent=explanations[type];
+   if(answers.length){
+    queryStatus.textContent="NOERROR — simulyasiya olunmuş cavab tapıldı.";
+    queryResult.textContent=";; QUERY: "+name+"  TYPE: "+type+"\n;; STATUS: NOERROR\n;; ANSWER SECTION:\n"+answers.map(v=>name+"\t300\tIN\t"+type+"\t"+v).join("\n")+"\n\n;; Qeyd: Bu, tədris məqsədli sintetik DNS cavabıdır; canlı DNS sorğusu deyil.";
+   }else{
+    queryStatus.textContent="NXDOMAIN / NO DATA — bu nümunə zonada uyğun "+type+" qeydi tapılmadı.";
+    queryResult.textContent=";; QUERY: "+name+"  TYPE: "+type+"\n;; STATUS: "+(row?"NOERROR (ANSWER: 0)":"NXDOMAIN")+"\n;; ANSWER: 0\n\nNəticə: nümunə bazasında uyğun rekord yoxdur. Rekord tipini və host adını yoxla.";
+   }
+  }
+  queryButton.addEventListener("click",runQuery);
+  nameInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();runQuery();}});
+  typeSelect.addEventListener("change",()=>{queryExplanation.textContent=explanations[typeSelect.value];});
+  clearButton.addEventListener("click",()=>{nameInput.value="";queryStatus.textContent="Sorğu təmizləndi. Yeni domen adı daxil et.";queryResult.textContent="DNS cavabı burada görünəcək...";nameInput.focus();});
+ }
+})();
