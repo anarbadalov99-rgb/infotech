@@ -209,3 +209,49 @@ document.getElementById('resetIrReport').addEventListener('click',()=>{
  document.getElementById('irStatus').selectedIndex=0;
  document.getElementById('irReportOutput').textContent='İnsident hesabatı burada yaradılacaq...';
 });
+
+/* Windows Event Viewer to SIEM correlation exercise: synthetic defensive data. */
+const windowsSocCases={
+ logon:{summary:'Eyni hesab üçün bir neçə 4625 uğursuz girişindən sonra 4624 uğurlu giriş qeydə alınıb. Mənbə və Logon Type kontekstini araşdır.',finding:'sequence',action:'verify',logs:[
+ '2027-01-02 08:41:03 | Security | Event ID 4625 | TargetUserName=asmith | IpAddress=198.51.100.24 | Status=FAIL',
+ '2027-01-02 08:41:19 | Security | Event ID 4625 | TargetUserName=asmith | IpAddress=198.51.100.24 | Status=FAIL',
+ '2027-01-02 08:42:02 | Security | Event ID 4625 | TargetUserName=asmith | IpAddress=203.0.113.77 | Status=FAIL',
+ '2027-01-02 08:43:11 | Security | Event ID 4624 | TargetUserName=asmith | IpAddress=203.0.113.77 | LogonType=10 | Status=SUCCESS',
+ '2027-01-02 08:44:20 | EDR | Device Context | Account=asmith | Device=unrecognized | Risk=Elevated'
+ ]},
+ privilege:{summary:'4720 yeni hesabın yaradılmasını, 4728 isə qlobal təhlükəsizlik qrupuna üzv əlavə edilməsini göstərir. İcra edən hesabı, hədəf qrupu və təsdiqlənmiş dəyişiklik sorğusunu yoxla.',finding:'privilege',action:'identity',logs:[
+ '2027-01-02 11:20:01 | Security | Event ID 4720 | TargetUser=svc-backup | SubjectUser=helpdesk-temp',
+ '2027-01-02 11:21:03 | Security | Event ID 4728 | Member=svc-backup | TargetGroup=Server Admins | SubjectUser=helpdesk-temp',
+ '2027-01-02 11:22:14 | Security | Event ID 4672 | SubjectUser=helpdesk-temp | SpecialPrivileges=Assigned',
+ '2027-01-02 11:25:00 | Change Management | Lookup | Matching approved change=NOT FOUND',
+ '2027-01-02 11:27:40 | AD Inventory | Account | svc-backup | Owner=UNCONFIRMED'
+ ]},
+ audit:{summary:'1102 Security audit log-un təmizləndiyini bildirir. Bu hadisə araşdırılmalıdır, lakin təkbaşına hücumun sübutu deyil; administrator fəaliyyəti və mərkəzi logları yoxla.',finding:'audit',action:'preserve',logs:[
+ '2027-01-02 02:14:02 | Security | Event ID 1102 | SubjectUser=local-admin | AuditLog=Cleared',
+ '2027-01-02 02:14:05 | System | Event | Host=WS-044 | Uptime=00:03:12',
+ '2027-01-02 02:15:10 | SIEM | Forwarder | Host=WS-044 | LastEventReceived=02:13:58',
+ '2027-01-02 02:18:30 | Change Management | Lookup | Approved maintenance=NOT FOUND',
+ '2027-01-02 02:21:00 | EDR | Device Status | Host=WS-044 | Isolation=NO'
+ ]}
+};
+const windowsSocSelect=document.getElementById('windowsSocCase');
+function loadWindowsSocCase(){
+ const c=windowsSocCases[windowsSocSelect.value];
+ document.getElementById('windowsSocSummary').textContent=c.summary;
+ document.getElementById('windowsSocLogs').textContent=c.logs.join(String.fromCharCode(10));
+ document.getElementById('windowsSocFinding').value='';
+ document.getElementById('windowsSocAction').value='';
+ document.getElementById('windowsSocFeedback').textContent='Logları oxu və əsas sübutları müəyyən et.';
+}
+windowsSocSelect.addEventListener('change',loadWindowsSocCase);
+loadWindowsSocCase();
+document.getElementById('windowsSocCheck').addEventListener('click',()=>{
+ const c=windowsSocCases[windowsSocSelect.value];
+ const finding=document.getElementById('windowsSocFinding').value;
+ const action=document.getElementById('windowsSocAction').value;
+ const feedback=document.getElementById('windowsSocFeedback');
+ if(!finding||!action){feedback.textContent='Həm analitik nəticəni, həm də ilkin müdafiə addımını seç.';return;}
+ feedback.textContent=(finding===c.finding?'Analitik nəticə uyğundur. ':'Nəticəni yenidən nəzərdən keçir. ')+
+ (action===c.action?'İlkin addım uyğundur. ':'Daha təhlükəsiz müdafiə addımı seç. ')+
+ 'Real mühitdə hesab sahibi, host, vaxt qurşağı, Logon Type, dəyişiklik təsdiqi və mərkəzi SIEM qeydlərini tutuşdur. Tək Event ID ilə yekun qərar vermə.';
+});
