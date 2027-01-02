@@ -695,6 +695,19 @@ b ← temp</code></pre>
 <tr><td>Python IDE</td><td>İnstrumental</td><td>Kodun yazılması, icrası və sazlanmasına kömək edir.</td></tr>
 <tr><td>Antivirus</td><td>Sistem / xidməti</td><td>Sistemin təhlükəsizliyini qorumağa xidmət edir.</td></tr>
 </tbody></table>
+
+<div class="sw-visual" id="software-dim-visuals">
+ <div class="sw-kicker">DİM mövzu 4 · Proqram təminatı</div>
+ <h4>Proqram təminatının funksiyasına görə təsnifatı</h4>
+ <p class="sw-intro">Proqramın adını deyil, hansı işi gördüyünü əsas götür. Kartı seçərək qrupun funksiyasını və nümunələrini öyrən.</p>
+ <div class="sw-groups">
+  <button type="button" class="sw-group is-active" data-sw-group="system"><b>01 · Sistem</b><span>Kompyuteri işlək saxlayır</span></button>
+  <button type="button" class="sw-group" data-sw-group="app"><b>02 · Tətbiqi</b><span>İstifadəçinin tapşırığını həll edir</span></button>
+  <button type="button" class="sw-group" data-sw-group="tool"><b>03 · İnstrumental</b><span>Proqram yaratmağa kömək edir</span></button>
+ </div>
+ <div class="sw-detail" aria-live="polite" id="sw-group-detail"><strong>Sistem proqram təminatı</strong><p>Əməliyyat sistemi, drayver, utilit və təhlükəsizlik vasitələri aparat resurslarını idarə edir və digər proqramların işləməsi üçün mühit yaradır.</p><small>Nümunə: Windows, Linux, printer drayveri, disk diaqnostika utiliti.</small></div>
+ <div class="sw-question"><b>Sürətli yoxlama</b><p>Printer drayveri hansı qrupa aiddir?</p><div class="sw-options"><button type="button" data-sw-answer="system">Sistem</button><button type="button" data-sw-answer="app">Tətbiqi</button><button type="button" data-sw-answer="tool">İnstrumental</button></div><p class="sw-feedback" id="sw-group-feedback" aria-live="polite"></p></div>
+</div>
 <h4>Özünü yoxla — Dərs 08.1</h4>
 <details class="master-task"><summary>1. Proqram təminatı nədir?</summary><p><strong>Cavab:</strong> Kompüterdə tapşırıqları yerinə yetirən proqramlar və onlarla əlaqəli komponentlər toplusudur.</p></details>
 <details class="master-task"><summary>2. Proqram təminatının üç əsas qrupu hansılardır?</summary><p><strong>Cavab:</strong> Sistem, tətbiqi və instrumental proqram təminatı.</p></details>
@@ -738,6 +751,17 @@ b ← temp</code></pre>
 <h4>7. Proqramlaşdırma dillərinin tətbiq sahələri</h4>
 <ul><li>Python — avtomatlaşdırma, məlumat analizi, elmi hesablamalar, veb və süni intellekt tətbiqləri.</li><li>C/C++ — sistem proqramlaşdırması, yüksək məhsuldarlıq tələb edən proqramlar və qurğular.</li><li>Java/C# — korporativ, server və masaüstü tətbiqlər.</li><li>JavaScript — brauzer və server tərəfli veb proqramlaşdırma.</li><li>SQL — verilənlər bazalarından sorğu ilə məlumat almaq və idarə etmək.</li></ul>
 <p>Bir dil yalnız bir sahə ilə məhdudlaşmır; tətbiq sahələri dilin ekosistemi, kitabxanaları və layihənin tələbləri ilə müəyyən edilir.</p>
+
+<div class="sw-visual" id="software-translator-visual">
+ <div class="sw-kicker">İnteraktiv sxem · DİM mövzu 4</div>
+ <h4>Proqram kodunun maşın tərəfindən icraya hazırlanması</h4>
+ <div class="sw-pipeline"><div><b>Mənbə kodu</b><span>Proqramçının yazdığı kod</span></div><i>→</i><div><b>Translyator</b><span>Assembler / kompilyator / interpretator</span></div><i>→</i><div><b>Hədəf təqdimat</b><span>Maşın kodu və ya aralıq kod</span></div><i>→</i><div><b>İcra</b><span>Prosessor və ya virtual maşın</span></div></div>
+ <div class="sw-translators">
+  <button type="button" data-sw-trans="asm">Assembler</button><button type="button" data-sw-trans="comp">Kompilyator</button><button type="button" data-sw-trans="interp">Interpretator</button>
+ </div>
+ <div class="sw-detail" id="sw-trans-detail" aria-live="polite"><strong>Assembler</strong><p>Assembler dilindəki mnemonik əmrləri prosessorun maşın əmrlərinə uyğun koda çevirir.</p></div>
+ <p class="sw-note">Qeyd: Müasir dillərdə hibrid icra üsulları mümkündür; kompilyasiya və interpretasiya həmişə bir-birini istisna etmir.</p>
+</div>
 <h4>Özünü yoxla — Dərs 08.2</h4>
 <details class="master-task"><summary>1. Sintaksis nəyi müəyyən edir?</summary><p><strong>Cavab:</strong> Proqram konstruksiyalarının yazılış və quruluş qaydalarını.</p></details>
 <details class="master-task"><summary>2. Semantika nəyi ifadə edir?</summary><p><strong>Cavab:</strong> Düzgün yazılmış konstruksiyaların mənasını.</p></details>
@@ -787,6 +811,21 @@ b ← temp</code></pre>
 <h4>7. Müdafiənin əsas prinsipləri</h4>
 <ul><li>Əməliyyat sistemi və tətbiqləri vaxtında yenilə.</li><li>Proqramları rəsmi və etibarlı mənbələrdən quraşdır.</li><li>Naməlum əlavələri və şübhəli keçidləri açma.</li><li>Gündəlik iş üçün administrator hüquqlarından istifadəni məhdudlaşdır.</li><li>Etibarlı antivirus və firewall istifadə et.</li><li>Mühüm məlumatların ayrıca və yoxlanmış ehtiyat nüsxəsini saxla.</li><li>Çoxfaktorlu autentifikasiyanı aktiv et və unikal parollardan istifadə et.</li></ul>
 <p><strong>Vacib:</strong> antivirus təhlükəsizliyin yalnız bir qatıdır. Yenilənmələr, ehtiyat nüsxələr, istifadəçi maarifləndirilməsi və giriş nəzarəti ilə birlikdə daha səmərəli müdafiə yaranır.</p>
+
+<div class="sw-visual" id="software-malware-visual">
+ <div class="sw-kicker">Fərqləndir · DİM mövzu 4</div>
+ <h4>Zərərli proqramları əsas əlamətinə görə tanı</h4>
+ <div class="sw-malware-grid">
+  <button type="button" data-sw-mal="virus"><b>Virus</b><span>Başqa fayla/obyektə qoşula bilər</span></button>
+  <button type="button" data-sw-mal="worm"><b>Qurd (worm)</b><span>Müstəqil çoxalıb şəbəkə ilə yayıla bilər</span></button>
+  <button type="button" data-sw-mal="trojan"><b>Troyan</b><span>Faydalı proqram kimi görünərək aldadır</span></button>
+  <button type="button" data-sw-mal="ransom"><b>Ransomware</b><span>Məlumatı əlçatmaz edib fidyə tələb edir</span></button>
+  <button type="button" data-sw-mal="spy"><b>Spyware</b><span>Gizli məlumat toplayır</span></button>
+  <button type="button" data-sw-mal="root"><b>Rootkit</b><span>Zərərli fəaliyyəti gizlətməyə çalışır</span></button>
+ </div>
+ <div class="sw-detail" id="sw-mal-detail" aria-live="polite"><strong>Virus və qurdun fərqi</strong><p>Virus adətən başqa obyektə qoşulur; qurd isə ayrıca çoxalıb yayıla bilər.</p></div>
+ <div class="sw-question"><b>Sürətli yoxlama</b><p>Şəbəkədə özünü müstəqil çoxaldaraq yayılan zərərli proqram hansıdır?</p><div class="sw-options"><button type="button" data-sw-mal-answer="virus">Virus</button><button type="button" data-sw-mal-answer="worm">Qurd</button><button type="button" data-sw-mal-answer="trojan">Troyan</button></div><p class="sw-feedback" id="sw-mal-feedback" aria-live="polite"></p></div>
+</div>
 <h4>Özünü yoxla — Dərs 08.3</h4>
 <details class="master-task"><summary>1. Virusla qurdun əsas fərqi nədir?</summary><p><strong>Cavab:</strong> Virus adətən başqa fayl və ya obyektə qoşularaq yayılır; qurd isə özünü müstəqil çoxaldıb şəbəkə ilə yayıla bilər.</p></details>
 <details class="master-task"><summary>2. Troyan proqramının xarakterik xüsusiyyəti nədir?</summary><p><strong>Cavab:</strong> Özünü faydalı proqram kimi göstərərək gizli zərərli funksiya yerinə yetirməsi.</p></details>
@@ -834,6 +873,26 @@ b ← temp</code></pre>
 <p><strong>Proqram piratçılığı</strong> proqram təminatının hüquq sahibinin icazəsi və ya lisenziya şərtləri pozulmaqla surətinin çıxarılması, yayılması və istifadəsidir. Lisenziyasız nüsxə, saxta aktivləşdirmə vasitəsi və icazəsiz yayım hüquqi və təhlükəsizlik riskləri yarada bilər. Qanuni istifadə üçün proqramın lisenziya şərtlərini oxumaq, rəsmi mənbədən əldə etmək və istifadəçi/sayt/cihaz sayına dair məhdudiyyətlərə əməl etmək lazımdır.</p>
 <h4>9. Ehtiyat nüsxə və arxiv eyni deyil</h4>
 <p>Arxivləşdirmə faylları birləşdirmək və sıxlaşdırmaq üçün əlverişlidir. <strong>Ehtiyat nüsxə (backup)</strong> isə məlumat itkisindən sonra bərpa məqsədi daşıyır. Arxiv faylı bir nüsxə ola bilər, lakin ehtiyat nüsxə strategiyası ayrıca saxlanma yeri, versiyalaşdırma və bərpa sınağını da nəzərə almalıdır.</p>
+
+<div class="sw-visual" id="software-compression-visual">
+ <div class="sw-kicker">Vizual müqayisə · DİM mövzu 4</div>
+ <h4>İtkisiz və itkili sıxlaşdırma</h4>
+ <div class="sw-compress">
+  <div><b>İtkisiz (Lossless)</b><div class="sw-blocks"><i> A </i><i> A </i><i> A </i><i> B </i><i> B </i><i> C </i></div><strong>Arxivdən sonra: A3 B2 C1</strong><p>Açıldıqda ilkin verilənlər tam bərpa olunur.</p><small>ZIP · GZIP · PNG · FLAC</small></div>
+  <div><b>İtkili (Lossy)</b><div class="sw-blocks sw-lossy"><i> A </i><i> A </i><i> A </i><i> B </i><i> B </i><i> C </i></div><strong>Yaxınlaşdırılmış təqdimat</strong><p>Həcmi azaltmaq üçün bəzi məlumatlar geri dönməz atıla bilər.</p><small>JPEG · MP3 · AAC</small></div>
+ </div>
+ <p class="sw-note">Bu sxem prinsipin sadələşdirilmiş təsviridir, real sıxlaşdırma alqoritminin kod axını deyil.</p>
+ <div class="sw-question"><b>Sürətli yoxlama</b><p>Hansı halda açıldıqdan sonra ilkin verilənlər tam bərpa olunur?</p><div class="sw-options"><button type="button" data-sw-compress="lossless">İtkisiz</button><button type="button" data-sw-compress="lossy">İtkili</button></div><p class="sw-feedback" id="sw-compress-feedback" aria-live="polite"></p></div>
+</div>
+<div class="sw-visual" id="software-dim-quiz">
+ <div class="sw-kicker">DİM formatında yekun yoxlama</div><h4>08-ci mövzu üzrə interaktiv test</h4>
+ <p class="sw-intro">10 sual · Hər sualda bir düzgün cavab · Cavabdan sonra izah göstərilir.</p>
+ <div class="sw-progress"><span id="sw-quiz-progress"></span></div><p id="sw-quiz-count">Sual 1 / 10</p>
+ <div class="sw-quiz-question" id="sw-quiz-question"></div><div class="sw-quiz-options" id="sw-quiz-options"></div>
+ <p class="sw-feedback" id="sw-quiz-feedback" aria-live="polite"></p>
+ <div class="sw-quiz-actions"><button type="button" id="sw-quiz-next" disabled>Növbəti sual</button><button type="button" id="sw-quiz-restart" hidden>Yenidən başla</button></div>
+ <p class="sw-score" id="sw-quiz-score" aria-live="polite"></p>
+</div>
 <h4>Özünü yoxla — Dərs 08.4</h4>
 <details class="master-task"><summary>1. İtkisiz sıxlaşdırmanın əsas xüsusiyyəti nədir?</summary><p><strong>Cavab:</strong> Açıldıqdan sonra ilkin verilənlər tam bərpa olunur.</p></details>
 <details class="master-task"><summary>2. JPEG hansı sıxlaşdırma növünə tipik nümunədir?</summary><p><strong>Cavab:</strong> İtkili sıxlaşdırma.</p></details>
@@ -1215,4 +1274,81 @@ vlan 20
  $("algoQuizRestart").addEventListener("click",function(){index=0;score=0;render()});
  render();
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const groupInfo={
+  system:["Sistem proqram təminatı","Əməliyyat sistemi, drayver, utilit və təhlükəsizlik vasitələri aparat resurslarını idarə edir və digər proqramların işləməsi üçün mühit yaradır.","Nümunə: Windows, Linux, printer drayveri, disk diaqnostika utiliti."],
+  app:["Tətbiqi proqram təminatı","İstifadəçinin konkret tapşırıqlarını yerinə yetirir: sənəd hazırlamaq, hesablamaq, təqdimat yaratmaq və s.","Nümunə: Word, Excel, brauzer, qrafik redaktor."],
+  tool:["İnstrumental proqram təminatı","Proqramların yaradılması, tərcüməsi, sazlanması və yoxlanması üçün vasitələr təqdim edir.","Nümunə: IDE, kompilyator, interpretator, debugger."]
+ };
+ document.querySelectorAll("[data-sw-group]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-sw-group]").forEach(x=>x.classList.toggle("is-active",x===b));
+  const d=groupInfo[b.dataset.swGroup]; $("sw-group-detail").innerHTML="<strong>"+d[0]+"</strong><p>"+d[1]+"</p><small>"+d[2]+"</small>";
+ }));
+ document.querySelectorAll("[data-sw-answer]").forEach(b=>b.addEventListener("click",()=>{
+  $("sw-group-feedback").textContent=b.dataset.swAnswer==="system"?"Düzgün! Drayver sistem proqram təminatına daxildir.":"Yanlış. Drayver əməliyyat sistemi ilə qurğu arasında əlaqə yaradır, buna görə sistem proqramıdır.";
+ }));
+ const trans={
+  asm:["Assembler","Assembler dilindəki mnemonik əmrləri prosessorun maşın əmrlərinə uyğun koda çevirir."],
+  comp:["Kompilyator","Mənbə proqramını və ya modulu təhlil edərək hədəf kod yaradır; bu kod obyekt, icra və ya aralıq kod ola bilər."],
+  interp:["Interpretator","Proqram əmrlərini icra zamanı təhlil edib yerinə yetirir. Müasir reallaşdırmalarda aralıq kod və JIT də ola bilər."]
+ };
+ document.querySelectorAll("[data-sw-trans]").forEach(b=>b.addEventListener("click",()=>{
+  const d=trans[b.dataset.swTrans];$("sw-trans-detail").innerHTML="<strong>"+d[0]+"</strong><p>"+d[1]+"</p>";
+ }));
+ const malware={
+  virus:["Virus","Adətən başqa fayla və ya proqram obyektinə qoşularaq onun icrası ilə yayıla bilər."],
+  worm:["Qurd (worm)","Özünü müstəqil çoxaldaraq şəbəkə və sistemlər arasında yayıla bilər."],
+  trojan:["Troyan","Zərərsiz və ya faydalı proqram görüntüsü ilə istifadəçini aldadaraq zərərli funksiya icra edir."],
+  ransom:["Ransomware","Faylları şifrələyərək və ya sistemə girişi məhdudlaşdıraraq fidyə tələb edə bilər."],
+  spy:["Spyware","İstifadəçi fəaliyyəti və məlumatları barədə gizli məlumat toplayır."],
+  root:["Rootkit","Zərərli fəaliyyəti və ya imtiyazlı girişi gizlətməyə kömək edir."]
+ };
+ document.querySelectorAll("[data-sw-mal]").forEach(b=>b.addEventListener("click",()=>{
+  const d=malware[b.dataset.swMal];$("sw-mal-detail").innerHTML="<strong>"+d[0]+"</strong><p>"+d[1]+"</p>";
+ }));
+ document.querySelectorAll("[data-sw-mal-answer]").forEach(b=>b.addEventListener("click",()=>{
+  $("sw-mal-feedback").textContent=b.dataset.swMalAnswer==="worm"?"Düzgün! Qurd başqa fayla qoşulmadan müstəqil yayıla bilər.":"Yanlış. Müstəqil çoxalıb şəbəkə ilə yayılan növ qurddur.";
+ }));
+ document.querySelectorAll("[data-sw-compress]").forEach(b=>b.addEventListener("click",()=>{
+  $("sw-compress-feedback").textContent=b.dataset.swCompress==="lossless"?"Düzgün! İtkisiz sıxlaşdırmada ilkin verilənlər tam bərpa olunur.":"Yanlış. İtkili sıxlaşdırmada bəzi məlumatlar geri dönməz itirilə bilər.";
+ }));
+ const questions=[
+  ["Proqram təminatının əsas qrupları hansılardır?",["Sistem, tətbiqi, instrumental","Giriş, emal, çıxış","Daxili, xarici, virtual","Mətn, qrafik, səs"],0,"Sistem kompüterin işini, tətbiqi istifadəçinin tapşırığını, instrumental isə proqram yaradılmasını dəstəkləyir."],
+  ["Printer drayverinin əsas vəzifəsi nədir?",["Sənədləri arxivləşdirmək","ƏS ilə printer arasında əlaqə yaratmaq","Mətn redaktə etmək","Virusları şifrələmək"],1,"Drayver əməliyyat sistemi ilə konkret qurğu arasında qarşılıqlı əlaqəni təmin edir."],
+  ["Aşağıdakılardan hansı instrumental proqram vasitəsidir?",["Microsoft Word","Disk utiliti","Kompilyator","Veb brauzer"],2,"Kompilyator mənbə kodunu başqa təqdimat formasına çevirən proqramlaşdırma vasitəsidir."],
+  ["Assembler dili hansı əmrlərdən istifadə edir?",["Yalnız təbii dildə cümlələrdən","Maşın əmrlərinə uyğun mnemoniklərdən","Yalnız qrafik simvollardan","SQL sorğularından"],1,"Assembler MOV və ADD kimi mnemoniklərdən istifadə edir."],
+  ["Proqramda mötərizənin bağlanmaması hansı səhvə nümunədir?",["Məntiqi","İcra zamanı","Sintaksis","Şəbəkə"],2,"Sintaksis səhvi dilin yazılış və quruluş qaydasının pozulmasıdır."],
+  ["Başqa fayla qoşularaq yayıla bilən zərərli proqram hansıdır?",["Virus","Qurd","Spyware","Rootkit"],0,"Virus adətən başqa fayla və ya obyektə qoşulur; qurd müstəqil yayıla bilər."],
+  ["İstifadəçi məlumatlarını gizli toplayan zərərli proqram hansıdır?",["Ransomware","Spyware","Adware","Boot virus"],1,"Spyware istifadəçi fəaliyyəti və məlumatları barədə gizli məlumat toplamağa yönəlir."],
+  ["İtkisiz sıxlaşdırmanın xüsusiyyəti hansıdır?",["İlkin məlumatın bir hissəsi itir","Fayl mütləq iki dəfə kiçilir","İlkin verilənlər tam bərpa olunur","Yalnız video üçün istifadə olunur"],2,"Lossless üsulda açıldıqdan sonra ilkin məlumat tam bərpa olunur."],
+  ["20 MB fayl 5 MB-a sıxlaşdırılıb. İlkin ölçünün sıxlaşdırılmış ölçüyə nisbəti neçədir?",["2","4","5","15"],1,"K = 20 / 5 = 4. Fayl ölçüsü dörd dəfə azalıb."],
+  ["Ödənişsiz təqdim olunan proqramın mütləq açıq mənbəli olmadığını göstərən model hansıdır?",["Freeware","Public domain","Open source","Copyleft"],0,"Freeware ödənişsiz istifadə edilə bilər, lakin mənbə kodunun açıq olması vacib deyil."]
+ ];
+ let index=0,score=0,answered=false;
+ function render(){
+  answered=false;$("sw-quiz-count").textContent="Sual "+(index+1)+" / "+questions.length;
+  $("sw-quiz-progress").style.width=(index/questions.length*100)+"%";
+  $("sw-quiz-question").textContent=questions[index][0];
+  $("sw-quiz-options").innerHTML="";
+  questions[index][1].forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.textContent=String.fromCharCode(65+i)+") "+v;b.addEventListener("click",()=>answer(i));$("sw-quiz-options").appendChild(b);});
+  $("sw-quiz-feedback").textContent="";$("sw-quiz-next").disabled=true;$("sw-quiz-next").hidden=false;$("sw-quiz-restart").hidden=true;$("sw-quiz-score").textContent="";
+ }
+ function answer(choice){
+  if(answered)return;answered=true;const q=questions[index],ok=choice===q[2];if(ok)score++;
+  Array.from($("sw-quiz-options").children).forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("is-correct");if(i===choice&&!ok)b.classList.add("is-wrong");});
+  $("sw-quiz-feedback").textContent=(ok?"Düzgün cavab. ":"Yanlış cavab. ")+q[3];$("sw-quiz-next").disabled=false;
+  if(index===questions.length-1)$("sw-quiz-next").textContent="Nəticəni göstər";
+ }
+ $("sw-quiz-next").addEventListener("click",()=>{
+  if(!answered)return;
+  if(index<questions.length-1){index++;$("sw-quiz-next").textContent="Növbəti sual";render();}
+  else{$("sw-quiz-progress").style.width="100%";$("sw-quiz-count").textContent="Test tamamlandı";$("sw-quiz-question").textContent="Yekun nəticə";$("sw-quiz-options").innerHTML="";$("sw-quiz-feedback").textContent="";$("sw-quiz-next").hidden=true;$("sw-quiz-restart").hidden=false;$("sw-quiz-score").textContent="Nəticə: "+score+" / "+questions.length+" ("+Math.round(score/questions.length*100)+"%).";}
+ });
+ $("sw-quiz-restart").addEventListener("click",()=>{index=0;score=0;$("sw-quiz-next").textContent="Növbəti sual";render();});
+ render();
+})();
+</script>
+</body></html>
