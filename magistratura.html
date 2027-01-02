@@ -150,7 +150,7 @@
 <div class="office-visual-demo" id="excel-grid-demo">
  <div class="office-demo-head"><span class="dim-tag">Vizual tanıma · Excel 2019</span><h4>Xananı seç və ünvanını tanı</h4><p>Excel-də sütun hərfi və sətir nömrəsi birlikdə xana ünvanını yaradır. Cədvəldə xanaya kliklə.</p></div>
  <div class="excel-workspace">
-  <div class="excel-name-box" id="excelNameBox">B2</div><div class="excel-formula-label">Formula sətri</div><div class="excel-formula" id="excelFormula">=SUM(B2:B4)</div>
+  <div class="excel-name-box" id="excelNameBox">B2</div><div class="excel-formula-label">Formula sətri</div><div class="excel-formula" id="excelFormula">85</div>
   <div class="excel-grid-wrap"><table class="excel-grid" aria-label="Excel tədris cədvəli"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
    <tr><th>1</th><td data-cell="A1">Ad</td><td data-cell="B1">Bal</td><td data-cell="C1">Qrup</td><td data-cell="D1">Status</td></tr>
    <tr><th>2</th><td data-cell="A2">Aysel</td><td data-cell="B2" class="selected">85</td><td data-cell="C2">A</td><td data-cell="D2">Keçdi</td></tr>
@@ -2131,11 +2131,11 @@ $("ppt-quiz-restart").addEventListener("click",()=>{qi=0;score=0;$("ppt-quiz-nex
 (function(){
 const $=id=>document.getElementById(id);
 $("access-query-run")?.addEventListener("click",()=>{$("access-query-result").textContent="Sorğu nəticəsi: İnformatika (2022, Aktiv) və Verilənlər bazası (2021, Aktiv). Alqoritmlər 2020-dən əvvəl olduğu, Şəbəkələr isə Arxiv statusunda olduğu üçün nəticəyə daxil edilmir.";});
-$("access-dimensions-calc")?.addEventListener("click",()=>{const r=Number($("access-rows").value),c=Number($("access-columns").value);if(!Number.isInteger(r)||!Number.isInteger(c)||r<1||c<1||r>1000||c>1000){$("access-dimensions-result").textContent="1–1000 aralığında tam ədədlər daxil et.";return;}$("access-dimensions-result").textContent=r+" kortej (sətir) və "+c+" domen (sütun). Cədvəldə ümumi xana sayı: "+(r*c)+".";});
+$("access-dimensions-calc")?.addEventListener("click",()=>{const r=Number($("access-rows").value),c=Number($("access-columns").value);if(!Number.isInteger(r)||!Number.isInteger(c)||r<1||c<1||r>1000||c>1000){$("access-dimensions-result").textContent="1–1000 aralığında tam ədədlər daxil et.";return;}$("access-dimensions-result").textContent=r+" kortej (sətir) və "+c+" atribut (sütun). Cədvəldə ümumi xana sayı: "+(r*c)+".";});
 const qs=[
 ["Access hansı proqram təminatı növünə aiddir?",["Mətn prosessoru","Cədvəl prosessoru","Relyasiya VBİS","Təqdimat proqramı"],2,"Microsoft Access relyasiya tipli verilənlər bazasının idarəetmə sistemidir."],
 ["Cədvəldə bir obyekt haqqında məlumatı saxlayan sətir necə adlanır?",["Sahə","Yazı / Record","Domen","Sorğu"],1,"Cədvəldə sətir bir yazını (record/tuple), sütun isə sahəni ifadə edir."],
-["Relyasiya modelində cədvəlin sütunu hansı anlayışla əlaqələndirilir?",["Kortej","Domen","Yazı","Forma"],1,"Relyasiya modelində sətir kortej, sütun domen kimi təqdim oluna bilər."],
+["Relyasiya modelində cədvəlin sütunu hansı anlayışla əlaqələndirilir?",["Kortej","Atribut (sahə)","Yazı","Forma"],1,"Relyasiya cədvəlində sətir kortej (yazı), sütun isə atribut (sahə) adlanır. Domen atribut üçün mümkün qiymətlər çoxluğudur."],
 ["Hər yazını unikal müəyyən etmək üçün hansı açar istifadə olunur?",["Xarici açar","Əsas açar","Namizəd olmayan sahə","Sorğu meyarı"],1,"Primary Key cədvəldə yazını unikal müəyyən edir."],
 ["Başqa cədvəlin əsas açarına istinad edən sahə necə adlanır?",["Xarici açar","AutoNumber","Domen","Hesabat"],0,"Foreign Key əlaqəli cədvəldəki Primary Key-ə istinad edir."],
 ["İstifadəçinin verilənləri rahat daxil etməsi üçün hansı Access obyekti uyğundur?",["Query","Report","Form","Macro"],2,"Form istifadəçi üçün məlumat daxil etmə və redaktə interfeysidir."],
