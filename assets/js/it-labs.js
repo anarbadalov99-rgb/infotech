@@ -479,3 +479,49 @@ document.getElementById('checkClientVerifyEvidence').addEventListener('click',()
  if(note.length<15){out.textContent='Daha dolğun sübut yaz: client adı, GPO adı, Applied/Denied nəticəsi və yoxlama vaxtı.';return;}
  out.textContent='Qeyd kifayət qədər dolğundur. Bu səhifə onu serverə göndərmir; ayrıca laboratoriya jurnalında saxla.';
 });
+
+/* Active Directory user lifecycle lab; commands are examples and never executed here. */
+const adLifecycleActions={
+ create:{guide:'Əvvəlcə test OU-nun Distinguished Name dəyərini təsdiqlə. Unikal sAMAccountName seç, yalnız test məlumatı daxil et və hesabı ilk girişdə parol dəyişməyə məcbur et.',command:'Import-Module ActiveDirectory\n$Password = Read-Host "Test hesabı üçün ilkin parol" -AsSecureString\nNew-ADUser -Name "Test User" -GivenName "Test" -Surname "User" -SamAccountName "test.user" -UserPrincipalName "test.user@techcompany.local" -Path "OU=SOC-Lab,DC=techcompany,DC=local" -AccountPassword $Password -Enabled $true -ChangePasswordAtLogon $true',event:'4720',hint:'DC Security log: 4720 — user account created. Subject hesabı yaradan, Target Account yeni hesabı göstərir.'},
+ disable:{guide:'İşdən ayrılma və ya şübhəli hesab zamanı hesabı silmək əvəzinə təsdiqlənmiş prosedurla deaktiv et. Sessiyaları, xidmət asılılıqlarını və saxlanma qaydasını ayrıca yoxla.',command:'Import-Module ActiveDirectory\nDisable-ADAccount -Identity "test.user"\nGet-ADUser "test.user" -Properties Enabled | Select-Object SamAccountName,Enabled',event:'4725',hint:'DC Security log: 4725 — user account disabled. Hesabı deaktiv edən Subject və hədəf hesabı yoxla.'},
+ enable:{guide:'Yalnız təsdiqlənmiş ticket və şəxsiyyət yoxlamasından sonra hesabı aktiv et. Aktivləşdirmədən əvvəl hesabın niyə deaktiv edildiyini və riskin aradan qalxdığını təsdiqlə.',command:'Import-Module ActiveDirectory\nEnable-ADAccount -Identity "test.user"\nGet-ADUser "test.user" -Properties Enabled | Select-Object SamAccountName,Enabled',event:'4722',hint:'DC Security log: 4722 — user account enabled. Hadisənin Subject və Target Account sahələrini yoxla.'},
+ reset:{guide:'Parol sıfırlamazdan əvvəl istifadəçinin kimliyini təşkilat proseduruna əsasən təsdiqlə. Parolu ticket, chat və ya bu səhifəyə yazma; secure string prompt istifadə et və istifadəçiyə təhlükəsiz çatdırılma qaydasına əməl et.',command:'Import-Module ActiveDirectory\n$NewPassword = Read-Host "Yeni müvəqqəti parol" -AsSecureString\nSet-ADAccountPassword -Identity "test.user" -Reset -NewPassword $NewPassword\nSet-ADUser -Identity "test.user" -ChangePasswordAtLogon $true',event:'4724',hint:'DC Security log: 4724 — an attempt was made to reset an account password. Bu hadisə parolun uğurla istifadə edildiyini sübut etmir.'},
+ unlock:{guide:'Hesab kilidinin səbəbini araşdır: köhnə saxlanmış parol, mobil cihaz, xidmət hesabı və ya mümkün password spraying. Səbəbi anlamadan təkrar-təkrar unlock etmə.',command:'Import-Module ActiveDirectory\nSearch-ADAccount -LockedOut -UsersOnly | Select-Object Name,SamAccountName,LockedOut\nUnlock-ADAccount -Identity "test.user"\nGet-ADUser "test.user" -Properties LockedOut | Select-Object SamAccountName,LockedOut',event:'4740',hint:'4740 — account locked out. Bu hadisə kilidlənmə faktını göstərir; kilidin açılmasının özünü təsdiqləmək üçün Get-ADUser nəticəsini və ticket-i yoxla.'},
+ groupAdd:{guide:'Least Privilege prinsipinə uyğun yalnız tələb olunan, təsdiqlənmiş təhlükəsizlik qrupuna əlavə et. Domain Admins kimi imtiyazlı qruplardan təlim məqsədilə istifadə etmə.',command:'Import-Module ActiveDirectory\nAdd-ADGroupMember -Identity "IT-Helpdesk-Test" -Members "test.user"\nGet-ADGroupMember -Identity "IT-Helpdesk-Test" | Select-Object Name,SamAccountName',event:'4728',hint:'4728 — member added to a security-enabled global group. Qrupun scope-u global deyilsə, uyğun hadisə 4732 (domain local) və ya 4756 (universal) ola bilər.'},
+ groupRemove:{guide:'Rol dəyişikliyi və ya girişin ləğvi zamanı qrup üzvlüyünü ticket və təsdiqlə uyğunlaşdır. Başqa qruplardan miras gələn hüquqları da ayrıca nəzərdən keçir.',command:'Import-Module ActiveDirectory\nRemove-ADGroupMember -Identity "IT-Helpdesk-Test" -Members "test.user" -Confirm:$true\nGet-ADGroupMember -Identity "IT-Helpdesk-Test" | Select-Object Name,SamAccountName',event:'4729',hint:'4729 — member removed from a security-enabled global group. Domain local və universal qruplar üçün uyğun hadisələr 4733 və 4757 ola bilər.'},
+ audit:{guide:'DC Security jurnalında istifadəçi hesabı və qrup idarəetmə hadisələrini araşdır. Vaxt aralığını əməliyyatın vaxtına uyğunlaşdır, Subject/Target və nəticəni yoxla.',command:'$ids = 4720,4722,4724,4725,4728,4729,4732,4733,4740,4756,4757,4738\nGet-WinEvent -FilterHashtable @{LogName="Security";Id=$ids;StartTime=(Get-Date).AddDays(-1)} -MaxEvents 100 | Select-Object TimeCreated,Id,MachineName,Message | Format-List',event:'4738',hint:'Security jurnalında hadisələr audit siyasəti aktiv olduqda görünür. Qrup scope-u hadisə ID-sini dəyişə bilər; event message və qrup növünü yoxla.'}
+};
+const adLifecycleAction=document.getElementById('adLifecycleAction');
+function renderAdLifecycleAction(){
+ const item=adLifecycleActions[adLifecycleAction.value];
+ document.getElementById('adLifecycleGuide').textContent=item.guide;
+ document.getElementById('adLifecycleCommand').textContent=item.command;
+ document.getElementById('adLifecycleAuditHint').textContent=item.hint;
+ document.getElementById('adLifecycleEvent').value='';
+ document.getElementById('adLifecycleEventFeedback').textContent='Əməliyyata uyğun hadisəni seç.';
+ document.getElementById('adLifecycleCopyStatus').textContent='Əmrlər yalnız göstərilir; öz test mühitinə uyğunlaşdır.';
+}
+adLifecycleAction.addEventListener('change',renderAdLifecycleAction);
+renderAdLifecycleAction();
+document.getElementById('copyAdLifecycleCommand').addEventListener('click',()=>{
+ const value=document.getElementById('adLifecycleCommand').textContent;
+ const status=document.getElementById('adLifecycleCopyStatus');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(()=>{status.textContent='Əmrlər kopyalandı. İcra etməzdən əvvəl OU, hesab və qrup adlarını yoxla.';}).catch(()=>{status.textContent='Kopyalama alınmadı; mətni əl ilə seçib kopyala.';});
+ }else{status.textContent='Brauzer kopyalama API-sini dəstəkləmir; mətni əl ilə seçib kopyala.';}
+});
+document.getElementById('checkAdLifecycleEvent').addEventListener('click',()=>{
+ const expected=adLifecycleActions[adLifecycleAction.value].event;
+ const chosen=document.getElementById('adLifecycleEvent').value;
+ const out=document.getElementById('adLifecycleEventFeedback');
+ if(!chosen){out.textContent='Əvvəlcə Event ID seç.';return;}
+ if(chosen===expected){out.textContent='Düzgündür. Subject, Target Account, vaxt və hadisənin nəticəsini də yoxla.';}
+ else{out.textContent='Bu əməliyyat üçün əsas gözlənilən ID '+expected+'-dir. Qrup scope-u və audit konfiqurasiyası fərqli ID və ya jurnal nəticəsi yarada bilər.';}
+});
+document.getElementById('checkAdLifecycleEvidence').addEventListener('click',()=>{
+ const note=document.getElementById('adLifecycleEvidence').value.trim();
+ const out=document.getElementById('adLifecycleEvidenceFeedback');
+ if(note.length<20){out.textContent='Qeydi genişləndir: ticket, test hesabı, əməliyyat, vaxt, Event ID və nəticə.';return;}
+ if(/password\s*[:=]|parol\s*[:=]|mfa\s*[:=]/i.test(note)){out.textContent='Qeyddə parol və ya MFA kodu ola bilər. Həssas məlumatı çıxar və yenidən yoxla.';return;}
+ out.textContent='Qeyd ilkin yoxlamadan keçdi. Bu səhifə məlumatı serverə göndərmir; təşkilatın təsdiqlənmiş ticket sistemində saxla.';
+});
