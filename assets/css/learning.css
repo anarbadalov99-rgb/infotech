@@ -541,3 +541,16 @@
 .excel-grid th{background:#e5ebf0;color:#42596c;font-weight:700}.excel-grid th,.excel-grid td{border:1px solid #c7d2dc;padding:7px 10px;text-align:left;white-space:nowrap}
 .excel-grid td{background:#fff;cursor:pointer}.excel-grid td:hover{background:#e7f4fb}.excel-grid td.selected{outline:2px solid #1688bd;outline-offset:-2px;background:#e4f4fc}
 @media(max-width:560px){.office-visual-demo{padding:12px}.office-groups>div{min-width:calc(50% - 8px)}.office-answer-row{display:grid}.office-answer-row select{width:100%}}
+
+/* PowerPoint and Access visual learning */
+.ppt-stage{display:flex;justify-content:center;padding:12px;background:#172f45;border-radius:10px}
+.ppt-slide{width:min(100%,440px);aspect-ratio:16/9;background:linear-gradient(135deg,#f5f8fc,#dceafa);border-radius:5px;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:9px;color:#173650;box-shadow:0 5px 18px #0003}
+.ppt-slide-kicker{font-size:.58rem;letter-spacing:.14em;color:#397ba5;font-weight:800}
+.ppt-slide strong{font-size:clamp(1rem,3vw,1.55rem)}.ppt-slide>span:last-of-type{font-size:.72rem;color:#516c80}
+.ppt-slide-shapes{display:flex;gap:7px;margin-top:7px}.ppt-slide-shapes i{height:7px;width:25%;border-radius:5px;background:#3b8db8}.ppt-slide-shapes i:nth-child(2){width:16%;background:#7caac7}.ppt-slide-shapes i:nth-child(3){width:34%;background:#b0c9dc}
+.ppt-tabs{margin-top:8px}
+.access-workspace{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px;background:#edf2f6;border-radius:10px;color:#263f54}
+.access-object-list{display:flex;flex-direction:column;gap:5px}.access-object{padding:8px 6px;text-align:left;border:1px solid #c5d1db;border-radius:6px;background:#fff;color:#36536a;font-size:.76rem;cursor:pointer}.access-object.active{background:#d9edf9;border-color:#4a9ac5;color:#155b82;font-weight:700}
+.access-object-view{min-width:0;background:#fff;border:1px solid #c8d4de;border-radius:7px;padding:10px}.access-object-view>b{font-size:.82rem}.access-object-view>p{font-size:.75rem;color:#516779;min-height:54px}
+.access-mini-table{display:grid;grid-template-columns:.5fr 1.4fr 1.1fr;font-size:.66rem}.access-mini-table span{padding:5px;border:1px solid #d3dce4;overflow-wrap:anywhere}.access-mini-table span:nth-child(-n+3){background:#e1ebf2;font-weight:700}
+@media(max-width:560px){.access-workspace{grid-template-columns:1fr}.access-object-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.access-object-view>p{min-height:0}}
