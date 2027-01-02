@@ -877,3 +877,15 @@
 .office-command-card button{padding:9px 14px;border:0;border-radius:8px;background:var(--accent,#2563eb);color:#fff;font-weight:650;cursor:pointer}
 .office-command-card button:disabled{opacity:.55;cursor:default}
 @media(max-width:700px){.office-command-grid{grid-template-columns:1fr}}
+
+/* Office hands-on mini simulations */
+.office-simulation-suite{margin:24px 0;padding:clamp(16px,3vw,26px);border:1px solid var(--line,#dbe3ef);border-radius:18px;background:var(--surface,#fff)}
+.office-simulation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.office-simulation-card{padding:16px;border:1px solid var(--line,#dbe3ef);border-radius:14px;background:var(--card,#fff);min-width:0}
+.office-simulation-card h4{margin:0 0 8px}.office-simulation-card label{display:block;margin:10px 0 6px;font-weight:650}.office-simulation-card select{width:100%;min-height:40px;padding:8px;border:1px solid var(--line,#cbd5e1);border-radius:8px;background:var(--surface,#fff);color:inherit}
+.office-simulation-card>button,.word-sim-toolbar button{margin-top:9px;padding:8px 13px;border:0;border-radius:8px;background:var(--accent,#2563eb);color:white;font-weight:650;cursor:pointer}.word-sim-toolbar{display:flex;gap:6px}.word-sim-toolbar button{min-width:38px}.word-sim-toolbar button[aria-pressed="true"]{outline:3px solid #93c5fd;background:#1e40af}
+.word-sim-page{min-height:100px;margin-top:10px;padding:18px;background:#fff;color:#172033;border:1px solid #cbd5e1;border-radius:5px;box-shadow:0 2px 8px #0000000d}.word-sim-page p{line-height:1.7}
+.excel-sim-table{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:190px}.excel-sim-table span,.excel-sim-table b{padding:6px;border:1px solid #cbd5e1;background:#f8fafc;color:#172033}
+.ppt-sim-stage{display:grid;place-items:center;min-height:135px;margin:10px 0;padding:12px;background:#e2e8f0;border-radius:9px}.ppt-sim-slide{display:flex;flex-direction:column;justify-content:center;gap:10px;width:min(100%,260px);aspect-ratio:16/9;padding:18px;background:white;color:#172033;border:1px solid #94a3b8;box-shadow:0 3px 10px #64748b55;transform:translateX(0);opacity:1}.ppt-sim-slide span{font-size:.8rem}.ppt-fade{animation:pptFade .8s ease}.ppt-push{animation:pptPush .8s ease}.ppt-wipe{animation:pptWipe .8s ease}
+@keyframes pptFade{0%{opacity:.1}100%{opacity:1}}@keyframes pptPush{0%{transform:translateX(45px);opacity:.3}100%{transform:translateX(0);opacity:1}}@keyframes pptWipe{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.access-sim-fields{display:flex;flex-wrap:wrap;gap:12px}.access-sim-fields label{font-weight:500}.access-sim-result{overflow-x:auto;margin-top:10px}.access-sim-result table{width:100%;border-collapse:collapse}.access-sim-result th,.access-sim-result td{padding:7px;border:1px solid var(--line,#cbd5e1);text-align:left}
+@media(max-width:700px){.office-simulation-grid{grid-template-columns:1fr}}
