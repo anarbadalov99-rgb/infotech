@@ -843,3 +843,8 @@
 .graphics-exam-grid svg,.graphics-exam-grid .gfx-raster-demo{width:100%;max-width:130px;height:90px;object-fit:contain}
 .graphics-exam-grid select{width:100%}
 @media(max-width:540px){.recognition-grid,.algorithm-exam-shapes{grid-template-columns:1fr}.graphics-exam-grid{grid-template-columns:1fr}.graphics-exam-grid>div{display:grid;grid-template-columns:28px 90px 1fr;align-items:center}.graphics-exam-grid svg,.graphics-exam-grid .gfx-raster-demo{height:70px}}
+
+#hardware-recognition.exam-mode .hw-svg-label,#hardware-recognition.exam-mode .hw-svg-small{opacity:0}
+#hardware-recognition.exam-mode .hardware-quiz{display:none}
+#algorithm-flowchart-visual.exam-mode .algo-symbol-grid,#algorithm-flowchart-visual.exam-mode .algo-symbol-feedback,#algorithm-flowchart-visual.exam-mode .algo-flow-example{display:none}
+#gfx-type-visual.exam-mode .gfx-type-grid,#gfx-type-visual.exam-mode .gfx-detail{display:none}
