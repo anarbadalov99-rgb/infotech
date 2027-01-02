@@ -553,6 +553,32 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <button class="lab-btn" id="checkHardeningDecision" type="button">Cavabı yoxla</button>
 <div class="lab-status" id="hardeningFeedback" aria-live="polite">Nəzarətin təsirini nəzərə alaraq cavab seç.</div>
 </div>
+<div class="net-card" id="domainClientJoinLab" style="margin:18px 0">
+<h3>Windows Client VM — techcompany.local domeninə qoşulma</h3>
+<p class="lab-help">Bu laboratoriya DC01-ə qoşulacaq ayrıca Windows test kompüterinin hazırlanmasını izah edir. Məqsəd domain join, DNS və GPO testlərini real client üzərində aparmaqdır.</p>
+<div class="lab-warning"><strong>Əvvəlcə uyğunluq:</strong> Windows Home domenə qoşulmur; Windows Pro, Enterprise və Education nəşri lazımdır. 2027-ci ildə yeni qurulum üçün dəstəklənən Windows 11 Pro ISO-suna üstünlük ver. Windows 10 artıq dəstək müddətini bitirib; onu yalnız internetdən təcrid olunmuş köhnə test laboratoriyasında istifadə et. Lisenziya və Microsoft sistem tələblərinə əməl et.</div>
+<label for="clientJoinStage" style="display:block;margin-top:12px">Quraşdırma mərhələsi</label>
+<select id="clientJoinStage" style="width:100%;padding:10px;margin:8px 0 12px">
+<option value="resources">1 · VM resurslarını planla</option>
+<option value="network">2 · VirtualBox şəbəkəsini qur</option>
+<option value="dns">3 · DNS və DC01-i yoxla</option>
+<option value="join">4 · Domenə qoşul</option>
+<option value="confirm">5 · Qoşulmanı təsdiqlə</option>
+<option value="troubleshoot">6 · Xətaları diaqnostika et</option>
+</select>
+<div id="clientJoinGuide" class="lab-status" aria-live="polite"></div>
+<h4 style="margin-top:14px">Əmrlər / konfiqurasiya nümunəsi</h4>
+<pre class="lab-output" id="clientJoinCommand"></pre>
+<div class="lab-actions"><button class="lab-btn secondary" id="copyClientJoinCommand" type="button">Əmrləri kopyala</button></div>
+<div class="lab-status" id="clientJoinCopyStatus" aria-live="polite">IP və host adlarını öz laboratoriyana uyğunlaşdır.</div>
+<h4 style="margin-top:14px">Mərhələ yoxlama siyahısı</h4>
+<div id="clientJoinChecklist" class="lab-status"></div>
+<label for="clientJoinEvidence" style="display:block;margin-top:12px">Müşahidə / xəta qeydi</label>
+<textarea id="clientJoinEvidence" class="lab-editor" style="min-height:80px" placeholder="Məs: DNS SRV cavab verdi; domenə qoşulma uğurlu oldu; kompüter adı..."></textarea>
+<button class="lab-btn" id="checkClientJoinEvidence" type="button" style="margin-top:10px">Qeydi yoxla</button>
+<div id="clientJoinFeedback" class="lab-status" aria-live="polite">Qeydlər yalnız bu səhifədə yoxlanılır, heç yerə göndərilmir.</div>
+<div class="lab-warning">DNS üçün client-in əsas DNS serveri DC01-in Active Directory DNS ünvanı olmalıdır. İctimai DNS-i (məsələn, 8.8.8.8) client-də alternativ DNS kimi yazma: domen SRV sorğuları səhv istiqamətə gedə bilər. Şəbəkə adapteri, DC01 IP-si və subnet uyğun olmalıdır. Domain join zamanı real administrator parolunu heç vaxt veb səhifəyə yazma.</div>
+</div>
 <div class="net-card" id="gpoDeploymentLab" style="margin:18px 0">
 <h3>Praktiki GPO tətbiqi — test kompüterində təhlükəsiz sınaq</h3>
 <p class="lab-help">Bu ssenari <strong>DC01 (techcompany.local)</strong> üzərində GPO-nu hazırlamaq, ayrıca test kompüterinə tətbiq etmək və nəticəni sübutlarla yoxlamaq üçündür. Domain Controller obyektini test OU-ya köçürmə və Default Domain Controllers Policy-ni təcrübə üçün dəyişmə.</p>
