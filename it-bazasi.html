@@ -822,7 +822,40 @@ print("Ən böyük:", max(ededler))</textarea><div class="lab-actions"><button c
 <div class="lab-status" id="dnsDhcpGuide" aria-live="polite"></div><h4 style="margin-top:14px">PowerShell / CMD nümunələri</h4><pre class="lab-output" id="dnsDhcpCommands"></pre><div class="lab-actions"><button class="lab-btn secondary" id="copyDnsDhcpCommands" type="button">Əmrləri kopyala</button></div><div class="lab-status" id="dnsDhcpCopyStatus" aria-live="polite">Əmrləri yalnız test serverində və uyğunlaşdırdıqdan sonra icra et.</div>
 <h3 style="margin-top:22px">5. DHCP nasazlığı — ssenari</h3><p class="lab-help">Klient <code>ipconfig /all</code> nəticəsində 169.254.x.x ünvanı alıb. Bu, adətən DHCP serverdən lease alınmadığını göstərən APIPA ünvanıdır. İlk düzgün addım nədir?</p><label for="dnsDhcpDecision">Cavab</label><select id="dnsDhcpDecision" style="width:100%;padding:10px;margin:8px 0 12px"><option value="">Cavab seç...</option><option value="dns">Klientdə DNS suffix-i dəyişmək</option><option value="dhcp">Fiziki/virtual bağlantını, VLAN-ı, DHCP server/scope və relay-i yoxlamaq</option><option value="reinstall">Windows-u yenidən quraşdırmaq</option></select><button class="lab-btn" id="checkDnsDhcpDecision" type="button">Cavabı yoxla</button><div class="lab-status" id="dnsDhcpDecisionFeedback" aria-live="polite">APIPA ünvanı hansı problemi göstərir?</div>
 <h3 style="margin-top:22px">6. Praktiki audit qeydi</h3><label for="dnsDhcpEvidence">Server, scope, subnet, exclusion, lease, DNS server, record/SRV və test nəticələrini qeyd et</label><textarea id="dnsDhcpEvidence" class="lab-editor" style="min-height:100px" placeholder="Ticket: ...&#10;DHCP server/scope: ...&#10;Subnet və pool: ...&#10;Client lease / DNS: ...&#10;DNS query və SRV nəticəsi: ...&#10;Nəticə və növbəti addım: ..."></textarea><button class="lab-btn" id="checkDnsDhcpEvidence" type="button">Qeydi yoxla</button><div class="lab-status" id="dnsDhcpEvidenceFeedback" aria-live="polite">Real IP planında gateway və DHCP pool toqquşmasını yoxla.</div>
-<div class="lab-warning" style="margin-top:16px">DHCP audit üçün Microsoft-Windows-DHCP-Server/Operational jurnalı və DHCP audit log faylları; DNS üçün DNS Server logları və DNS analytic/debug logları istifadə oluna bilər. Analytic/debug logging-i yalnız ehtiyac olduqda aktiv et, çünki həcm və performansa təsir edə bilər.</div></div></section>
+<div class="lab-warning" style="margin-top:16px">DHCP audit üçün Microsoft-Windows-DHCP-Server/Operational jurnalı və DHCP audit log faylları; DNS üçün DNS Server logları və DNS analytic/debug logları istifadə oluna bilər. Analytic/debug logging-i yalnız ehtiyac olduqda aktiv et, çünki həcm və performansa təsir edə bilər.</div>
+<h3 style="margin-top:22px">7. İnteraktiv DHCP simulyatoru — DORA prosesi</h3>
+<p class="lab-help">Bu tədris simulyatorunda klientin DHCP serverdən IP icarəsi almasını mərhələ-mərhələ izlə. Heç bir real şəbəkəyə paket göndərilmir.</p>
+<div class="lab-task-card" id="dhcpSimulator">
+ <div class="lab-actions">
+  <button class="lab-btn" id="startDhcpSimulation" type="button">▶ DHCP prosesini başlat</button>
+  <button class="lab-btn secondary" id="nextDhcpStep" type="button" disabled>Növbəti mərhələ</button>
+  <button class="lab-btn secondary" id="resetDhcpSimulation" type="button">Sıfırla</button>
+ </div>
+ <div class="lab-status" id="dhcpSimulationStatus" aria-live="polite">Hazırdır. Prosesi başlat və DORA mərhələlərini izlə.</div>
+ <div class="net-results" id="dhcpSimulationSteps">
+  <div class="net-result" data-dhcp-step="0"><small>1 · DISCOVER</small><strong>Klient DHCP server axtarır</strong></div>
+  <div class="net-result" data-dhcp-step="1"><small>2 · OFFER</small><strong>Server IP ünvanı təklif edir</strong></div>
+  <div class="net-result" data-dhcp-step="2"><small>3 · REQUEST</small><strong>Klient təklifi qəbul etmək istəyir</strong></div>
+  <div class="net-result" data-dhcp-step="3"><small>4 · ACKNOWLEDGE</small><strong>Server icarəni təsdiqləyir</strong></div>
+ </div>
+ <div class="lab-status" id="dhcpSimulationDetail" aria-live="polite">Mərhələnin izahı burada görünəcək.</div>
+ <div class="lab-task-card" id="dhcpLeaseResult" hidden><strong>DHCP icarəsi alındı</strong><p>IP: 192.168.56.101 · Maska: 255.255.255.0 · Gateway: 192.168.56.1 · DNS: 192.168.56.10 · Lease: 8 gün</p></div>
+</div>
+<h3 style="margin-top:22px">8. İnteraktiv DNS sorğusu</h3>
+<p class="lab-help">Host adını yaz, rekord tipini seç və simulyasiya olunmuş DNS cavabını al. Bu alət real DNS serverə sorğu göndərmir; nümunə zona məlumatları ilə işləyir.</p>
+<div class="lab-task-card" id="dnsQuerySimulator">
+ <label for="dnsQueryName">Sorğu edilən domen / host adı</label>
+ <input id="dnsQueryName" type="text" value="dc01.techcompany.local" autocomplete="off" spellcheck="false" style="width:100%;padding:10px;margin:8px 0 12px" placeholder="Məs: dc01.techcompany.local">
+ <label for="dnsQueryType">DNS rekord tipi</label>
+ <select id="dnsQueryType" style="width:100%;padding:10px;margin:8px 0 12px">
+  <option value="A">A — IPv4 ünvanı</option><option value="AAAA">AAAA — IPv6 ünvanı</option><option value="CNAME">CNAME — Alias</option><option value="MX">MX — Poçt serveri</option><option value="PTR">PTR — Reverse lookup</option><option value="SRV">SRV — Xidmət lokasiyası</option><option value="NS">NS — Name Server</option><option value="TXT">TXT — Mətn qeydi</option>
+ </select>
+ <div class="lab-actions"><button class="lab-btn" id="runDnsQuery" type="button">DNS sorğusunu göndər</button><button class="lab-btn secondary" id="clearDnsQuery" type="button">Təmizlə</button></div>
+ <div class="lab-status" id="dnsQueryStatus" aria-live="polite">Sorğu gözləyir.</div>
+ <pre class="lab-output" id="dnsQueryResult" aria-live="polite">DNS cavabı burada görünəcək...</pre>
+ <p class="lab-help" id="dnsQueryExplanation">A rekordu host adını IPv4 ünvanına uyğunlaşdırır.</p>
+</div>
+</div></section>
 
 <section id="dnsDhcpIntegrationLab" class="container" style="padding:28px 0 34px">
 <div class="section-head"><div class="section-kicker">InfoTech Lab · Integrated Scenario</div><h2>DNS + DHCP + Active Directory: inteqrasiya testi</h2><p class="section-desc">Windows klientin IP almasını, DNS vasitəsilə DC-ni tapmasını və domen xidmətlərinə çıxışını mərhələli yoxla.</p></div>
